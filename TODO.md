@@ -60,7 +60,8 @@
 - [x] Git sanitization: `fetch origin` ok (new `dependabot/pip/pip-1f9fd7ccb6` noted, main in sync with origin/main, no ahead commits); no `.gitmodules` (no submodules); working tree holds only the 4 doc files modified + known staging pile untracked.
 - [x] Secrets sweep (search `sk-|AIza|ghp_|password\s*=` over `src/`+`docs/`): no values — key names + DEPLOY placeholder only. `.env` gitignored, never read.
 - [x] Live surfaces (verified this pass): `127.0.0.1:8501` actively refused (dashboard down, no crawl); `:9222/json/list` general `https://muse.ai/` tab only, no project-scoped chat, no `localhost:8501` tab — no debate post, no route crawl (no tab-driving tool for posting; external send would need 2-model consensus + Robert's gate).
-- [ ] Push leg: commit the 4 doc files now; if push hits auth, report and stop (never route around).
+- [x] Push leg done this pass: committed 4 doc files, pushed `main` cc1ae7d..b76c545 (auth ok). Remote notice: repo moved to `UnitedBeatsLLC/autositcom`; GitHub reports 64 dependabot vulns (5 critical/38 high/21 moderate) — review at the security tab, needs Robert's call.
+- [ ] Next: valid `GEMINI_API_KEY` + live `--once` cycle; staging-pile archive still parked for Robert's word.
 ## Cycle 2026-12-21 cont.7 (read-only file-leg, shell still down — no tests run, nothing committed/pushed)
 - [x] Portfolio re-verified (read-only search): 14 `src/**/*.py` files, single-project engine, no `.gitmodules` (no submodules). Tiering unchanged: engine Tier 1; Phase 2/3 OAuth/diarization/live-stream Tier 3 warm via docs only.
 - [x] Code re-read `src/dashboard.py` (single consolidated page, validated `DashboardState`, honest mock Publish-now label) + `src/main.py` (state loaders with defaults, `parse_stage_health`, log rotation). Prior wiring claims hold in code; runtime green still needs shell recovery.
