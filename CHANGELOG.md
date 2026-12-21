@@ -1,4 +1,7 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-21 cont.27 -- docs only, escalated leg, dashboard live-crawled, suite 37-green, no code changes)
+### Verified
+- Live QA: dashboard served headless on 8503 (health ok); agent-browser crawl after networkidle -- full 8-section surface + controls/help render, bible check exercised, console/errors empty; server stopped, browser closed. Suite 37 passed. Edge general Muse tab only, no project chat. No version bump.
 ## [Unreleased] (2026-12-21 cont.26 -- docs only, escalated leg, suite 37-green, no code changes)
 ### Verified
 - Escalated leg: fetch clean, main in sync, no submodules; tracked tree clean; full suite 37 passed on .venv312 (20.53s); dashboard 127.0.0.1:8501 refused (down, no crawl); Edge CDP 38 tabs general https://muse.ai/ only, no project chat, no autositcom tab. Secrets sweep clean. No version bump.

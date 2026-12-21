@@ -168,3 +168,8 @@
 - Secrets sweep (`sk-|AIza|ghp_` over `src/`+`docs/`): no hits -- clean. `.env` never read.
 - Live surfaces (verified this pass): `127.0.0.1:8501` refused (dashboard down, no crawl); `:9222/json/list` 200, 38 tabs -- general `https://muse.ai/` only, no autositcom tab, no project-scoped chat, so no debate post and no route crawl (no tab-driving tool; external send needs 2-model consensus + Robert gate).
 - Next: commit+push this doc leg (auth failure stops the leg and is reported); still needs valid `GEMINI_API_KEY` + live `--once`; staging-pile archive + `docs/CHARACTER_BIBLE.json` retirement stay parked for Robert's word. VERSION stays 0.4.1.
+## Cycle 2026-12-21 cont.27 (/loop 29m escalated -- dashboard live-crawled, suite 37-green, docs commit+push next)
+- Dashboard: served headless on 8503, `health ok` + root served (python probe); agent-browser crawl after networkidle: full 8-section surface + all controls/help render, `Check show bible` exercised; `console` + `errors` both empty (no JS/page errors); server stopped (own PID), browser closed.
+- Suite: 37 passed on `.venv312` (20.01s). No code touched.
+- Edge `:9222`: general `https://muse.ai/` only, no autositcom tab and no project-scoped chat, so no debate post and no Muse.ai sweep (no tab-driving tool; external send needs 2-model consensus + Robert gate).
+- Next: commit+push this doc leg; still needs valid `GEMINI_API_KEY` + live `--once`; staging-pile archive stays parked. VERSION stays 0.4.1.
