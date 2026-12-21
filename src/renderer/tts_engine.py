@@ -6,13 +6,23 @@ from src.schemas import SitcomScript
 from src.config import settings
 
 class TTSEngine:
-    def __init__(self):
-        # We can map specific characters to specific voices
-        self.voice_map: Dict[str, str] = {
+    def __init__(self, voice_map: Dict[str, str] | None = None, engine: str | None = None):
+        # Default voice map for the first show; shows supply their own cast
+        # voices (any unlisted character falls back to default_voice).
+        self.voice_map: Dict[str, str] = voice_map or {
             "BOB": "en-US-GuyNeural",
             "LUM": "en-US-ChristopherNeural"
         }
         self.default_voice = "en-US-GuyNeural"
+        # Dashboard Renderer engine choice. Only edge-tts is implemented:
+        # elevenlabs persists intent and falls back loudly per cycle (Phase 2).
+        if engine is None:
+            try:
+                import json
+                from src.config import DashboardState
+                engine = DashboardState(**json.load(open("data/dashboard_state.json"))).tts_engine
+            except Exception: engine = "edge-tts"
+        self.engine = engine if engine in ("edge-tts", "elevenlabs") else "edge-tts"
         os.makedirs(settings.RENDER_OUTPUT_DIR, exist_ok=True)
 
     def format_time(self, seconds: float) -> str:
@@ -62,6 +72,8 @@ class TTSEngine:
         # [RENDER] progress lines: the dashboard parses these from pipeline.log
         # to show live TTS progress (see src.main.parse_render_progress).
         total = sum(len(s.dialogue) for s in script.scenes); done = 0
+        if self.engine == "elevenlabs":
+            print("[RENDER] ElevenLabs requested but not wired; using edge-tts fallback", flush=True)
         for scene in script.scenes:
             for line_idx, line_dict in enumerate(scene.dialogue):
                 for character, text in line_dict.items():

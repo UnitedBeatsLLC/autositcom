@@ -1,4 +1,4 @@
-# DEPLOY.md — Autositcom deployment & operations (v0.2.7)
+# DEPLOY.md — Autositcom deployment & operations (v0.4.0)
 
 ## Prerequisites
 - **Python 3.12** for local runs (Docker uses `python:3.12-slim`). Do NOT use
@@ -15,6 +15,9 @@ GEMINI_API_KEY=your_gemini_api_key
 YOUTUBE_CLIENT_SECRET=your_youtube_secret
 TIKTOK_SESSION_TOKEN=your_tiktok_token
 # Optional: OPENAI_API_KEY, ELEVENLABS_API_KEY
+# Per-show input (not engine data): path to this show's character/cast bible
+# JSON ({"characters": {...}}). Empty = no bible (validator passes).
+# CHARACTER_BIBLE_PATH=
 ```
 Check what is configured — without printing secrets — in the dashboard's
 Configuration section or health metric (`API keys configured n/4`).
@@ -52,8 +55,9 @@ are always started BelowNormal so the machine never hangs.
 
 ## 5. Tests
 ```powershell
-.venv\Scripts\python.exe -m pytest tests/ -q
+.venv312\Scripts\python.exe -m pytest tests/ -q
 ```
+(`scripts/run.ps1` prefers `.venv312` when present; fall back to `.venv` only if 312 is absent.)
 On Python 3.15, expect ingestion/renderer collection errors (missing native
 wheels) — run the full suite in Docker or a 3.12 venv. The E2E test
 (`tests/test_e2e.py`) stubs external APIs at the usual seams and runs anywhere.

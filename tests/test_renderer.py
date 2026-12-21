@@ -75,3 +75,11 @@ def test_video_composer(mock_concat, mock_composite_clip_class, mock_text_clip, 
     assert mock_final_video.write_videofile.called
     assert mock_final_video.save_frame.called
     assert episode.duration_seconds == 4.0
+
+
+def test_video_composer_char_colors_override():
+    # Default palette keeps the first-show colors.
+    assert VideoComposer().char_colors["BOB"] == (0, 0, 255)
+    # Any show can supply its own per-character colors.
+    custom = {"ALEX": (0, 255, 0), "SAM": (255, 255, 0)}
+    assert VideoComposer(char_colors=custom).char_colors == custom

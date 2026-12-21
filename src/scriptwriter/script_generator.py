@@ -4,16 +4,33 @@ import uuid
 from google import genai
 from src.config import settings
 from src.schemas import ExtractedTopic, SitcomScript
-from src.scriptwriter.validator import validate_script_characters
+from src.scriptwriter.validator import resolve_bible_path, validate_script_characters
 
 class ScriptGenerator:
-    def __init__(self):
+    def __init__(self, character_bible: str | None = None, character_bible_path: str | None = None, episode_template: str | None = None):
+        # The show bible is per-show input (explicit text > explicit path >
+        # CHARACTER_BIBLE_PATH config), never a baked-in engine file.
         self.client = genai.Client(api_key=settings.GEMINI_API_KEY)
         self.model_name = "gemini-2.5-pro"
 
-        # Load context
+        # Load context. Template: explicit arg wins (dashboard/pipeline),
+        # otherwise the saved dashboard state, otherwise "standard".
+        # WHY: the dashboard template dropdown must reach the prompt.
+        if episode_template is None:
+            try:
+                import json
+                from src.config import DashboardState
+                episode_template = DashboardState(**json.load(open("data/dashboard_state.json"))).episode_template
+            except Exception: episode_template = "standard"
+        self.episode_template = episode_template if episode_template in ("standard", "cold-open", "bottle", "clip-show") else "standard"
         self.style_guide = self._read_file("docs/STYLE_GUIDE.md")
-        self.character_bible = self._read_file("docs/CHARACTER_BIBLE.json")
+        self._bible_path = resolve_bible_path(character_bible_path)
+        if character_bible is not None:
+            self.character_bible = character_bible
+        elif self._bible_path:
+            self.character_bible = self._read_file(self._bible_path)
+        else:
+            self.character_bible = ""
 
     def _read_file(self, filepath: str) -> str:
         if os.path.exists(filepath):
@@ -34,6 +51,9 @@ Based on the following topic, character bible, and style guide, write a multi-sc
 
 ### CHARACTER BIBLE
 {self.character_bible}
+
+### EPISODE TEMPLATE
+{self.episode_template} (see docs/EPISODE_TEMPLATES.md for the structure)
 
 ### EPISODE TOPIC
 Title: {topic.title}
@@ -77,7 +97,7 @@ Return ONLY a valid JSON object matching this structure exactly (no markdown for
 
             script = SitcomScript(**script_data)
 
-            if validate_script_characters(script):
+            if validate_script_characters(script, self._bible_path or None):
                 return script
             else:
                 print("Generated script failed character validation.")

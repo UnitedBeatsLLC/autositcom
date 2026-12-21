@@ -18,5 +18,9 @@
 ## Phase 1.5: Consolidated Ops (0.2.0, 2026-11-13)
 - Single-page value-ordered dashboard + fixed tray + scripts/run.ps1 BelowNormal launcher. Next: wire controls to live pipeline, real publisher OAuth.
 
+## Phase 1.7: UI-Truthfulness Round 2 (implemented in working tree 2026-12-20, UNVERIFIED — shell down, no tests run, nothing committed)
+- Template wired (state → generator → cycle); Publish-now honestly mock-labelled; bible path persisted (state > env); validator case-insensitive; `docs/EPISODE_TEMPLATES.md` created. BLOCKED 2026-12-21 (`sandbox enforcement unavailable: windows_elevated setup_required`): `pip freeze` pins, pytest suite, Edge CDP crawl, push all idle until sandbox recovery.
+## Phase 1.6: UI-Truthfulness & Ops Hardening (implemented in working tree 2026-12-21, UNVERIFIED)
+- Every dashboard control now wires to the pipeline (see TODO UI-Truthfulness Gaps); pipeline.log rotation in. Still open: per-show style-guide override, exact requirements pins, full suite green, commit + push.
 ## Progress 2026-11-13 (0.2.0-0.3.2)
-- Done: consolidated dashboard, wired controls (cycle/threshold/platforms), per-stage guards, health badges (dashboard+tray), E2E test, validated state schema, renderer progress, DEPLOY/README/VISION sync. Remaining Phase 2 blockers unchanged: real OAuth, diarization, real BOB & LUM bible, first live episode (needs GEMINI_API_KEY).
+- Done: consolidated dashboard, wired controls (cycle/threshold/platforms), per-stage guards, health badges (dashboard+tray), E2E test, validated state schema, renderer progress, DEPLOY/README/VISION sync. Remaining Phase 2 blockers unchanged: real OAuth, diarization, first live episode (needs GEMINI_API_KEY). Show cast is per-show `CHARACTER_BIBLE_PATH` input since 0.4.0 — no longer an engine blocker.

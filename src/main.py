@@ -55,6 +55,71 @@ def load_platforms():
     """Dashboard Publisher toggles persisted as state['platforms']; None = all."""
     return load_dashboard_state().platforms or None
 
+LOG_FILE = "data/pipeline.log"
+MAX_LOG_BYTES = 1_000_000
+KEEP_TAIL_LINES = 2000
+
+def maybe_rotate_log():
+    """Truncate an oversized pipeline.log to its tail so the disk never fills.
+    WHY here: every cycle entry (--once, tray, dashboard) funnels through
+    run_pipeline_iteration, so one guard covers all writers."""
+    try:
+        if os.path.exists(LOG_FILE) and os.path.getsize(LOG_FILE) > MAX_LOG_BYTES:
+            with open(LOG_FILE, errors="ignore") as f: lines = f.read().splitlines()
+            tail = lines[-KEEP_TAIL_LINES:]
+            with open(LOG_FILE, "w") as f:
+                f.write(f"--- log rotated ({len(lines)} lines kept {len(tail)}) ---\n" + "\n".join(tail) + "\n")
+    except Exception: pass
+
+def load_recent_chunks(default: int = 50) -> int:
+    """Dashboard Distiller window; invalid state falls back to default."""
+    try: return load_dashboard_state().recent_chunks
+    except Exception: return default
+
+VIDEO_SIZES = {"1080x1920 (vertical)": (1080, 1920), "1920x1080": (1920, 1080), "1080x1080": (1080, 1080)}
+
+def load_video_dims(default: tuple = (1080, 1920)) -> tuple:
+    """Dashboard Renderer size mapped to (width, height)."""
+    try: return VIDEO_SIZES[load_dashboard_state().video_size]
+    except Exception: return default
+
+def load_burn_subtitles(default: bool = True) -> bool:
+    try: return load_dashboard_state().burn_subtitles
+    except Exception: return default
+
+def load_cycle_hours(default: int = 1) -> int:
+    """Dashboard Controls interval; the pipeline loop sleeps this long."""
+    try:
+        h = load_dashboard_state().cycle_hours
+        return h if h in (1, 6, 12, 24) else default
+    except Exception: return default
+
+def load_auto(default: bool = True) -> bool:
+    """Dashboard auto-cycle toggle; False = one iteration, manual cycles only."""
+    try: return load_dashboard_state().auto
+    except Exception: return default
+
+def load_episode_template(default: str = "standard") -> str:
+    """Dashboard Scriptwriter template; the generator prompt structure."""
+    try:
+        t = load_dashboard_state().episode_template
+        return t if t in ("standard", "cold-open", "bottle", "clip-show") else default
+    except Exception: return default
+
+def load_bible_path(default: str = "") -> str:
+    """Per-show bible path: UI-saved state wins, else env CHARACTER_BIBLE_PATH.
+    WHY here: the dashboard Save persists to state, and the background
+    pipeline must honor it without changing the validator's env-only contract."""
+    try:
+        s = load_dashboard_state().bible_path
+        if s: return s
+    except Exception: pass
+    try:
+        from src.config import settings
+        if getattr(settings, "CHARACTER_BIBLE_PATH", ""): return settings.CHARACTER_BIBLE_PATH
+    except Exception: pass
+    return default
+
 
 async def run_pipeline_iteration():
     """
@@ -63,6 +128,7 @@ async def run_pipeline_iteration():
     whenever enough chunks are collected.
     """
     print("--- Starting Pipeline Iteration ---")
+    maybe_rotate_log()
     # WHY per-stage guards: one missing native dep or API key must degrade to a
     # logged skip, never kill the 24/7 loop. Dependents log [STAGE-SKIP].
     def fail(stage, e): print(f"[STAGE-FAIL] {stage}: {type(e).__name__}: {e}")
@@ -72,7 +138,8 @@ async def run_pipeline_iteration():
     try:
         from src.distiller.topic_extractor import TopicExtractor
         extractor = TopicExtractor(comedy_threshold=load_comedy_threshold())
-        topics = extractor.extract_topics(extractor.read_recent_chunks(transcripts_file))
+        chunks = extractor.read_recent_chunks(transcripts_file, limit=load_recent_chunks())
+        topics = extractor.extract_topics(chunks)
     except Exception as e: fail("distiller", e); return
     if not topics: print("No high-value topics found this iteration."); return
     print(f"Extracted {len(topics)} viable topics.")
@@ -81,7 +148,7 @@ async def run_pipeline_iteration():
     # 4. Script & Lore Generation
     try:
         from src.scriptwriter.script_generator import ScriptGenerator
-        script = ScriptGenerator().generate_script(top_topic)
+        script = ScriptGenerator(character_bible_path=load_bible_path() or None, episode_template=load_episode_template()).generate_script(top_topic)
     except Exception as e: fail("scriptwriter", e); return
     if not script: print("Script generation failed."); return
     print(f"Script Generated: {script.title}")
@@ -90,7 +157,8 @@ async def run_pipeline_iteration():
     try:
         from src.renderer.tts_engine import TTSEngine
         from src.renderer.video_composer import VideoComposer
-        episode = VideoComposer().compose_episode(script, await TTSEngine().generate_scene_audio(script))
+        width, height = load_video_dims()
+        episode = VideoComposer(width=width, height=height, burn_subtitles=load_burn_subtitles()).compose_episode(script, await TTSEngine().generate_scene_audio(script))
     except Exception as e: fail("renderer", e); print("[STAGE-SKIP] publisher: no rendered episode"); return
     print(f"Video Rendered: {episode.video_path} (Duration: {episode.duration_seconds}s)")
 
@@ -118,10 +186,14 @@ def main():
             # Run the async pipeline loop
             asyncio.run(run_pipeline_iteration())
 
-            # Wait a few hours before the next processing batch
-            # For testing, we might do 60 seconds
-            print("Sleeping until next extraction cycle...")
-            time.sleep(3600)
+            # The dashboard Controls section owns the schedule: auto off means
+            # this service exits after one iteration (manual cycles via --once).
+            if not load_auto():
+                print("Auto-cycle is off — exiting after one iteration.")
+                break
+            hours = load_cycle_hours()
+            print(f"Sleeping until next extraction cycle ({hours}h)...")
+            time.sleep(hours * 3600)
     except KeyboardInterrupt:
         print("Shutting down pipeline.")
 

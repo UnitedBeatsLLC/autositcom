@@ -4,19 +4,28 @@ from src.schemas import ExtractedTopic, SitcomScript, ScriptScene
 from src.scriptwriter.validator import validate_script_characters
 from src.scriptwriter.script_generator import ScriptGenerator
 
-def test_character_validator():
+def _write_bible(tmp_path):
+    # WHY tmp fixture: the engine ships no built-in cast — validation tests
+    # supply the show bible explicitly, like a show project would.
+    bible = tmp_path / "show_bible.json"
+    bible.write_text(json.dumps({"characters": {
+        "ALEX": {"description": "Lead."}, "SAM": {"description": "Co-lead."}}}))
+    return str(bible)
+
+def test_character_validator(tmp_path):
+    bible = _write_bible(tmp_path)
     # Valid Script
     scene1 = ScriptScene(
         scene_number=1,
         setting="Living Room",
-        dialogue=[{"BOB": "Hello"}, {"LUM": "Hi"}],
+        dialogue=[{"ALEX": "Hello"}, {"SAM": "Hi"}],
         visual_action_notes="Walks in"
     )
     script_valid = SitcomScript(
         script_id="script_1",
         title="Episode 1",
         theme="Friendship",
-        characters=["BOB", "LUM"],
+        characters=["ALEX", "SAM"],
         scenes=[scene1]
     )
 
@@ -35,9 +44,20 @@ def test_character_validator():
         scenes=[scene2]
     )
 
-    # Assuming docs/CHARACTER_BIBLE.json exists and contains BOB and LUM
-    assert validate_script_characters(script_valid) == True
-    assert validate_script_characters(script_invalid) == False
+    assert validate_script_characters(script_valid, bible) == True
+    assert validate_script_characters(script_invalid, bible) == False
+
+def test_validator_tolerates_no_bible(monkeypatch):
+    # WHY: no bible configured is a supported engine state (per-show input).
+    from src.config import settings
+    monkeypatch.setattr(settings, "CHARACTER_BIBLE_PATH", "")
+    monkeypatch.delenv("CHARACTER_BIBLE_PATH", raising=False)
+    scene = ScriptScene(
+        scene_number=1, setting="Living Room", dialogue=[{"ANYONE": "Hello"}],
+        visual_action_notes="Walks in")
+    script = SitcomScript(
+        script_id="s", title="T", theme="Th", characters=["ANYONE"], scenes=[scene])
+    assert validate_script_characters(script, None) == True
 
 @patch('src.scriptwriter.script_generator.genai.Client')
 def test_script_generation(mock_genai_client):
@@ -49,15 +69,15 @@ def test_script_generation(mock_genai_client):
         "script_id": "test_script",
         "title": "The Test Episode",
         "theme": "Testing",
-        "characters": ["BOB", "LUM"],
+        "characters": ["ALEX", "SAM"],
         "scenes": [
             {
                 "scene_number": 1,
                 "setting": "Coffee Shop",
                 "visual_action_notes": "Drinking coffee",
                 "dialogue": [
-                    {"BOB": "Did you run the tests?"},
-                    {"LUM": "Of course I did."}
+                    {"ALEX": "Did you run the tests?"},
+                    {"SAM": "Of course I did."}
                 ]
             }
         ]
@@ -80,5 +100,5 @@ def test_script_generation(mock_genai_client):
     assert script is not None
     assert script.title == "The Test Episode"
     assert len(script.characters) == 2
-    assert "BOB" in script.characters
+    assert "ALEX" in script.characters
     assert script.scenes[0].setting == "Coffee Shop"

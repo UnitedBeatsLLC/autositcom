@@ -10,4 +10,4 @@
 - **Health-driven tray actions:** tray menu 'Run cycle now' + balloon notification when a stage turns red.
 - **Dashboard render progress:** stream per-line TTS/compose progress from pipeline.log into the Renderer section.
 - **State schema:** version data/dashboard_state.json and validate it in src/config.py so dashboard and pipeline cannot drift.
-- **Bible-driven casting:** once the real BOB & LUM bible lands, add a dashboard character editor writing docs/CHARACTER_BIBLE.json.
+- **Bible-driven casting (done 0.4.0):** dashboard show-bible editor reads/writes the per-show `CHARACTER_BIBLE_PATH` file; validator passes when no bible is configured.

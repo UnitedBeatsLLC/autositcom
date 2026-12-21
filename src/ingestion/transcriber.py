@@ -8,7 +8,14 @@ from src.config import settings
 from src.schemas import TranscriptChunk
 
 class AudioTranscriber:
-    def __init__(self, model_size="tiny", device="cpu", compute_type="int8"):
+    def __init__(self, model_size=None, device="cpu", compute_type="int8"):
+        # Explicit arg wins (tests, one-off runs); otherwise the dashboard
+        # Ingestion form value applies; "tiny" is the last resort.
+        if model_size is None:
+            try:
+                from src.config import DashboardState
+                model_size = DashboardState(**json.load(open("data/dashboard_state.json"))).whisper_model
+            except Exception: model_size = "tiny"
         # Ensure the transcript storage directory exists
         os.makedirs(settings.TRANSCRIPT_STORAGE_DIR, exist_ok=True)
         self.output_file = os.path.join(settings.TRANSCRIPT_STORAGE_DIR, "transcripts.jsonl")

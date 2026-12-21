@@ -40,7 +40,7 @@ def lines(p): return sum(1 for _ in open(p)) if os.path.exists(p) else 0
 
 S = load_state()
 st.title("🎬 Autositcom Control Center")
-st.caption("BOB & LUM — record → transcribe → distill → script → render → publish. One page, no subpages.", help="Pipeline: src/ingestion → src/distiller → src/scriptwriter → src/renderer → src/publisher, orchestrated by src/main.py. Tray app: python -m src.tray")
+st.caption("record → transcribe → distill → script → render → publish. One page, no subpages.", help="Pipeline: src/ingestion → src/distiller → src/scriptwriter → src/renderer → src/publisher, orchestrated by src/main.py. Tray app: python -m src.tray")
 
 # ── 1. STATUS + LATEST EPISODE (highest value) ──────────────────────────────
 st.header("📺 Latest Episode & Pipeline Health", help="Start here: is the pipeline producing? Watch the newest render and headline counts.")
@@ -62,7 +62,7 @@ if lv:
     vc, dc = st.columns([2, 1])
     vc.video(lv)
     dc.write(f"**File:** `{os.path.basename(lv)}`\n\n**Created:** {time.ctime(os.path.getctime(lv))}\n\n**Size:** {os.path.getsize(lv)//1024} KB")
-    if dc.button("▶ Publish this episode now", help="Calls SocialUploader.publish_all() for YouTube/TikTok/X per Publisher toggles below. Currently MOCK — no real posts."): st.toast("Mock publish queued (no live APIs yet)", icon="📤")
+    if dc.button("▶ Publish this episode now (mock — no live posting)", help="MOCK ONLY: publisher has no live APIs (ROADMAP Phase 2 OAuth). It logs intent via SocialUploader.publish_all() but posts nothing. Land OAuth to enable live posting per the Publisher toggles below."): st.toast("Mock publish queued — no live post (publisher OAuth not landed yet)", icon="📤")
 else: st.info("No episodes yet — run a cycle below or drop WAVs into the ingest folder. (Renderer writes MP4s to RENDER_OUTPUT_DIR.)")
 
 # ── 2. PIPELINE CONTROLS ────────────────────────────────────────────────────
@@ -70,15 +70,18 @@ st.header("▶ Pipeline Controls", help="src/main.py run_pipeline_iteration(): d
 a, b, d = st.columns(3)
 if a.button("▶ Run one full cycle now", help="Spawns `python -m src.main --once` (BelowNormal) using the Distiller threshold saved below; output tails in Logs & Data Browser (data/pipeline.log). Needs GEMINI_API_KEY for live stages."):
     st.success(f"Pipeline cycle started (PID {run_once()}) — watch Logs below.")
-d.selectbox("Cycle interval (hours)", [1, 6, 12, 24], index=0, key="interval", help="How often main.py repeats. It sleeps 3600s by default between iterations.")
-b.toggle("Auto-cycle enabled", value=S.get("auto", False), key="auto", help="When on, the orchestrator loops forever. When off, only manual cycles run.", on_change=lambda: (S.update(auto=st.session_state.auto), save_state(S)))
+_iv = [1, 6, 12, 24]; _iv0 = int(S.get("cycle_hours", 1))
+d.selectbox("Cycle interval (hours)", _iv, index=_iv.index(_iv0) if _iv0 in _iv else 0, key="interval", help="Pipeline loop sleep between iterations, read by src/main.py every cycle.", on_change=lambda: (S.update(cycle_hours=st.session_state.interval), save_state(S)))
+b.toggle("Auto-cycle enabled", value=bool(S.get("auto", True)), key="auto", help="When on, the pipeline service loops forever. When off, it exits after one iteration and only manual cycles run.", on_change=lambda: (S.update(auto=st.session_state.auto), save_state(S)))
 
 # ── 3. INGESTION & TRANSCRIPTION ────────────────────────────────────────────
 st.header("🎙 Ingestion & Transcription", help="src/ingestion/: audio_receiver watches a folder, chunks audio; transcriber runs faster-whisper and appends TranscriptChunks.")
 i1, i2, i3 = st.columns(3)
-i1.number_input("Chunk length (sec)", 30, 3600, S.get("chunk", 300), 30, help="audio_receiver chunk_length_ms (default 300000 ms = 5 min). Shorter = lower latency, more files.")
-i2.number_input("Overlap (sec)", 0, 60, S.get("overlap", 10), help="overlap_ms (default 10000) so words at chunk boundaries are not lost.")
-i3.selectbox("Whisper model", ["tiny", "base", "small", "medium", "large-v3"], index=0, help="AudioTranscriber(model_size). tiny = fastest/CPU-friendly; large-v3 = best accuracy, needs GPU. Device/compute: cpu/int8 default.")
+_wopts = ["tiny", "base", "small", "medium", "large-v3"]; _wcur = S.get("whisper_model", "tiny")
+chunk = i1.number_input("Chunk length (sec)", 30, 3600, int(S.get("chunk_secs", 300)), 30, help="audio_receiver chunk_length_ms. Applies to the listener/transcriber on their next start.")
+overlap = i2.number_input("Overlap (sec)", 0, 60, int(S.get("overlap_secs", 10)), help="overlap_ms so words at chunk boundaries are not lost. Applies on next start.")
+whisper = i3.selectbox("Whisper model", _wopts, index=_wopts.index(_wcur) if _wcur in _wopts else 0, help="AudioTranscriber(model_size). tiny = fastest/CPU-friendly; large-v3 = best accuracy, needs GPU. Applies on next start.")
+if st.button("Save ingestion settings", help="Persists chunk/overlap/model to data/dashboard_state.json; the listener and transcriber read them on next start."): S.update(chunk_secs=int(chunk), overlap_secs=int(overlap), whisper_model=whisper); save_state(S); st.success(f"Ingestion saved — chunk {int(chunk)}s / overlap {int(overlap)}s / {whisper} (applies on next start).")
 st.text_input("Ingest watch folder", settings.AUDIO_INGEST_DIR, help="AUDIO_INGEST_DIR. Drop .wav files here; watchdog on_created → process_audio → transcription.", disabled=True)
 st.toggle("Speaker diarization (pyannote)", value=False, help="NOT YET IMPLEMENTED: transcriber currently emits speaker_id='unknown_speaker'. Toggle is a placeholder tracked in TODO.md.", disabled=True)
 
@@ -86,31 +89,43 @@ st.toggle("Speaker diarization (pyannote)", value=False, help="NOT YET IMPLEMENT
 st.header("✂ Content Distiller", help="src/distiller/topic_extractor.py: Gemini 2.5 Pro reads recent TranscriptChunks and returns ExtractedTopics ranked by comedy_score.")
 with st.form("distiller"):
     thr = st.slider("Comedy score threshold", 1.0, 10.0, float(S.get("threshold", 7.0)), 0.5, help="TopicExtractor(comedy_threshold), read by src/main.py load_comedy_threshold() on every cycle. Only topics scoring above this become scripts. Lower = more episodes, weaker jokes.")
-    st.number_input("Recent chunks to scan", 1, 500, 50, help="read_recent_chunks(transcripts.jsonl) window fed to Gemini per cycle.")
-    if st.form_submit_button("Save distiller settings"): S.update(threshold=thr); save_state(S); st.success(f"Threshold {thr} saved — next cycle will use it.")
+    recent = st.number_input("Recent chunks to scan", 1, 500, int(S.get("recent_chunks", 50)), help="Newest N transcript rows fed to Gemini per cycle (src/main.py load_recent_chunks).")
+    if st.form_submit_button("Save distiller settings"): S.update(threshold=thr, recent_chunks=int(recent)); save_state(S); st.success(f"Threshold {thr} + last {int(recent)} chunks saved — next cycle will use them.")
 
 # ── 5. SCRIPTWRITER & LORE ──────────────────────────────────────────────────
-st.header("✍ Scriptwriter & Lore Validation", help="src/scriptwriter/: ScriptGenerator builds a SitcomScript from the top topic; validator.py checks every character against docs/CHARACTER_BIBLE.json.")
+st.header("✍ Scriptwriter & Lore Validation", help="src/scriptwriter/: ScriptGenerator builds a SitcomScript from the top topic; validator.py checks every character against the show project's cast bible (a per-show input, never engine data).")
 s1, s2 = st.columns(2)
-bible_text = s1.text_area("Character bible (docs/CHARACTER_BIBLE.json)", open("docs/CHARACTER_BIBLE.json").read() if os.path.exists("docs/CHARACTER_BIBLE.json") else "{}", height=160, key="bible_edit", help="Canonical BOB & LUM characters. validate_script_characters() rejects scripts inventing unlisted characters. Edit the DRAFT descriptions here with the real screenplay text, then Save.")
-if s1.button("Save character bible", help="Writes docs/CHARACTER_BIBLE.json after JSON + non-empty 'characters' validation. The next generated script is validated against the saved cast."):
+_eff_bible_path = S.get("bible_path") or getattr(settings, "CHARACTER_BIBLE_PATH", "")
+bible_path = s1.text_input("Show bible path (per-show input)", _eff_bible_path, key="bible_path", help="Path to this show's character bible JSON ({'characters': {...}}). Saved to dashboard state so the next pipeline cycle uses it; falls back to CHARACTER_BIBLE_PATH in .env. Empty = no bible: the validator assumes scripts are valid.")
+bible_text = s1.text_area("Show cast / character bible (per-show JSON)", open(st.session_state.get("bible_path", _eff_bible_path)).read() if st.session_state.get("bible_path", _eff_bible_path) and os.path.exists(st.session_state.get("bible_path", _eff_bible_path)) else "{}", height=160, key="bible_edit", help="This show's cast. validate_script_characters() rejects scripts inventing unlisted characters (case-insensitive). Paste the show's cast JSON here, then Save.")
+if s1.button("Save show bible", help="Writes the path above after JSON + non-empty 'characters' validation, and persists the path to dashboard state so src/main.py uses it next cycle."):
     try:
-        parsed = json.loads(bible_text); assert parsed.get("characters"), "missing 'characters'"
-        open("docs/CHARACTER_BIBLE.json", "w").write(json.dumps(parsed, indent=4)); s1.success(f"Bible saved — cast: {', '.join(parsed['characters'])}")
+        _bp = st.session_state.get("bible_path", _eff_bible_path)
+        if not _bp: raise ValueError("no bible path — set the path field or CHARACTER_BIBLE_PATH first")
+        parsed = json.loads(st.session_state.get("bible_edit", "{}")); assert parsed.get("characters"), "missing 'characters'"
+        os.makedirs(os.path.dirname(os.path.abspath(_bp)) or ".", exist_ok=True)
+        open(_bp, "w").write(json.dumps(parsed, indent=4)); S.update(bible_path=_bp); save_state(S); s1.success(f"Bible saved — cast: {', '.join(parsed['characters'])}")
     except Exception as e: s1.error(f"Not saved: {e}")
-s2.selectbox("Episode template", ["standard", "cold-open", "bottle", "clip-show"], help="docs/EPISODE_TEMPLATES.md structures. Passed as context to ScriptGenerator.generate_script().")
-if s2.button("Check character bible", help="Loads docs/CHARACTER_BIBLE.json via validator.load_character_bible() and lists canonical characters. Full validate_script_characters() runs inside ScriptGenerator on each generated script."):
+_topts = ["standard", "cold-open", "bottle", "clip-show"]; _tcur = S.get("episode_template", "standard")
+s2.selectbox("Episode template", _topts, index=_topts.index(_tcur) if _tcur in _topts else 0, key="episode_template", help="docs/EPISODE_TEMPLATES.md structure. Saved to dashboard state; ScriptGenerator adds it to the prompt and src/main.py passes it every cycle.", on_change=lambda: (S.update(episode_template=st.session_state.episode_template), save_state(S)))
+if s2.button("Check show bible", help="Loads the path above via validator.load_character_bible() and lists its characters. Full validate_script_characters() runs inside ScriptGenerator on each generated script."):
     try:
         from src.scriptwriter.validator import load_character_bible
-        s2.success(f"Bible OK — canonical characters: {', '.join(sorted(load_character_bible()))}")
+        cast = sorted(load_character_bible(st.session_state.get("bible_path", _eff_bible_path) or None))
+        s2.success(f"Bible OK — characters: {', '.join(cast)}" if cast else "No bible configured — validation passes any cast.")
     except Exception as e: s2.error(f"Bible failed to load: {e}")
 
 # ── 6. RENDERER ─────────────────────────────────────────────────────────────
 st.header("🎞 Renderer (TTS + Video)", help="src/renderer/: TTSEngine (edge-tts) voices each dialogue line + writes SRT; VideoComposer (moviepy) composites vertical video.")
-r1, r2, r3 = st.columns(3)
-r1.selectbox("TTS voice engine", ["edge-tts", "elevenlabs"], index=0, help="edge-tts is free/default. elevenlabs needs ELEVENLABS_API_KEY and is not yet wired in TTSEngine.")
-r2.selectbox("Video size", ["1080x1920 (vertical)", "1920x1080", "1080x1080"], help="VideoComposer(width, height). Vertical 1080×1920 suits TikTok/Shorts/Reels.")
-r3.toggle("Burn subtitles (SRT)", value=True, help="TTSEngine.generate_srt() timings burned into frames via moviepy. Needs ImageMagick policy fix in Docker (see DEPLOY.md).")
+with st.form("renderer"):
+    r1, r2, r3 = st.columns(3)
+    _eopts = ["edge-tts", "elevenlabs"]; _ecur = S.get("tts_engine", "edge-tts")
+    eng = r1.selectbox("TTS voice engine", _eopts, index=_eopts.index(_ecur) if _ecur in _eopts else 0, help="edge-tts is free/default and fully wired. elevenlabs persists your choice but falls back to edge-tts with a logged [RENDER] note until Phase 2 wires it.")
+    _vopts = ["1080x1920 (vertical)", "1920x1080", "1080x1080"]; _vcur = S.get("video_size", "1080x1920 (vertical)")
+    vsz = r2.selectbox("Video size", _vopts, index=_vopts.index(_vcur) if _vcur in _vopts else 0, help="VideoComposer(width, height), read every cycle. Vertical 1080×1920 suits TikTok/Shorts/Reels.")
+    subs = r3.toggle("Burn subtitles (SRT)", value=bool(S.get("burn_subtitles", True)), help="Off = solid color backgrounds, no text overlay. Needs ImageMagick policy fix in Docker when on (see DEPLOY.md).")
+    if st.form_submit_button("Save renderer settings"): S.update(tts_engine=eng, video_size=vsz, burn_subtitles=bool(subs)); save_state(S); st.success(f"Renderer saved — {eng} / {vsz} / subtitles {'on' if subs else 'off'}.")
+if S.get("tts_engine") == "elevenlabs": st.caption("ElevenLabs is requested but not wired yet — cycles use edge-tts and log the fallback.")
 from src.main import parse_render_progress
 _rp = parse_render_progress(open(LOG, errors="ignore").read() if os.path.exists(LOG) else "")
 if _rp["total"]: st.progress(_rp["done"] / _rp["total"], text=f"TTS progress {_rp['done']}/{_rp['total']} lines — live from data/pipeline.log ([RENDER] markers)")
@@ -123,10 +138,10 @@ p = st.columns(3)
 saved = S.get("platforms") or ["youtube", "tiktok", "x"]
 for i, (name, fn) in enumerate([("YouTube", "upload_to_youtube"), ("TikTok", "upload_to_tiktok"), ("X (Twitter)", "upload_to_x")]):
     p[i].toggle(f"Publish to {name}", value=fn.split("_")[-1] in saved or (name == "X (Twitter)" and "x" in saved), key=f"pub{i}", help=f"SocialUploader.{fn}() via publish_all(platforms=...), read by src/main.py load_platforms(). Mock: logs intent, returns success without posting.")
-if st.button("Save publisher selection", help="Persists the toggles above to data/dashboard_state.json; the next pipeline cycle publishes only to the enabled platforms."):
+st.text_input("Title template", S.get("title_template", "Autositcom: {title} (Shorts)"), key="title_template", help="{title} = episode title. Saved with the button below; SocialUploader uses it on the next publish.")
+if st.button("Save publisher selection", help="Persists the template + toggles above to data/dashboard_state.json; the next pipeline cycle publishes only to the enabled platforms."):
     plats = [k for k, i in [("youtube", 0), ("tiktok", 1), ("x", 2)] if st.session_state.get(f"pub{i}", True)]
-    S.update(platforms=plats); save_state(S); st.success(f"Publishing to: {', '.join(plats) or 'nothing'}")
-st.text_input("Title template", "{title} — BOB & LUM", help="_extract_metadata() builds title/description/tags from the SitcomScript for every platform.")
+    S.update(platforms=plats, title_template=st.session_state.get("title_template", S.get("title_template", "Autositcom: {title} (Shorts)"))); save_state(S); st.success(f"Publishing to: {', '.join(plats) or 'nothing'}")
 
 # ── 8. CONFIGURATION & LOGS ─────────────────────────────────────────────────
 st.header("⚙ Configuration", help="src/config.py PipelineSettings (pydantic-settings, .env). Secrets are masked; edit .env and restart to apply — never paste keys into this page.")

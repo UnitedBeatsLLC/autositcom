@@ -7,8 +7,20 @@ from watchdog.events import FileSystemEventHandler
 from src.config import settings
 
 class AudioIngestHandler(FileSystemEventHandler):
-    def __init__(self, chunk_length_ms=300000, overlap_ms=10000):
+    def __init__(self, chunk_length_ms=None, overlap_ms=None):
         super().__init__()
+        # Explicit args win (tests, one-off runs); otherwise the dashboard
+        # Ingestion form values apply; hardcoded values are the last resort.
+        if chunk_length_ms is None or overlap_ms is None:
+            try:
+                import json
+                from src.config import DashboardState
+                s = DashboardState(**json.load(open("data/dashboard_state.json")))
+                if chunk_length_ms is None: chunk_length_ms = int(s.chunk_secs * 1000)
+                if overlap_ms is None: overlap_ms = int(s.overlap_secs * 1000)
+            except Exception:
+                if chunk_length_ms is None: chunk_length_ms = 300000
+                if overlap_ms is None: overlap_ms = 10000
         self.chunk_length_ms = chunk_length_ms
         self.overlap_ms = overlap_ms
 
@@ -56,9 +68,9 @@ class AudioIngestHandler(FileSystemEventHandler):
         except Exception as e:
             print(f"Error processing {file_path}: {e}")
 
-def start_listening():
+def start_listening(chunk_length_ms=None, overlap_ms=None):
     os.makedirs(settings.AUDIO_INGEST_DIR, exist_ok=True)
-    event_handler = AudioIngestHandler()
+    event_handler = AudioIngestHandler(chunk_length_ms=chunk_length_ms, overlap_ms=overlap_ms)
     observer = Observer()
     observer.schedule(event_handler, settings.AUDIO_INGEST_DIR, recursive=False)
     observer.start()

@@ -1,4 +1,9 @@
 # CHANGELOG.md
+## [0.4.1] - 2026-12-21
+### Fixed
+- Template control wired end to end; Publish-now honestly mock-labelled; title-template ordering; bible-path persistence (state outranks env); case-insensitive bible validation; new docs/EPISODE_TEMPLATES.md; `run_extraction()` honors the dashboard `recent_chunks` window (fallback 50).
+- Test isolation: bible dashboard tests back up/restore `data/dashboard_state.json` so saved `bible_path` cannot leak between tests.
+- Verified: full suite green 37 passed on `.venv312` (Python 3.12.10) after repairing env (`numpy` 2.5.4 DLL → `1.26.4`, `cryptography` → `51.0.1`, `tokenizers` → `0.19.1` for `faster-whisper<1`). Live dashboard probe: `127.0.0.1:8501/` 200 + `/_stcore/health` ok (headless, stopped after check).
 ## [0.1.0] - 2024-10-24
 ### Added
 - Initial project scaffolding and architecture design.
@@ -88,3 +93,11 @@
 ## [0.3.7] - 2026-11-14
 ### Added
 - AppTest coverage for the episode-present dashboard branch (st.video + Publish button render without exception), closing the branch-coverage gap that hid the 0.3.6 crash.
+
+## [0.4.0] - 2026-12-15
+### Changed
+- Autositcom is now a generic sitcom pipeline engine: it ships no built-in character bible. Any show bible is a per-show input via `CHARACTER_BIBLE_PATH` (`.env` / show project path); the validator tolerates a missing bible (assumes valid) and `ScriptGenerator` takes the bible from explicit text/path or that config, never a baked-in file.
+- Dashboard Scriptwriter section is now a generic per-show cast editor (path field + JSON textarea + Save/Check); the "Canonical BOB & LUM characters" copy and the `docs/CHARACTER_BIBLE.json` default are gone. Draft `docs/CHARACTER_BIBLE.json` retired (preserved outside the engine; physical deletion pending shell access).
+- Docs reframed (README/HANDOFF/TODO/ROADMAP/VISION/IDEAS): engine = reusable pipeline, BOB & LUM = first application. The "real BOB & LUM bible" blocker is closed by this ruling and removed from blocker lists.
+- Tests use generic fixtures (`tests/test_dashboard_bible.py`, `tests/test_scriptwriter.py`: tmp per-show bibles, ALEX/SAM cast); suite-green status UNVERIFIED this cycle (shell down, 0 tests run — see fleet report).
+- Renderer voice/color maps are documented defaults any show can override (`TTSEngine(voice_map=...)`, `VideoComposer(char_colors=...)`).

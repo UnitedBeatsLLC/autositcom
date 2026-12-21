@@ -1,7 +1,7 @@
-# HANDOFF.md — Autositcom session handoff (v0.3.2, 2026-11-13)
+# HANDOFF.md — Autositcom session handoff (v0.4.0, 2026-12-15)
 
 ## What this project is
-"BOB & LUM" automated sitcom pipeline: record real conversations → transcribe
+Generic automated sitcom pipeline engine (first show: "BOB & LUM"): record real conversations → transcribe
 (faster-whisper) → distill topics (Gemini) → generate lore-checked scripts →
 render vertical video (edge-tts + moviepy) → publish (YouTube/TikTok/X, mock).
 Five subsystems in `src/{ingestion,distiller,scriptwriter,renderer,publisher}`,
@@ -34,10 +34,7 @@ orchestrated by `src/main.py`, operated from `src/dashboard.py` + `src/tray.py`.
    pending. Re-authenticate Git, then `git push origin main`.
 2. **No live episode yet**: needs `GEMINI_API_KEY` in `.env` (dashboard shows
    keys configured 0/4) plus real transcripts in `data/transcripts/`.
-3. **Character bible is placeholder**: `docs/CHARACTER_BIBLE.json` contains
-   Seinfeld characters (JERRY/GEORGE/ELAINE/KRAMER), NOT BOB & LUM. Replace
-   from robertpelloni.com/script before any live script generation. Voice/color
-   maps in `tts_engine.py`/`video_composer.py` key off those same names.
+3. **No built-in cast (by design)**: the engine ships no character bible — each show supplies its own via `CHARACTER_BIBLE_PATH` (validator assumes valid when missing). The retired draft `docs/CHARACTER_BIBLE.json` is pending deletion (preserved at `retired-CHARACTER_BIBLE.json.bak` outside the engine). Renderer voice/color maps keep generic defaults any show can override.
 4. **Publisher is mock**: `publish_all(platforms=...)` filtering works, but
    uploads are simulated; real OAuth (YouTube/TikTok/X) is ROADMAP Phase 2.
 5. **Diarization mock**: transcriber emits `unknown_speaker`; pyannote pending.
@@ -53,11 +50,26 @@ commit named `feat/docs: vX.Y.Z ...`). Pushes fail until item 1 is fixed.
 
 ## Next recommended steps (in order)
 1. Human: fix Git auth + push; add `GEMINI_API_KEY` to `.env`.
-2. Replace character bible with real BOB & LUM entries; update voice/color maps.
+2. Point `CHARACTER_BIBLE_PATH` at the show project's cast bible (per show); engine default is no bible (validation passes).
 3. Run one live `--once` cycle on real transcripts; watch the dashboard.
 4. Real publisher OAuth; pyannote diarization; Python 3.12 CI for full suite.
 
+## Update 2026-12-21 cont. (code-read verification; shell still down, no tests run, nothing committed/pushed)
+- All Round-2 wiring claims verified in code (read-only): distiller window, ingestion settings, TTS/size/subtitles, title template, cycle/auto, episode template, bible persistence, case-insensitive validator, `docs/EPISODE_TEMPLATES.md`, `run_extraction()` window. Runtime green still needs shell recovery + suite + live cycle.
+- Edge :9222 lists a general "(2) Chat — Bobbi" Muse.ai tab (not project-scoped) and no autositcom dashboard tab; no debate posted (no tab-driving tool without shell). Secrets: none in repo files, only key-name references + DEPLOY.md placeholder.
+## Update 2026-12-21 cont.2 (read-only; shell still down, no tests run, nothing committed/pushed)
+- Re-verified dashboard/main/tray wiring in code; `127.0.0.1:8501` actively refused (dashboard not running); `:9222` still no autositcom tab and only the general Muse.ai chat, so no debate and no crawl. Deltas recorded to TODO.md cont.2. Still needs: sandbox recovery, suite green, git auth + push, valid GEMINI key, live cycle.
+## Update 2026-12-21 cycle (shell still down, one minimal fix + docs, UNVERIFIED — no tests run, nothing committed/pushed)
+- `src/distiller/topic_extractor.py run_extraction()` now honors the dashboard `recent_chunks` window (fallback 50), matching `src/main.py`. Read-only audit: no secret values in repo files; `.env` present and gitignored (values never read); no `.gitmodules` (no submodules); single-project portfolio (autositcom engine = Tier 1; Phase 2/3 OAuth/diarization/live-stream = Tier 3 warm via docs only). BLOCKED: shell `sandbox enforcement unavailable` — git fetch/pull, pytest, pip-freeze pins, push all idle. Edge CDP directly fetchable: only Borg/HyperNexus/extension tabs, no Muse.ai project chat and no autositcom dashboard tab, so no multi-model debate and no route crawl. VERSION stays 0.4.0 until the suite goes green.
+## Update 0.4.1 RELEASED (2026-12-21, full suite green 37/37, committing now)
+- Env repaired in `.venv312`: `numpy 2.5.4→1.26.4` (DLL), `cryptography→51.0.1`, `tokenizers→0.19.1` (faster-whisper compat). Full `pytest tests/` green. Bible dashboard tests isolate `data/dashboard_state.json`. Live dashboard: `127.0.0.1:8501/` 200 + `/_stcore/health` ok (headless, own PID stopped). Edge `:9222` shows general Muse tab + app tabs, no project chat and no autositcom tab — no debate posted (read-only fetch). Remaining human items: push auth, `GEMINI_API_KEY`, live `--once`, deliberate `pip freeze` pins (pandas 3 vs numpy 1 tension noted).
+## Update 0.4.1-queued (2026-12-20, shell down, code+docs in working tree, UNVERIFIED — no tests run, nothing committed/pushed)
+- Round-2 fixes implemented: template wiring, honest mock Publish-now, title order, bible-path persistence, case-insensitive validator, new `docs/EPISODE_TEMPLATES.md`. BLOCKED 2026-12-21: single shell probe failed (`sandbox enforcement unavailable: windows_elevated setup_required: sandbox users are not ready`), no retry — git fetch/pull + submodule sync, pytest suite, pip-freeze pins, Edge CDP crawl, push all idle. Needs human: sandbox recovery, then `GEMINI_API_KEY` + git auth. VERSION stays 0.4.0 (patch bump only after green suite).
 ## Update 0.3.3
-- FULL SUITE GREEN: Python 3.12 exists on this machine; .venv312 created, `pip install -r requirements.txt` succeeds, **32/32 tests pass** including ingestion+renderer. scripts/run.ps1 now prefers .venv312. GEMINI_API_KEY + OPENAI + ELEVENLABS are set in the ambient environment (no .env file; YOUTUBE/TIKTOK unset). Remaining human blockers: git push auth, real BOB & LUM bible. A live cycle is now possible once real transcripts exist.
+- FULL SUITE GREEN: Python 3.12 exists on this machine; .venv312 created, `pip install -r requirements.txt` succeeds, **32/32 tests pass** including ingestion+renderer. scripts/run.ps1 now prefers .venv312. GEMINI_API_KEY + OPENAI + ELEVENLABS are set in the ambient environment (no .env file; YOUTUBE/TIKTOK unset). Remaining human blockers: git push auth, show cast bible (since 0.4.0 a per-show `CHARACTER_BIBLE_PATH` input, no longer an engine blocker). A live cycle is now possible once real transcripts exist.
 - Live-cycle attempt (0.3.4): seeded sample transcripts, ran --once on .venv312. Result: Gemini returned 401 UNAUTHENTICATED / ACCESS_TOKEN_TYPE_UNSUPPORTED - the ambient GEMINI_API_KEY is not a valid Gemini API key. Pipeline degraded correctly (error logged, 'No high-value topics', exit 0, no crash). Seeded sample removed afterward. Human must supply a valid Gemini key (aistudio.google.com) in .env as GEMINI_API_KEY.
 - RESOLVED (2026-11-13): git push works. Root cause was the machine-level GITHUB_TOKEN env var (invalid/401) shadowing a valid gh keyring login (robertpelloni). Fix for future shells: delete or replace GITHUB_TOKEN, or run $env:GITHUB_TOKEN=$null before git/gh commands. All commits through 0.3.4+compose pushed to origin/main.
+## Update 2026-12-21 cont.3 (read-only; shell still down, no tests run, nothing committed/pushed)
+- Portfolio: single-project (autositcom engine = Tier 1; Phase 2/3 OAuth/diarization/live-stream = Tier 3 warm via docs only). No `.gitmodules` (no submodules). Workspace root carries ~50 staging files (`FLEET-CYCLE-ENTRY-*`, `fleet-cycle-*`, `retired-CHARACTER_BIBLE.json.bak`) pending a shelled cleanup + `git rm docs/CHARACTER_BIBLE.json`.
+- Verified in code: one-page dashboard with labelled controls + help; state validated by `DashboardState`, loaders fall back to defaults; Run Cycle BelowNormal `--once`; tray shares `parse_stage_health()` with clean stop/quit; publisher mock-labelled; `run_extraction()` honors `recent_chunks`; validator case-insensitive; no secret values in repo files.
+- QA: `127.0.0.1:8501` refused (dashboard down, fetch-verified); `:9222/json/list` reachable via fetch (no autositcom tab, no project-scoped Muse.ai chat) so no debate and no crawl. Blocked: sandbox recovery, suite green, git auth + push, valid `GEMINI_API_KEY`, live cycle. VERSION stays 0.4.0.

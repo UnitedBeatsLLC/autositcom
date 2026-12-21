@@ -12,10 +12,10 @@ class TopicExtractor:
         self.client = genai.Client(api_key=settings.GEMINI_API_KEY)
         self.model_name = "gemini-2.5-pro"
 
-    def read_recent_chunks(self, filepath: str) -> list[TranscriptChunk]:
+    def read_recent_chunks(self, filepath: str, limit: int | None = None) -> list[TranscriptChunk]:
         """
-        Reads all chunks from the JSONL file. In a real scenario, this would filter
-        by a time interval (e.g., last 24 hours).
+        Reads chunks from the JSONL file, newest last. limit caps the window to
+        the most recent N rows (the dashboard Distiller control); None = all.
         """
         chunks = []
         if not os.path.exists(filepath):
@@ -26,6 +26,9 @@ class TopicExtractor:
                 if line.strip():
                     chunk_data = json.loads(line)
                     chunks.append(TranscriptChunk(**chunk_data))
+        if limit is not None:
+            try: chunks = chunks[-max(1, int(limit)):]
+            except Exception: pass
         return chunks
 
     def extract_topics(self, chunks: list[TranscriptChunk]) -> list[ExtractedTopic]:
@@ -67,7 +70,14 @@ class TopicExtractor:
 def run_extraction():
     extractor = TopicExtractor()
     transcripts_file = os.path.join(settings.TRANSCRIPT_STORAGE_DIR, "transcripts.jsonl")
-    chunks = extractor.read_recent_chunks(transcripts_file)
+    # WHY: honor the dashboard Distiller window like src.main does; standalone
+    # runs otherwise scan the whole history. Falls back to 50 on bad state.
+    try:
+        from src.config import DashboardState
+        limit = DashboardState(**json.load(open("data/dashboard_state.json"))).recent_chunks
+    except Exception:
+        limit = 50
+    chunks = extractor.read_recent_chunks(transcripts_file, limit=limit)
     topics = extractor.extract_topics(chunks)
 
     print(f"Extracted {len(topics)} topics with score >= {extractor.comedy_threshold}")

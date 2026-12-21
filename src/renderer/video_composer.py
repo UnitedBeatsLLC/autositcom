@@ -5,13 +5,15 @@ from src.schemas import SitcomScript, RenderedEpisode
 from src.config import settings
 
 class VideoComposer:
-    def __init__(self, width=1080, height=1920):
+    def __init__(self, width=1080, height=1920, char_colors: Dict[str, tuple] | None = None, burn_subtitles: bool = True):
         self.width = width
         self.height = height
+        self.burn_subtitles = burn_subtitles
         os.makedirs(settings.RENDER_OUTPUT_DIR, exist_ok=True)
 
-        # Color palette mapping for characters
-        self.char_colors = {
+        # Default color palette for the first show; shows supply their own
+        # per-character colors (any unlisted character renders on black).
+        self.char_colors = char_colors or {
             "BOB": (0, 0, 255),    # Blue
             "LUM": (255, 0, 0)     # Red
         }
@@ -33,21 +35,25 @@ class VideoComposer:
         # We need to manually set fps on ColorClip if it's missing (MoviePy v2 requirement)
         bg_clip = bg_clip.with_fps(24)
 
-        # Create text overlay
-        try:
-            txt_clip = TextClip(
-                text=f"{char_name}:\n{audio_asset['text']}",
-                font="Arial",
-                font_size=50,
-                color='white',
-                method="caption",
-                size=(self.width - 100, None) # Allow wrapping
-            )
-            # Position at center, match duration
-            txt_clip = txt_clip.with_position('center').with_duration(duration)
-        except Exception as e:
-            # Fallback if ImageMagick is not configured correctly on host
-            print(f"Warning: Text rendering failed, using empty text overlay. Error: {e}")
+        # Create text overlay, unless the dashboard Renderer toggle is off.
+        txt_clip = None
+        if self.burn_subtitles:
+            try:
+                txt_clip = TextClip(
+                    text=f"{char_name}:\n{audio_asset['text']}",
+                    font="Arial",
+                    font_size=50,
+                    color='white',
+                    method="caption",
+                    size=(self.width - 100, None) # Allow wrapping
+                )
+                # Position at center, match duration
+                txt_clip = txt_clip.with_position('center').with_duration(duration)
+            except Exception as e:
+                # Fallback if ImageMagick is not configured correctly on host
+                print(f"Warning: Text rendering failed, using empty text overlay. Error: {e}")
+                txt_clip = None
+        if txt_clip is None:
             txt_clip = ColorClip(size=(self.width, self.height), color=bg_color, duration=duration).with_fps(24)
 
         # Composite video
