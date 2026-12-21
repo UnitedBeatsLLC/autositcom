@@ -46,3 +46,5 @@
 - Portfolio re-verified: single-project engine Tier 1; Phase 2/3 OAuth/diarization/live-stream Tier 3 warm. Dashboard down (no crawl); Edge general-Muse-tab-only, no debate post. Secrets clean. BLOCKED: sandbox recovery, then git auth + GEMINI_API_KEY + live --once.
 ## Progress 2026-12-21 cont.23 (/loop 29m -- read-only, shell down, docs only, no code changes)
 - Portfolio re-verified: single-project engine Tier 1; Phase 2/3 Tier 3 warm. Dashboard down (no crawl); Edge general-Muse-tab-only, no debate post. Secrets clean. BLOCKED: sandbox recovery, then git auth + GEMINI_API_KEY + live --once.
+## Progress 2026-12-21 cont.26 (/loop 29m escalated -- suite 37-green, docs commit+push next)
+- Escalated shell: fetch clean, main in sync, no submodules; tracked tree clean. Suite 37 passed on .venv312 (20.53s). Tiering unchanged: engine Tier 1, Phase 2/3 Tier 3 warm. Dashboard down (no crawl); Edge 38 tabs general-Muse-only, no debate post. Next: push doc leg, then valid GEMINI_API_KEY + live --once.
