@@ -126,6 +126,8 @@ commit named `feat/docs: vX.Y.Z ...`). Pushes fail until item 1 is fixed.
 - Portfolio: single-project engine Tier 1 (14 `src/**/*.py`, 10 `tests/test_*.py` via search); Phase 2/3 Tier 3 warm. No code changes.
 - Verified via fetch: dashboard `127.0.0.1:8501/` refused (down, no crawl); Edge `:9222/json/list` 200 -- general `https://muse.ai/` tab only, no project chat, no autositcom tab, so no debate post and no route crawl. Secrets sweep clean; `.env` untouched.
 - Blocked: sandbox recovery first (one probe, no retry), then git auth + valid `GEMINI_API_KEY` + live `--once`. VERSION stays 0.4.1.
+## Update 2026-12-21 cont.25 (/loop 29m escalated -- push done, suite 37-green, dashboard health/root 200)
+- Pushed cont.24 doc leg (main afc0ef7..93bb9ff); fetch clean, no submodules. Suite 37 passed on .venv312. Dashboard headless health + root 200, own PID stopped. Edge :9222 general Muse tab only, no debate post. Secrets clean; .env untouched. Still needs GEMINI_API_KEY + live --once. VERSION 0.4.1.
 ## Update 2026-12-21 cont.24 (/loop 29m -- read-only, shell down, nothing committed/pushed)
 - Portfolio: single-project engine Tier 1; Phase 2/3 Tier 3 warm. No code changes.
 - Verified via fetch: dashboard 127.0.0.1:8501/ refused (down); Edge :9222 200 -- general https://muse.ai/ tab only, no project chat, no autositcom tab, so no debate and no crawl. Secrets sweep clean; .env untouched.

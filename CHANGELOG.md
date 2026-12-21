@@ -1,4 +1,7 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-21 cont.25 -- docs only, escalated leg, no code changes)
+### Verified
+- Escalated leg: fetch clean, cont.24 doc leg pushed (afc0ef7..93bb9ff); full suite 37 passed on .venv312; dashboard headless health + root 200 (own server stopped); Edge CDP general Muse tab only, no project chat, no autositcom tab. No version bump.
 ## [Unreleased] (2026-12-21 cont.24 -- docs only, read-only file-leg, no code changes)
 ### Verified
 - Read-only leg: engine Tier 1 / Phase 2/3 Tier 3 warm re-verified, secrets sweep clean, dashboard 127.0.0.1:8501 refused (down), Edge CDP general https://muse.ai/ tab only with no project chat and no autositcom tab. Shell-blocked legs idle; no version bump.

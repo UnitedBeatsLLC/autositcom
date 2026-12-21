@@ -147,6 +147,11 @@
 - [x] Secrets sweep (search `sk-|AIza|ghp_` over `src/`+`docs/`): no hits -- clean. `.env` never read.
 - [x] Live surfaces (verified via fetch): `127.0.0.1:8501/` actively refused (dashboard down, no crawl); `:9222/json/list` 200 -- general `https://muse.ai/` tab only (title "Muse", not project-scoped), plus Borg/unitedbeats/libjruntime/RealEstateCRM/EmperorMusk/HyperNexus app tabs and blank tabs; no autositcom tab and no project-scoped chat, so no debate post and no route crawl (no tab-driving tool; external post needs 2-model consensus + Robert gate).
 - [ ] BLOCKED (one shell probe, no retry): shell `sandbox enforcement unavailable: windows_elevated setup_required` -- `git fetch/pull`, pytest, freeze pins, `git push` all idle. Needs human: sandbox recovery, then git auth + valid `GEMINI_API_KEY` + live `--once`. VERSION stays 0.4.1.
+## Cycle 2026-12-21 cont.25 (/loop 29m escalated -- push done, suite 37-green, dashboard health/root 200)
+- Git: fetch origin clean, main in sync, no .gitmodules (no submodules); committed cont.24 doc leg and pushed main afc0ef7..93bb9ff (remote moved to UnitedBeatsLLC/autositcom; 64 dependabot vulns flagged for Robert).
+- Suite: 37 passed on .venv312 (basetemp .pytest-tmp, no cacheprovider). No code touched.
+- Live surfaces: dashboard served headless, /_stcore/health 200 + / 200, own PID stopped; Edge :9222 up (general Muse tab only, no project-scoped chat, no autositcom tab) so no debate post and no full route crawl (no tab-driving tool; external send needs 2-model consensus + Robert gate).
+- Still needs: valid GEMINI_API_KEY + live --once; staging-pile archive parked for Robert. VERSION stays 0.4.1.
 ## Cycle 2026-12-21 cont.24 (/loop 29m -- read-only, shell down, no tests run, nothing committed/pushed)
 - Portfolio re-verified (search): DashboardState/parse_stage_health/publish_all hits in 10 files; single-project engine Tier 1, Phase 2/3 Tier 3 warm. No code changes.
 - Secrets sweep over src/+docs/: no hits -- clean. .env never read.
