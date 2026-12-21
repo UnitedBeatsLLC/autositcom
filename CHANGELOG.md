@@ -1,4 +1,7 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-21 cont.10 — docs only, suite re-verified 37-green, no code changes)
+### Verified
+- Escalated-shell leg: `fetch origin` clean, main in sync, no submodules; full suite 37 passed on `.venv312` (workspace `.pytest-tmp`); Edge CDP general `https://muse.ai/` tab only, no project chat, no `localhost:8501` tab; dashboard `127.0.0.1:8501` refused; secrets sweep clean. No version bump.
 ## [Unreleased] (2026-12-21 cont.8 — docs only, suite re-verified 37-green, no code changes)
 ### Verified
 - Escalated-shell leg: `fetch origin` clean (one new dependabot branch, main in sync); full suite 37 passed on `.venv312` with workspace `.pytest-tmp` (`%TEMP%` denied); Edge CDP general `https://muse.ai/` tab only, no project chat, no `localhost:8501` tab; dashboard `127.0.0.1:8501` refused; secrets sweep clean. No version bump.
