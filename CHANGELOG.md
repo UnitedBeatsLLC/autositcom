@@ -1,4 +1,7 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-21 cont.14 — docs only, suite re-verified 37-green, no code changes)
+### Verified
+- Escalated-shell leg: `fetch origin` clean, main in sync, no submodules; full suite 37 passed on `.venv312` (workspace `.pytest-tmp`); Edge CDP 53 tabs general `https://muse.ai/` only, no project chat, no `localhost:8501` tab; dashboard `127.0.0.1:8501` refused; secrets sweep clean. No version bump.
 ## [Unreleased] (2026-12-21 cont.11 — docs only, live QA crawl, 2 env/state defects fixed, no repo code changes)
 ### Verified
 - Live QA: dashboard served headless (health/root 200), full 8-section surface crawled in isolated browser, routes `/` + `/_stcore/health` 200, all controls truthful, edge inputs graceful, no console errors post-fix. Fixed: force-reinstalled `streamlit==1.67.0` in `.venv312` (missing `StreamlitSyntaxHighlighter` chunk caused console TypeError; env-only fix) + cleaned stale `.pytest-tmp` bible path from `data/dashboard_state.json` (no re-leak). Full suite 37 passed after fixes. Muse.ai sweep gated (no tab-driving tool + needs consensus/Robert); mobile/visual review open. No version bump.
