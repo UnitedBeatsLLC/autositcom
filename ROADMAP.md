@@ -50,5 +50,7 @@
 - Escalated shell: fetch clean, main in sync, no submodules; tracked tree clean. Suite 37 passed on .venv312 (20.53s). Tiering unchanged: engine Tier 1, Phase 2/3 Tier 3 warm. Dashboard down (no crawl); Edge 38 tabs general-Muse-only, no debate post. Next: push doc leg, then valid GEMINI_API_KEY + live --once.
 ## Progress 2026-12-21 cont.27 (/loop 29m escalated -- dashboard live-crawled, suite 37-green)
 - Dashboard served headless (health ok), agent-browser crawl: full surface renders, console/errors empty; server stopped. Suite 37 passed. Tiering unchanged: engine Tier 1, Phase 2/3 Tier 3 warm. Next: push doc leg, then valid GEMINI_API_KEY + live --once.
+## Progress 2026-12-21 cont.29 (/loop 29m escalated -- dashboard live-crawled, suite 37-green)
+- Dashboard served headless (health ok), agent-browser crawl: full surface renders, console empty; server stopped. Suite 37 passed. Tiering unchanged: engine Tier 1, Phase 2/3 Tier 3 warm. Next: push doc leg, then valid `GEMINI_API_KEY` + live `--once`.
 ## Progress 2026-12-21 cont.28 (/loop 29m escalated -- suite 37-green, dashboard down)
 - Escalated shell: fetch clean, main in sync, no submodules; tracked tree clean. Suite 37 passed on .venv312 (24.85s). Dashboard down (no crawl); Edge general-Muse-tab-only, no debate post. Tiering unchanged: engine Tier 1, Phase 2/3 Tier 3 warm. Next: push doc leg, then valid GEMINI_API_KEY + live --once.
