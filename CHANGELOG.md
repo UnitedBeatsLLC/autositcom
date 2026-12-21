@@ -1,4 +1,10 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-21 cont.8 — docs only, suite re-verified 37-green, no code changes)
+### Verified
+- Escalated-shell leg: `fetch origin` clean (one new dependabot branch, main in sync); full suite 37 passed on `.venv312` with workspace `.pytest-tmp` (`%TEMP%` denied); Edge CDP general `https://muse.ai/` tab only, no project chat, no `localhost:8501` tab; dashboard `127.0.0.1:8501` refused; secrets sweep clean. No version bump.
+## [Unreleased] (2026-12-21 cont.7 — docs only, no code changes)
+### Verified
+- Read-only file-leg: portfolio/tiering re-verified, `dashboard.py`/`main.py` wiring holds in code, secrets sweep clean, dashboard down + Edge CDP general-Muse-tab-only confirmed via fetch. Shell-blocked legs (pytest, crawl, push) idle; no version bump.
 ## [0.4.1] - 2026-12-21
 ### Fixed
 - Template control wired end to end; Publish-now honestly mock-labelled; title-template ordering; bible-path persistence (state outranks env); case-insensitive bible validation; new docs/EPISODE_TEMPLATES.md; `run_extraction()` honors the dashboard `recent_chunks` window (fallback 50).
