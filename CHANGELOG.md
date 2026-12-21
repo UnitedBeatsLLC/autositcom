@@ -1,4 +1,13 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-22 cont.34 -- docs only, escalated leg, suite 37-green, no code changes)
+### Verified
+- Escalated leg: fetch clean, main in sync, no submodules; full suite 37 passed on `.venv312` (26.47s). Live loopback probes (Edge :9222, dashboard :8501) refused by review gate this pass, so no debate post and no route crawl. Secrets sweep clean over `src/`+`docs/`. No version bump.
+## [Unreleased] (2026-12-22 cont.33 -- docs only, read-only leg, shell down, no code changes)
+### Verified
+- Read-only leg: dashboard `127.0.0.1:8501/` refused (down, no crawl); Edge `:9222/json/list` 200 -- general `https://muse.ai/` only, no project chat, no autositcom tab, so no debate post and no crawl. Secrets sweep clean over `src/`+`docs/`. Shell-blocked legs idle; no version bump.
+## [Unreleased] (2026-12-21 cont.31 -- docs only, read-only leg, shell down, no code changes)
+### Verified
+- Read-only leg: dashboard `127.0.0.1:8501/` refused (down, no crawl); Edge `:9222/json/list` 200 -- general `https://muse.ai/` only, no project chat, no autositcom tab, so no debate post and no crawl. Secrets sweep clean over `src/`+`docs/`. Shell-blocked legs idle; no version bump.
 ## [Unreleased] (2026-12-21 cont.30 -- docs only, escalated leg, dashboard live-crawled, suite 37-green, no code changes)
 ### Verified
 - Live QA: dashboard PID 33788 on 8503 (health ok via python urllib + root 200 len 7863); agent-browser crawl after networkidle -- full surface + controls/help render, page text 0/0/0 + API 2/4 + Distiller ok, logs show 401 invalid ambient Gemini key (known); click arg-mismatch, no control click; server stopped, browser closed. Suite 37 passed (21.86s). Fetch clean, main in sync, no submodules. Edge :9222 general https://muse.ai/ only, no project chat, no autositcom tab, so no debate post. Secrets sweep clean. No version bump.

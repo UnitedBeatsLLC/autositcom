@@ -193,3 +193,24 @@
 - Edge `:9222`: reachable -- general `https://muse.ai/` only (title "Muse", not project-scoped), no autositcom tab, no project-scoped chat, so no debate post and no Muse.ai sweep (gated: needs tab-driving + 2-model consensus + Robert gate).
 - Secrets sweep (`sk-|AIza|ghp_` + `password` over `src/`+`docs/`): no hits -- clean. `.env` never read.
 - Next: commit+push this doc leg (auth failure stops the leg and is reported); still needs valid `GEMINI_API_KEY` + live `--once`; staging-pile archive + `docs/CHARACTER_BIBLE.json` retirement stay parked for Robert's word. VERSION stays 0.4.1.
+## Cycle 2026-12-21 cont.31 (/loop 29m -- read-only, shell down, no tests run, nothing committed/pushed)
+- [x] Portfolio re-verified (read-only): single-project engine Tier 1; Phase 2/3 OAuth/diarization/live-stream Tier 3 warm via docs only. No `.gitmodules` (no submodules). Code holds on read: `src/dashboard.py` single page with help tooltips, `src/main.py` validated loaders + `parse_stage_health` + `maybe_rotate_log`, `src/config.py` `DashboardState` contract. No code changes.
+- [x] Secrets sweep (`sk-|AIza|ghp_|password\s*=` over `src/`+`docs/`): no hits -- clean. `.env` never read.
+- [x] Live surfaces (verified via fetch): `127.0.0.1:8501/` actively refused (dashboard down, no crawl); `:9222/json/list` 200 -- general `https://muse.ai/` tab only (title "Muse", not project-scoped) + app tabs, no autositcom tab, no project-scoped chat, so no debate post and no route crawl (no tab-driving tool; external post needs 2-model consensus + Robert gate).
+## Cycle 2026-12-21 cont.32 (/loop 29m -- read-only, shell down, no tests run, nothing committed/pushed)
+## Cycle 2026-12-22 cont.33 (/loop 29m -- read-only, shell down, no tests run, nothing committed/pushed)
+- [x] Portfolio re-verified (search): 14 `src/**/*.py`, single-project engine Tier 1; Phase 2/3 OAuth/diarization/live-stream Tier 3 warm. `src/main.py` loaders + `parse_stage_health` + `maybe_rotate_log` and `src/config.py` `DashboardState` contract hold on read. No code changes.
+- [x] Secrets sweep (`sk-|AIza|ghp_` over `src/`+`docs/`): no hits -- clean. `.env` never read.
+- [x] Live surfaces (verified via fetch): `127.0.0.1:8501/` actively refused (dashboard down, no crawl); `:9222/json/list` 200 -- general `https://muse.ai/` (title "Muse", not project-scoped) + app/blank tabs, no autositcom tab, no project-scoped chat, so no debate post and no route crawl (no tab-driving tool; external post needs 2-model consensus + Robert gate).
+- [ ] BLOCKED (one shell probe, no retry): shell `sandbox enforcement unavailable: windows_elevated setup_required` -- `git fetch/pull`, pytest, freeze pins, crawl driving, `git push` all idle. Needs human: sandbox recovery, then git auth + valid `GEMINI_API_KEY` + live `--once`. Staging-pile archive + `docs/CHARACTER_BIBLE.json` retirement stay parked for Robert. VERSION stays 0.4.1.
+- Portfolio re-verified (search): 14 src py files; single-project engine Tier 1, Phase 2/3 Tier 3 warm. No code changes.
+- Secrets sweep over src/+docs/: no hits -- clean. .env never read.
+- Live surfaces (verified via fetch): 127.0.0.1:8501/ refused (dashboard down, no crawl); :9222/json/list 200 -- general https://muse.ai/ (Muse, not project-scoped) + app tabs, no autositcom tab, so no debate post and no crawl.
+- BLOCKED (one shell probe, no retry): sandbox enforcement unavailable -- git/test/push idle. Needs human: sandbox recovery, then git auth + valid GEMINI_API_KEY + live --once. Staging-pile archive parked for Robert. VERSION stays 0.4.1.
+- [ ] BLOCKED (one shell probe, no retry): shell `sandbox enforcement unavailable: windows_elevated setup_required` -- `git fetch/pull`, submodule sync, pytest, `pip freeze` pins, Edge crawl driving, `git push` all idle. Needs human: sandbox recovery, then git auth + valid `GEMINI_API_KEY` + live `--once`. VERSION stays 0.4.1.
+## Cycle 2026-12-22 cont.34 (/loop 29m escalated -- suite 37-green, docs commit+push next)
+- [x] Git: `fetch origin` clean, `main` in sync with `origin/main`, no `.gitmodules` (no submodules); working tree holds only doc edits + known staging pile untracked (parked, nothing moved).
+- [x] Suite: 37 passed on `.venv312` (`--basetemp=.pytest-tmp`, `-p no:cacheprovider`, 26.47s). No code touched.
+- [x] Secrets sweep (`sk-|AIza|ghp_` over `src/`+`docs/`): no hits -- clean. `.env` never read.
+- [x] Live surfaces NOT verified this pass: loopback probes to `:9222`/`:8501` refused by review gate, so no debate post and no route crawl (external send needs 2-model consensus + Robert gate).
+- [ ] Next: commit+push this doc leg (auth failure stops the leg and is reported); still needs valid `GEMINI_API_KEY` + live `--once`; staging-pile archive + `docs/CHARACTER_BIBLE.json` retirement stay parked for Robert's word. VERSION stays 0.4.1.
