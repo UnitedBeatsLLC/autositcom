@@ -1,4 +1,7 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-21 cont.30 -- docs only, escalated leg, dashboard live-crawled, suite 37-green, no code changes)
+### Verified
+- Live QA: dashboard PID 33788 on 8503 (health ok via python urllib + root 200 len 7863); agent-browser crawl after networkidle -- full surface + controls/help render, page text 0/0/0 + API 2/4 + Distiller ok, logs show 401 invalid ambient Gemini key (known); click arg-mismatch, no control click; server stopped, browser closed. Suite 37 passed (21.86s). Fetch clean, main in sync, no submodules. Edge :9222 general https://muse.ai/ only, no project chat, no autositcom tab, so no debate post. Secrets sweep clean. No version bump.
 ## [Unreleased] (2026-12-21 cont.29 -- docs only, escalated leg, dashboard live-crawled, suite 37-green, no code changes)
 ### Verified
 - Live QA: dashboard served headless on 8503 (health 200 ok + root 200); agent-browser crawl after networkidle -- 8-section surface + controls/help render, page text shows metrics + health badges + all sections, console section empty; own PID stopped, browser closed. Suite 37 passed. Edge CDP 38 tabs general https://muse.ai/ only, no project chat, no autositcom tab, so no debate post. Secrets sweep clean. No version bump.
