@@ -1,4 +1,13 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-21 cont.24 -- docs only, read-only file-leg, no code changes)
+### Verified
+- Read-only leg: engine Tier 1 / Phase 2/3 Tier 3 warm re-verified, secrets sweep clean, dashboard 127.0.0.1:8501 refused (down), Edge CDP general https://muse.ai/ tab only with no project chat and no autositcom tab. Shell-blocked legs idle; no version bump.
+## [Unreleased] (2026-12-21 cont.23 — docs only, read-only file-leg, no code changes)
+### Verified
+- Read-only leg: engine Tier 1 / Phase 2/3 Tier 3 warm re-verified, secrets sweep clean, dashboard 127.0.0.1:8501 refused (down), Edge CDP general https://muse.ai/ tab only with no project chat and no autositcom tab. Shell-blocked legs idle; no version bump.
+## [Unreleased] (2026-12-21 cont.18 — docs only, read-only file-leg, no code changes)
+### Verified
+- Read-only leg: 14 src py files re-verified, secrets sweep clean, dashboard 127.0.0.1:8501 refused (down), Edge CDP general https://muse.ai/ tab only with no project chat and no autositcom tab. Shell-blocked legs idle; no version bump.
 ## [Unreleased] (2026-12-21 cont.15 — docs only, suite re-verified 37-green, no code changes)
 ### Verified
 - Escalated-shell leg: `fetch origin` clean, main in sync, no submodules; tracked tree clean; full suite 37 passed on `.venv312` (workspace `.pytest-tmp`); Edge CDP general `https://muse.ai/` tab only, no project chat, no `localhost:8501` tab; dashboard `127.0.0.1:8501` refused; secrets sweep clean. No version bump.

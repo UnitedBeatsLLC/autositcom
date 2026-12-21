@@ -34,5 +34,13 @@
 - Escalated shell: `fetch origin` clean, `main` in sync, no submodules; full suite 37 passed on `.venv312`. Tiering unchanged: engine Tier 1, Phase 2/3 OAuth/diarization/live-stream Tier 3 warm. Dashboard down (no crawl); Edge 53 tabs general-Muse-only, no debate post. Next: push doc leg, then valid `GEMINI_API_KEY` + live `--once`.
 ## Progress 2026-12-21 cont.15 (/loop 29m escalated — suite 37-green, docs commit+push next)
 - Escalated shell: `fetch origin` clean, `main` in sync, no submodules; tracked tree clean. Suite 37 passed on `.venv312`. Tiering unchanged: engine Tier 1, Phase 2/3 OAuth/diarization/live-stream Tier 3 warm. Dashboard down (no crawl); Edge general-Muse-tab-only, no debate post. Next: push doc leg, then valid `GEMINI_API_KEY` + live `--once`.
+## Progress 2026-12-21 cont.18 (/loop 29m read-only — shell down, docs only, no code changes)
+- Portfolio re-verified: single-project engine Tier 1; Phase 2/3 OAuth/diarization/live-stream Tier 3 warm. Dashboard down (no crawl); Edge general-Muse-tab-only, no debate post. Secrets clean. BLOCKED: sandbox recovery, then git auth + GEMINI_API_KEY + live --once.
 ## Progress 2026-11-13 (0.2.0-0.3.2)
 - Done: consolidated dashboard, wired controls (cycle/threshold/platforms), per-stage guards, health badges (dashboard+tray), E2E test, validated state schema, renderer progress, DEPLOY/README/VISION sync. Remaining Phase 2 blockers unchanged: real OAuth, diarization, first live episode (needs GEMINI_API_KEY). Show cast is per-show `CHARACTER_BIBLE_PATH` input since 0.4.0 — no longer an engine blocker.
+## Progress 2026-12-21 cont.20 (/loop 29m -- read-only, shell down, docs only, no code changes)
+- Portfolio re-verified: single-project engine Tier 1 (14 src, 10 tests via search); Phase 2/3 Tier 3 warm. Dashboard down (no crawl); Edge general-tab-only, no debate post. Secrets clean. BLOCKED: sandbox recovery, then git auth + GEMINI_API_KEY + live --once.
+## Progress 2026-12-21 cont.24 (/loop 29m -- read-only, shell down, docs only, no code changes)
+- Portfolio re-verified: single-project engine Tier 1; Phase 2/3 OAuth/diarization/live-stream Tier 3 warm. Dashboard down (no crawl); Edge general-Muse-tab-only, no debate post. Secrets clean. BLOCKED: sandbox recovery, then git auth + GEMINI_API_KEY + live --once.
+## Progress 2026-12-21 cont.23 (/loop 29m -- read-only, shell down, docs only, no code changes)
+- Portfolio re-verified: single-project engine Tier 1; Phase 2/3 Tier 3 warm. Dashboard down (no crawl); Edge general-Muse-tab-only, no debate post. Secrets clean. BLOCKED: sandbox recovery, then git auth + GEMINI_API_KEY + live --once.

@@ -102,3 +102,35 @@ commit named `feat/docs: vX.Y.Z ...`). Pushes fail until item 1 is fixed.
 - Escalated shell: `fetch origin` clean, `main` in sync, no submodules; full suite 37 passed on `.venv312`. Dashboard down (no crawl); Edge 53 tabs general-Muse-only, no project chat and no autositcom tab, so no debate post. Secrets clean; `.env` untouched. Committing HANDOFF/TODO cont.12-14 now; push next — auth failure stops the leg. VERSION stays 0.4.1.
 ## Update 2026-12-21 cont.15 (/loop 29m escalated — suite 37-green, docs commit+push next)
 - Escalated shell: `fetch origin` clean, `main` in sync with `origin/main`, no submodules; tracked tree clean (only untracked staging pile + `.hypernexus/` + `.pytest-tmp/` + `data/`). Suite 37 passed on `.venv312`. Dashboard `127.0.0.1:8501` refused (down, no crawl); Edge `:9222` general `https://muse.ai/` tab only, no project chat and no autositcom tab, so no debate post. Secrets clean; `.env` untouched. Committing TODO/HANDOFF/CHANGELOG/ROADMAP now; push next — auth failure stops the leg. VERSION stays 0.4.1.
+## Update 2026-12-21 cont.16 (/loop 29m read-only — shell down, no tests run, nothing committed/pushed)
+- Portfolio: 14 `src/**/*.py`, 10 tests, single-project engine Tier 1; Phase 2/3 Tier 3 warm. No code changes.
+- Verified via fetch: dashboard `127.0.0.1:8501` refused (down, no crawl); Edge `:9222` reachable — general `https://muse.ai/` + `:5002` x2 + `:3106`/`:18081`/`:7779` app tabs, no autositcom tab and no project-scoped chat, so no debate and no crawl. Code spot-check holds (state loaders, health parse, one-page dashboard, honest mock label). Secrets search clean; `.env` untouched.
+- Blocked: shell `sandbox enforcement unavailable: windows_elevated setup_required` (one probe, no retry) — git/test/push legs idle. Needs human: sandbox recovery, then git auth + valid `GEMINI_API_KEY` + live `--once`. Staging-pile archive + `docs/CHARACTER_BIBLE.json` retirement parked for Robert's word. VERSION stays 0.4.1.
+## Update 2026-12-21 cont.18 (/loop 29m read-only — shell down, no tests run, nothing committed/pushed)
+- Portfolio: single-project engine Tier 1; Phase 2/3 Tier 3 warm. No code changes.
+- Verified via fetch: dashboard 127.0.0.1:8501 actively refused (down, no crawl); Edge :9222 200 — general https://muse.ai/ tab only, no project-scoped chat, no autositcom tab, so no debate post and no crawl. Secrets sweep clean; .env untouched.
+- Blocked: sandbox recovery first (no shell retry this pass), then git auth + valid GEMINI_API_KEY + live --once. Deltas in TODO.md cont.18.
+## Update 2026-12-21 cont.17 (/loop 29m read-only — shell down, no tests run, nothing committed/pushed)
+- Portfolio: single-project engine Tier 1; Phase 2/3 Tier 3 warm. No code changes.
+- Verified via fetch: Edge `:9222` 200 — general `https://muse.ai/` tab only (title "Muse", not project-scoped), no autositcom tab, so no debate post and no crawl. Dashboard `127.0.0.1:8501/` probe blocked by headless approval — status unknown this pass (prior: down). Secrets sweep clean; `.env` untouched.
+- Blocked: sandbox recovery first, then git auth + valid `GEMINI_API_KEY` + live `--once`. Deltas in TODO.md cont.17.
+## Update 2026-12-21 cont.19 (/loop 29m read-only — shell down, no tests run, nothing committed/pushed)
+- Portfolio: single-project engine Tier 1 (13 `src/**/*.py` verified via search); Phase 2/3 OAuth/diarization/live-stream Tier 3 warm via docs only. No code changes.
+- Verified via fetch: dashboard `127.0.0.1:8501/` actively refused (down, no crawl); Edge `:9222/json/list` 200 — general `https://muse.ai/` tab only, no project-scoped chat, no autositcom tab, so no debate post and no route crawl. Secrets sweep clean; `.env` untouched.
+- Blocked: sandbox recovery first (one probe this pass, no retry), then git auth + valid `GEMINI_API_KEY` + live `--once`. Staging-pile archive + `docs/CHARACTER_BIBLE.json` retirement still parked for Robert. VERSION stays 0.4.1. Deltas in TODO.md cont.19.
+## Update 2026-12-21 cont.22 (/loop gap+parity audit -- read-only, shell down, nothing committed/pushed)
+- VERIFIED in code: gap closure holds (state loaders, guards, rotation, honest mock labels, disabled diarization toggle); parity-first single-page UI holds (8 sections, all controls wired, no dead handlers found). REPORTED: suite 37-green (prior pass). UNKNOWN: live crawl/debate (shell + fetch both blocked this pass). No code changes, no tests, nothing committed/pushed. Needs human: sandbox recovery, then git auth + valid `GEMINI_API_KEY` + live `--once`. VERSION 0.4.1.
+## Update 2026-12-21 cont.21 (/loop 29m -- read-only, shell down, nothing committed/pushed)
+- Workflow subagents all blocked (`sandbox enforcement unavailable`); ran baseline directly in-session. Portfolio: single-project engine Tier 1, Phase 2/3 Tier 3 warm. `src/main.py` spot-confirmed. Secrets sweep clean; `.env` untouched. Live surfaces unverified this pass (shell down + `web_fetch` needs headless-unavailable approval). No code changes, no tests, nothing committed/pushed. Needs human: sandbox recovery, then git auth + valid `GEMINI_API_KEY` + live `--once`. VERSION 0.4.1.
+## Update 2026-12-21 cont.20 (/loop 29m -- read-only, shell down, nothing committed/pushed)
+- Portfolio: single-project engine Tier 1 (14 `src/**/*.py`, 10 `tests/test_*.py` via search); Phase 2/3 Tier 3 warm. No code changes.
+- Verified via fetch: dashboard `127.0.0.1:8501/` refused (down, no crawl); Edge `:9222/json/list` 200 -- general `https://muse.ai/` tab only, no project chat, no autositcom tab, so no debate post and no route crawl. Secrets sweep clean; `.env` untouched.
+- Blocked: sandbox recovery first (one probe, no retry), then git auth + valid `GEMINI_API_KEY` + live `--once`. VERSION stays 0.4.1.
+## Update 2026-12-21 cont.24 (/loop 29m -- read-only, shell down, nothing committed/pushed)
+- Portfolio: single-project engine Tier 1; Phase 2/3 Tier 3 warm. No code changes.
+- Verified via fetch: dashboard 127.0.0.1:8501/ refused (down); Edge :9222 200 -- general https://muse.ai/ tab only, no project chat, no autositcom tab, so no debate and no crawl. Secrets sweep clean; .env untouched.
+- Blocked: default shell sandbox enforcement unavailable (one probe, no retry) -- git/test/push idle. Deltas in TODO.md cont.24. VERSION stays 0.4.1.
+## Update 2026-12-21 cont.23 (/loop 29m -- read-only, shell down, nothing committed/pushed)
+- Portfolio: single-project engine Tier 1; Phase 2/3 Tier 3 warm. No code changes.
+- Verified via fetch: dashboard `127.0.0.1:8501/` refused (down, no crawl); Edge `:9222` 200 -- general `https://muse.ai/` tab only, no project chat, no autositcom tab, so no debate and no crawl. Secrets sweep clean; `.env` untouched.
+- Blocked: sandbox recovery first, then git auth + valid `GEMINI_API_KEY` + live `--once`. Deltas in TODO.md cont.23. VERSION stays 0.4.1.
