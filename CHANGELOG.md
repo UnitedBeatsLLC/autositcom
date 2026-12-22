@@ -1,4 +1,7 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-22 cont.65 -- escalated: suite 37-green, dashboard health/root 200 via urllib, Edge timed out, docs commit+push next)
+### Verified
+- Escalated leg: fetch clean, main in sync, no submodules; suite 37 passed on `.venv312` (22.02s); dashboard headless on 8503 via urllib (health ok + root 200 len 7863), QA server(s) stopped; Edge `:9222` timed out via shell probe (down), so no debate post and no route crawl. Secrets sweep clean (recurse, zero hits). No version bump.
 ## [Unreleased] (2026-12-22 cont.62 -- read-only, shell down, Edge refused via fetch, docs synced, no commit)
 ### Verified
 - Read-only leg: Tier 1 engine / Tier 3 warm holds on read (config/dashboard/main/uploader/extractor); gap extraction re-verified (publisher mock, unknown_speaker diarization mock, elevenlabs fallback, Gemini key needed -- all known). Secrets sweep clean (sweep-log mentions only, zero value hits); .env never read. Edge :9222 actively refused via fetch (down, no debate/crawl). Shell + workflow sandbox-blocked, so git/test/push idle. No version bump.
