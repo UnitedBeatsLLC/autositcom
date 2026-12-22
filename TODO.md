@@ -354,4 +354,10 @@
 - [x] Suite: 37 passed on `.venv312` (19.76s, `--basetemp=.pytest-tmp -p no:cacheprovider`). No code touched. Secrets sweep clean (recurse py/md/json, zero hits); `.env` never read.
 - [x] Dashboard: served headless on 8503 BelowNormal (health 200 + root len 7863); own PID stopped. Edge `:9222` + dashboards `:8501`/`:8503` refused via shell probe (down), so no debate post and no route crawl; no interactive surface crawl this pass.
 - [ ] Next: commit+push this doc leg (auth failure stops the leg and is reported); then valid `GEMINI_API_KEY` + live `--once`; staging-pile archive + `docs/CHARACTER_BIBLE.json` retirement stay parked for Robert. VERSION stays 0.4.1.
+## Cycle 2026-12-22 cont.62 (/loop 29m -- read-only, shell down, Edge refused via fetch, no tests run, nothing committed/pushed)
+- [x] Portfolio re-verified (read-only): single-project engine Tier 1 (src/config.py DashboardState, src/main.py loaders/health/rotation, src/dashboard.py single page holds on read); Phase 2/3 OAuth/diarization/live-stream Tier 3 warm via docs. No code changes.
+- [x] Gap extraction (code-read, verified): SocialUploader still mock stubs (simulated upload, needs OAuth); transcriber still unknown_speaker mock (diarization toggle disabled); elevenlabs falls back to edge-tts loudly; TopicExtractor needs GEMINI_API_KEY; title-template/state/bible-path wiring holds. No new code gaps.
+- [x] Secrets sweep (regex sk-|AIza|ghp_ over src/docs): only prior sweep-log mentions, zero value hits -- clean. .env never read.
+- [x] Live surfaces (verified via fetch, no shell): Edge :9222 actively refused this pass (down, no debate post and no crawl); dashboard :8501/:8503 not probed further (prior down/stale). Subagent workflow + powershell both sandbox-blocked (windows_elevated setup_required), no retry.
+- [ ] BLOCKED: sandbox recovery first, then git auth + valid GEMINI_API_KEY + live --once. Staging-pile + docs/CHARACTER_BIBLE.json retirement parked for Robert. VERSION stays 0.4.1.
 
