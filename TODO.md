@@ -227,15 +227,21 @@
 - [ ] BLOCKED: shell `sandbox enforcement unavailable: windows_elevated setup_required` (one probe, no retry) -- `git fetch/pull`, pytest, freeze pins, crawl driving, `git push` all idle. Needs human: sandbox recovery, then git auth + valid `GEMINI_API_KEY` + live `--once`. Staging-pile archive + `docs/CHARACTER_BIBLE.json` retirement stay parked for Robert. VERSION stays 0.4.1.
 
 ## Cycle 2026-12-22 cont.37 (/loop 29m escalated -- suite 37-green, dashboard live-crawled, docs commit+push next)
-- [x] Git sanitization: `fetch origin` clean, `main` in sync with `origin/main`, no submodules (empty submodule status); branches `main` + `origin/dependabot/pip/pip-1f9fd7ccb6` + `origin/task-1-config-schemas-*` noted — no merges (needs Robert's triage call). Working tree holds only the 4 tracked doc files modified + known staging pile untracked (parked for Robert's word, nothing moved).
+- [x] Git sanitization: `fetch origin` clean, `main` in sync with `origin/main`, no submodules (empty submodule status); branches `main` + `origin/dependabot/pip/pip-1f9fd7ccb6` + `origin/task-1-config-schemas-*` noted â€” no merges (needs Robert's triage call). Working tree holds only the 4 tracked doc files modified + known staging pile untracked (parked for Robert's word, nothing moved).
 - [x] Suite re-verified: 37 passed on `.venv312` (25.61s, `--basetemp=.pytest-tmp`, `-p no:cacheprovider`).
 - [x] Dashboard live-crawled headless on 8503 (health 200 ok): agent-browser snapshot shows full surface (Latest Episode/Health, Pipeline Controls, Ingestion, Distiller, Scriptwriter, Renderer, Publisher, Configuration, Logs); page text shows metrics 0/0/0 + API 2/4 + stage badges; own QA server stopped, browser closed.
-- [x] Edge CDP `:9222/json/list` verified: general `(4) Chat — Bobbi` muse.ai tab only (not project-scoped), no autositcom `localhost:8501/8503` tab — no debate post and no route crawl (external post needs 2-model consensus + Robert gate). Dashboard `127.0.0.1:8501` refused (down, no crawl; QA ran on 8503).
-- [x] Secrets sweep (regex `sk-|AIza|ghp_` over `src/`+`docs/`): no hits — clean. `.env` never read.
+- [x] Edge CDP `:9222/json/list` verified: general `(4) Chat â€” Bobbi` muse.ai tab only (not project-scoped), no autositcom `localhost:8501/8503` tab â€” no debate post and no route crawl (external post needs 2-model consensus + Robert gate). Dashboard `127.0.0.1:8501` refused (down, no crawl; QA ran on 8503).
+- [x] Secrets sweep (regex `sk-|AIza|ghp_` over `src/`+`docs/`): no hits â€” clean. `.env` never read.
 - [ ] Next: commit+push this doc leg (auth failure stops the leg and is reported); still needs valid `GEMINI_API_KEY` + live `--once`; staging-pile archive + `docs/CHARACTER_BIBLE.json` retirement stay parked for Robert's word. VERSION stays 0.4.1.
 
 ## Cycle 2026-12-22 cont.38 (/loop 29m escalated -- suite 37-green, dashboard live-crawled, docs commit+push next)
 - [x] Escalated leg: fetch clean, main in sync, no submodules; tracked tree clean (only untracked staging pile + .hypernexus/.pytest-tmp/data). Suite 37 passed on .venv312 (29.25s).
 - [x] Live QA: dashboard headless on 8503 (health 200 ok + root 200 len 7863); agent-browser crawl shows full 8-section surface + all controls/help; page text 0/0/0 + API 2/4 + badges; console app-clean (autoplay warnings + extension info only); QA server stopped, browser closed. Edge :9222 30 tabs general-Muse-only, no project chat, no autositcom tab, so no debate post and no Muse.ai sweep.
 - [ ] Next: push doc leg, then valid GEMINI_API_KEY + live --once (credential -> Robert). VERSION stays 0.4.1.
+## Cycle 2026-12-22 cont.39 (/loop 29m read-only -- shell down, no tests run, nothing committed/pushed)
+- [x] Portfolio re-verified (search): 14 `src/**/*.py`, single-project engine Tier 1; Phase 2/3 OAuth/diarization/live-stream Tier 3 warm. No code changes this pass.
+- [x] Secrets sweep (`sk-|AIza|ghp_` over `src/`+`docs/`): no hits -- clean. `.env` never read.
+- [x] Live surfaces (verified via fetch): `127.0.0.1:8501/_stcore/health` refused + `127.0.0.1:8503/` refused (dashboard down, no crawl); `:9222/json/list` 200 -- `Autositcom Control Center` stale tab at `:8503` + general `https://muse.ai/` Chat-Bobbi (not project-scoped) + app tabs, so no debate post and no route crawl (no tab-driving tool; external post needs 2-model consensus + Robert gate).
+- [x] Encoding repair: fixed 4x win1252 0x97 bytes to UTF-8 em-dash (strict UTF-8 now passes).
+- [ ] BLOCKED: escalated shell recovered for git probe; suite/push legs pending. Needs git auth + valid `GEMINI_API_KEY` + live `--once`. Staging-pile archive + `docs/CHARACTER_BIBLE.json` retirement stay parked for Robert. VERSION stays 0.4.1.
 
