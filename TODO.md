@@ -282,4 +282,35 @@
 - [x] Cloud: publisher honestly mock (no live posting until OAuth); pipeline.log tail shows known 401 (invalid ambient GEMINI_API_KEY -- needs human key). QA server stopped (own PID only; 8503 refused after).
 - [x] Edge :9222 rechecked: same general Muse.ai thread 841f6c0d only (not project-scoped) + now-stale Autositcom :8503 tab -- no debate post (no project chat; external post gated anyway).
 - [ ] Next: push this doc leg; then valid GEMINI_API_KEY + live --once. Screenshot captured but not visually inspected (no image tool). VERSION stays 0.4.1.
+## Cycle 2026-12-22 cont.47 (/loop 29m -- shell-free, no tests run, nothing committed/pushed)
+- [x] Portfolio re-verified (read-only): single-project engine Tier 1; Phase 2/3 OAuth/diarization/live-stream Tier 3 warm. No code changes.
+- [x] Code re-read holds: `src/dashboard.py` 8-section single page + honest mock labels; `src/config.py` `DashboardState`; `src/main.py` loaders + `parse_stage_health` + `maybe_rotate_log` + per-stage guards.
+- [x] Secrets sweep clean (search over `src/`+`docs/`); `.env` never read.
+- [x] Live surfaces (verified via fetch, no shell): Edge `:9222` 200 -- general Muse.ai Chat-Bobbi + stale Autositcom `:8503` tab, no project-scoped chat, no debate post, no crawl; dashboard `:8501`/`:8503` refused (down).
+- [ ] BLOCKED: shell idle (no retry per directive) -- pytest/fetch-push/serve all idle. Needs sandbox recovery, then git auth + valid GEMINI_API_KEY + live --once. VERSION stays 0.4.1.
+## Cycle 2026-12-22 cont.48 (/loop 29m -- read-only, shell down, no tests run, nothing committed/pushed)
+- [x] Portfolio re-verified (search): 14 src + 10 tests + fixtures, no .gitmodules; Tier 1 engine / Tier 3 warm. No code changes.
+- [x] Secrets sweep (`sk-|AIza|ghp_` over src/docs): no hits -- clean. `.env` never read.
+- [x] Live surfaces (verified via fetch): Edge `:9222` 200 -- general Chat-Bobbi thread + Autositcom :8503 tab + app tabs, no project chat, no `localhost:8501` tab, so no debate post and no crawl; `127.0.0.1:8501` refused (dashboard down, no crawl); `:8503` unverified (fetch needs approval).
+- [ ] BLOCKED (no shell retry): sandbox enforcement unavailable -- git/test/push idle. Needs sandbox recovery, then git auth + valid GEMINI_API_KEY + live --once. VERSION stays 0.4.1.
+## Cycle 2026-12-22 cont.49 (/loop 29m -- read-only, shell down, no tests run, nothing committed/pushed)
+- [x] Portfolio re-verified (search): single-project engine Tier 1; Phase 2/3 OAuth/diarization/live-stream Tier 3 warm. No code changes.
+- [x] Code spot-check holds (read): `src/config.py` `DashboardState` validated contract intact (threshold/platforms/auto/recent_chunks/chunk/overlap/whisper/tts/size/subtitles/template/bible/cycle).
+- [x] Secrets sweep (`sk-|AIza|ghp_` over src/docs): no hits -- clean. `.env` never read.
+- [x] Live surfaces (verified via web_fetch): Edge `:9222/json/list` 200 -- CDP harness + frontend `:5190` + browser UI in visible slice, no project-scoped chat and no autositcom `:8501` tab, so no debate post and no crawl; `127.0.0.1:8501` + `127.0.0.1:8503` both actively refused (dashboard down, no crawl).
+- [ ] BLOCKED (one shell probe, no retry): sandbox enforcement unavailable -- git/test/push idle. Needs sandbox recovery, then git auth + valid GEMINI_API_KEY + live --once. VERSION stays 0.4.1.
+## Cycle 2026-12-22 cont.50 (/loop Tier-1 -- shell-free, no tests run, nothing committed/pushed)
+- [x] Portfolio re-verified (read-only): single-project engine Tier 1; Phase 2/3 OAuth/diarization/live-stream Tier 3 warm. No code changes.
+- [x] Wiring re-verified via reads: `src/dashboard.py` single page + `run_once` spawns `python -m src.main --once` BelowNormal + `save_state` validates via `DashboardState`; `src/main.py` validated loaders + `parse_stage_health` + `maybe_rotate_log`.
+- [x] Secrets sweep (`sk-|AIza|ghp_` over src/docs): no hits -- clean. `.env` never read.
+- [x] Live surfaces (verified via web_fetch): Edge `:9222/json/list` 200 -- CDP harness + frontend `:5190` + browser UI in visible slice, no project-scoped chat and no autositcom `:8501` tab, so no debate post and no crawl; `127.0.0.1:8501` + `127.0.0.1:8503` both actively refused (dashboard down, no crawl).
+- [ ] BLOCKED (no shell retry): sandbox recovery first, then git auth + valid GEMINI_API_KEY + live --once. VERSION stays 0.4.1.
+## Cycle 2026-12-22 cont.51 (/loop shell-free -- dashboard code-truth green, live surfaces unknown, docs only)
+- [x] Gap extraction (code-read, verified): single page holds -- 8 sections value-ordered, every control carries help=, Publish-now honestly mock-labelled, diarization toggle disabled, secrets masked, Run Cycle BelowNormal --once, DashboardState-validated saves, main loaders/health/rotation intact. No new code gaps.
+- [x] Secrets sweep (search sk-|AIza|ghp_ over src/docs): no hits -- clean. .env never read.
+- [x] Live legs unknown this pass: Edge :9222 + dashboard web_fetch both need approval unavailable in headless run, so no debate post and no crawl (prior: general Muse thread only, no project chat; dashboard down/stale). No shell retry per directive.
+- [ ] BLOCKED: sandbox recovery, then git auth + valid GEMINI_API_KEY + live --once. Staging-pile + bible retirement parked. VERSION stays 0.4.1.
+## Cycle 2026-12-22 cont.52 (/loop 29m escalated -- suite 37-green, dashboard live-crawled, docs commit+push next)
+- [x] Escalated shell: `fetch origin` clean, `main` in sync, no submodules; suite 37 passed on `.venv312` (44.37s). Dashboard headless on 8503 (health ok + root 200 len 7863), full 8-section surface crawled, all controls render with help; pipeline.log shows known 401 invalid ambient key. Click arg-mismatch (CLI), no control click; QA server stopped (own PID, 8503 refused after).
+- [x] Edge `:9222` 200 -- general Muse.ai Chat-Bobbi thread + Autositcom `:8503` tab, no project-scoped chat, so no debate post. Secrets sweep clean; `.env` never read. Next: push this doc leg, then valid GEMINI_API_KEY + live --once. VERSION stays 0.4.1.
 

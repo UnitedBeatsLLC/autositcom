@@ -1,4 +1,13 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-22 cont.52 -- escalated: suite 37-green, dashboard 8503 health+root 200, full surface crawled)
+### Verified
+- Escalated leg: fetch clean, main in sync, no submodules; suite 37 passed on `.venv312` (44.37s); dashboard headless on 8503 (health ok + root 200), full 8-section surface crawled with help; known 401 invalid ambient key; QA server stopped. Edge general-Muse-only, no debate post. Secrets clean. No version bump.
+## [Unreleased] (2026-12-22 cont.51 -- shell-free: dashboard code-truth green, live legs unknown, docs only)
+### Verified
+- Shell-free leg, no shell retry: dashboard.py 8-section single page re-read (every control help=, honest mock labels, disabled diarization, masked secrets, BelowNormal --once); config.py DashboardState + main.py loaders/health/rotation hold. Secrets sweep clean; .env never read. Edge/dashboard web_fetch blocked by headless approval this pass, so no debate post and no crawl. No version bump, no commit/push.
+## [Unreleased] (2026-12-22 cont.47 -- shell-free: Edge re-verified, dashboard down, docs only, no commit)
+### Verified
+- Shell-free leg: Edge `:9222/json/list` 200 (general Muse.ai Chat-Bobbi + stale Autositcom `:8503` tab, no project chat, no debate post); dashboard `:8501`/`:8503` refused (down, no crawl). Code re-read holds (dashboard/config/main). Secrets sweep clean; `.env` never read. No version bump.
 ## [Unreleased] (2026-12-22 cont.46 -- escalated E2E QA: full 8-section crawl, all controls roundtrip, console/errors/4xx clean, state restored, QA server stopped)
 ### Verified
 - Live crawl on 8503 via agent-browser: title correct, all 8 sections + every control render with help; console empty, errors empty, all network 200, no 404s; vitals fcp 924ms/lcp 988ms/cls 0.11. Routes: `/` + `/_stcore/health` only (no pages/, no sitemap, no project router). Bible check graceful, empty-bible save rejected with message, publisher/ingestion/renderer/distiller saves all roundtrip-verified (state read back), QA payloads cleaned, state backup restored byte-identical, QA server stopped (own PID, 8503 refused after). Run-cycle button not clicked (spawns live pipeline; needs valid key). No code changes; no version bump.
