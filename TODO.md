@@ -274,5 +274,12 @@
 - [x] Suite 37 passed on .venv312 (20.39s, 1 audioop deprecation warning). No code touched.
 - [x] Dashboard served headless on 8503 (health ok + root 200 len 7863); server stopped (own PID only). Edge :9222 200 -- general Muse.ai Chat-Bobbi + stale Autositcom :8503 tab, no project-scoped chat, so no debate post (external post needs 2-model consensus + Robert gate). Full-surface crawl still open (no browser tool in session).
 - [x] Secrets sweep clean (search no hits over src/docs); .env never read.
-- [ ] Next: push this doc leg (auth failure stops the leg and is reported); then valid GEMINI_API_KEY + live --once. VERSION stays 0.4.1.
+- [ ] Next (cont.45 close): push this doc leg (auth failure stops the leg and is reported); then valid GEMINI_API_KEY + live --once. VERSION stays 0.4.1.
+## Cycle 2026-12-22 cont.46 (/loop 29m escalated E2E QA -- full crawl green, no code changes, docs commit+push next)
+- [x] Route manifest (verified): no `pages/` dir, no sitemap, no project router (router.py hits are venv deps); Streamlit single page -- routes `/` + `/_stcore/health`, both 200 live.
+- [x] Live crawl via agent-browser on 8503: title + all 8 sections + every control render; console empty, errors empty, network all 200, no 404s; vitals fcp 924ms / lcp 988ms / cls 0.11.
+- [x] Controls exercised live (QA payloads, all cleaned): bible check graceful ("No bible configured"); empty-bible save rejected ("Not saved"); publisher/ingestion/renderer/distiller saves all toast + state-readback verified; state backup restored; Refresh reran clean. Run-cycle NOT clicked (spawns live pipeline; needs valid key).
+- [x] Cloud: publisher honestly mock (no live posting until OAuth); pipeline.log tail shows known 401 (invalid ambient GEMINI_API_KEY -- needs human key). QA server stopped (own PID only; 8503 refused after).
+- [x] Edge :9222 rechecked: same general Muse.ai thread 841f6c0d only (not project-scoped) + now-stale Autositcom :8503 tab -- no debate post (no project chat; external post gated anyway).
+- [ ] Next: push this doc leg; then valid GEMINI_API_KEY + live --once. Screenshot captured but not visually inspected (no image tool). VERSION stays 0.4.1.
 
