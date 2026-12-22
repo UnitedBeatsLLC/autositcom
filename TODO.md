@@ -313,4 +313,19 @@
 ## Cycle 2026-12-22 cont.52 (/loop 29m escalated -- suite 37-green, dashboard live-crawled, docs commit+push next)
 - [x] Escalated shell: `fetch origin` clean, `main` in sync, no submodules; suite 37 passed on `.venv312` (44.37s). Dashboard headless on 8503 (health ok + root 200 len 7863), full 8-section surface crawled, all controls render with help; pipeline.log shows known 401 invalid ambient key. Click arg-mismatch (CLI), no control click; QA server stopped (own PID, 8503 refused after).
 - [x] Edge `:9222` 200 -- general Muse.ai Chat-Bobbi thread + Autositcom `:8503` tab, no project-scoped chat, so no debate post. Secrets sweep clean; `.env` never read. Next: push this doc leg, then valid GEMINI_API_KEY + live --once. VERSION stays 0.4.1.
+## Cycle 2026-12-22 cont.53 (/loop 29m shell-free -- Edge + dashboards verified, docs prepped, no commit)
+- [x] Portfolio re-verified (read-only): single-project engine Tier 1; Phase 2/3 OAuth/diarization/live-stream Tier 3 warm. `src/dashboard.py` single page + `src/main.py` loaders/health/rotation hold on read. Subagent workflow failed `generated_child_runtime_error` (sandbox-unavailable); one powershell probe failed `sandbox enforcement unavailable`, no retry. No code changes.
+- [x] Secrets sweep (regex over `src/`+`docs/`): no value hits -- clean. `.env` never read.
+- [x] Live surfaces (verified via web_fetch): Edge `:9222/json/list` 200 -- general `Chat — Bobbi` thread 841f6c0d + stale `Autositcom Control Center` :8503 tab + app tabs, no project-scoped chat, so no debate post and no crawl; `127.0.0.1:8501/` + `127.0.0.1:8503/` both actively refused (dashboards down, no crawl).
+- [ ] BLOCKED: sandbox recovery first, then git auth + valid `GEMINI_API_KEY` + live `--once`; commit+push idle (needs shell). Staging-pile + `docs/CHARACTER_BIBLE.json` retirement stay parked for Robert. VERSION stays 0.4.1.
+## Cycle 2026-12-22 cont.54 (/loop 29m file-only -- 2 truthfulness fixes, UNVERIFIED, nothing committed/pushed)
+- [x] FIXED `run_extraction()` threshold gap: standalone distiller runs now honor `DashboardState.threshold` + `recent_chunks` (fallback 7.0/50), matching `src/main.py` cycle path.
+- [x] FIXED `ScriptGenerator` bible gap: explicit path > dashboard state `bible_path` > env `CHARACTER_BIBLE_PATH`, matching template wiring; direct instantiations now respect dashboard Save.
+- [x] Portfolio re-verified: 14 `src/**/*.py`, no `.gitmodules` file (mentions only), single-engine Tier 1 / Phase 2-3 Tier 3 warm. Secrets sweep clean over `src/`+`docs/`; `.env` never read.
+- [x] Live surfaces (verified via fetch): Edge `:9222` 200 general Chat-Bobbi only, no project chat, no autositcom tab, so no debate post; `:8501` refused (down, no crawl); `:8503` unverified (needs approval).
+- [ ] BLOCKED (no shell retry): pytest/CDP crawl/`git push` idle; needs sandbox recovery, then git auth + valid `GEMINI_API_KEY` + live `--once`. Staging-pile + bible retirement parked. VERSION stays 0.4.1.
+## Cycle 2026-12-22 cont.55 (/loop 29m shell-free -- Edge verified, dashboards unverified, no commit)
+- [x] Portfolio re-verified: 14 src + 10 tests, no submodule hits; engine Tier 1 / Phase 2-3 Tier 3 warm. Dashboard single page + DashboardState contract hold on read. Secrets sweep clean; .env never read. No code changes.
+- [x] Live surfaces: Edge `:9222` 200 -- Chat-Bobbi general + about:blank/newtab + ad iframes, no project chat and no autositcom tab, so no debate post and no crawl. Dashboard `:8501`/`:8503` web_fetch needs headless-unavailable approval, so unverified (no retry).
+- [ ] BLOCKED: sandbox recovery, then git auth + valid GEMINI_API_KEY + live --once. VERSION stays 0.4.1.
 

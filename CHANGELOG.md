@@ -1,4 +1,10 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-22 cont.55 -- shell-free: Edge verified, dashboards unverified, no commit)
+### Verified
+- Shell-free leg: Edge `:9222/json/list` 200 (general Chat-Bobbi + about:blank/newtab + ad iframes, no project chat, no autositcom tab, so no debate post and no crawl); dashboard `:8501`/`:8503` web_fetch needs headless-unavailable approval, so unverified. Portfolio 14 src + 10 tests, Tier 1 engine / Tier 3 warm holds; secrets clean; `.env` never read. No code changes, no version bump.
+## [Unreleased] (2026-12-22 cont.53 -- shell-free: Edge + dashboards verified, docs prepped, no commit)
+### Verified
+- Shell-free leg: powershell sandbox-unavailable + subagent workflow sandbox-unavailable, so git/test/push idle, nothing committed/pushed. Edge `:9222/json/list` 200 (general Chat-Bobbi thread + stale Autositcom :8503 tab, no project chat); `:8501`/`:8503` both refused (down). Code reads hold (dashboard single page, config/main loaders). Secrets clean. No version bump.
 ## [Unreleased] (2026-12-22 cont.52 -- escalated: suite 37-green, dashboard 8503 health+root 200, full surface crawled)
 ### Verified
 - Escalated leg: fetch clean, main in sync, no submodules; suite 37 passed on `.venv312` (44.37s); dashboard headless on 8503 (health ok + root 200), full 8-section surface crawled with help; known 401 invalid ambient key; QA server stopped. Edge general-Muse-only, no debate post. Secrets clean. No version bump.

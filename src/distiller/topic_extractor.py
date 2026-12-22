@@ -68,15 +68,16 @@ class TopicExtractor:
             return []
 
 def run_extraction():
-    extractor = TopicExtractor()
-    transcripts_file = os.path.join(settings.TRANSCRIPT_STORAGE_DIR, "transcripts.jsonl")
-    # WHY: honor the dashboard Distiller window like src.main does; standalone
-    # runs otherwise scan the whole history. Falls back to 50 on bad state.
+    # WHY: honor the dashboard Distiller controls like src.main does;
+    # standalone runs otherwise ignore the saved threshold/window.
     try:
         from src.config import DashboardState
-        limit = DashboardState(**json.load(open("data/dashboard_state.json"))).recent_chunks
+        _s = DashboardState(**json.load(open("data/dashboard_state.json")))
+        threshold, limit = _s.threshold, _s.recent_chunks
     except Exception:
-        limit = 50
+        threshold, limit = 7.0, 50
+    extractor = TopicExtractor(comedy_threshold=threshold)
+    transcripts_file = os.path.join(settings.TRANSCRIPT_STORAGE_DIR, "transcripts.jsonl")
     chunks = extractor.read_recent_chunks(transcripts_file, limit=limit)
     topics = extractor.extract_topics(chunks)
 

@@ -24,6 +24,16 @@ class ScriptGenerator:
             except Exception: episode_template = "standard"
         self.episode_template = episode_template if episode_template in ("standard", "cold-open", "bottle", "clip-show") else "standard"
         self.style_guide = self._read_file("docs/STYLE_GUIDE.md")
+        # WHY: the dashboard Save persists the show bible path to state so the
+        # next cycle uses it; honor it here too (explicit arg > state > env).
+        if not character_bible_path:
+            try:
+                from src.config import DashboardState
+                _sb = DashboardState(**json.load(open("data/dashboard_state.json"))).bible_path
+                if _sb:
+                    character_bible_path = _sb
+            except Exception:
+                pass
         self._bible_path = resolve_bible_path(character_bible_path)
         if character_bible is not None:
             self.character_bible = character_bible
