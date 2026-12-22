@@ -1,4 +1,7 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-22 cont.35 -- docs only, escalated leg, suite 37-green, dashboard live-crawled, no code changes)
+### Verified
+- Escalated leg: fetch clean, main in sync, no submodules; full suite 37 passed on `.venv312` (20.72s). Dashboard served headless on 8503 (health 200 ok + root 200); agent-browser crawl shows full 8-section surface with help; QA server stopped. Edge `:9222` 51 tabs, general `https://muse.ai/` only, no project chat, no autositcom tab. Secrets sweep clean. No version bump.
 ## [Unreleased] (2026-12-22 cont.34 -- docs only, escalated leg, suite 37-green, no code changes)
 ### Verified
 - Escalated leg: fetch clean, main in sync, no submodules; full suite 37 passed on `.venv312` (26.47s). Live loopback probes (Edge :9222, dashboard :8501) refused by review gate this pass, so no debate post and no route crawl. Secrets sweep clean over `src/`+`docs/`. No version bump.

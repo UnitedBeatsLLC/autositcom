@@ -214,3 +214,9 @@
 - [x] Secrets sweep (`sk-|AIza|ghp_` over `src/`+`docs/`): no hits -- clean. `.env` never read.
 - [x] Live surfaces NOT verified this pass: loopback probes to `:9222`/`:8501` refused by review gate, so no debate post and no route crawl (external send needs 2-model consensus + Robert gate).
 - [ ] Next: commit+push this doc leg (auth failure stops the leg and is reported); still needs valid `GEMINI_API_KEY` + live `--once`; staging-pile archive + `docs/CHARACTER_BIBLE.json` retirement stay parked for Robert's word. VERSION stays 0.4.1.
+## Cycle 2026-12-22 cont.35 (/loop 29m escalated -- suite 37-green, dashboard live-crawled, docs commit+push next)
+- [x] Git: `fetch origin` clean, `main` in sync with `origin/main`, no submodules (empty `submodule status`); tracked tree clean (only untracked staging pile + `.hypernexus/` + `.pytest-tmp/` + `data/`).
+- [x] Suite: 37 passed on `.venv312` (`--basetemp=.pytest-tmp`, `-p no:cacheprovider`, 20.72s). No code touched.
+- [x] Secrets sweep (`sk-|AIza|ghp_|password\s*=` over `src/`+`docs/`): no hits -- clean. `.env` never read.
+- [x] Live QA: dashboard served headless on 8503 (health 200 ok + root 200 len 7863); agent-browser crawl after networkidle shows full 8-section surface (Latest Episode, Pipeline Controls, Ingestion, Distiller, Scriptwriter, Renderer, Publisher, Config, Logs) with help tooltips; page text metrics 0/0/0 + API keys 2/4; QA server session terminated after crawl. Edge `:9222` 51 tabs -- general `https://muse.ai/` only, no project-scoped chat and no autositcom tab, so no debate post and no Muse.ai sweep.
+- [ ] Next: commit+push this doc leg (auth failure stops the leg and is reported); still needs valid `GEMINI_API_KEY` + live `--once`; staging-pile archive + `docs/CHARACTER_BIBLE.json` retirement stay parked for Robert's word. VERSION stays 0.4.1.
