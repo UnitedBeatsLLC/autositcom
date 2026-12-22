@@ -1,4 +1,7 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-22 cont.61 -- escalated: suite 37-green, dashboard health/root 200 via urllib, Edge down, docs only)
+### Verified
+- Escalated leg: fetch clean, main in sync, no submodules; suite 37 passed on `.venv312` (19.76s); dashboard headless on 8503 BelowNormal (health 200 + root len 7863), own PID stopped. Edge `:9222` + dashboards `:8501`/`:8503` refused via shell probe (down), so no debate post and no route crawl. Secrets sweep clean (recurse, zero hits). No version bump.
 ## [Unreleased] (2026-12-22 cont.60 -- escalated: suite 37-green, dashboard health/root 200 via urllib, Edge down, docs only)
 ### Verified
 - Escalated leg: fetch clean, main in sync, no submodules; suite 37 passed on `.venv312` (19.70s); dashboard headless on 8503 BelowNormal via urllib (health ok + root 200), own PID stopped; no interactive crawl (Edge down, no browser tool). Secrets sweep clean. No version bump.
