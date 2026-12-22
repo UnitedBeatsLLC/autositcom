@@ -1,4 +1,7 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-22 cont.36 -- docs only, read-only leg, shell down, no code changes)
+### Verified
+- Read-only leg: engine Tier 1 / Phase 2/3 Tier 3 warm re-verified (14 src + 10 tests, no submodules), secrets sweep clean, dashboard 127.0.0.1:8501 refused (down), Edge :9222 app/blank tabs only with no muse.ai tab and no autositcom tab. Shell-blocked legs idle; no version bump.
 ## [Unreleased] (2026-12-22 cont.35 -- docs only, escalated leg, suite 37-green, dashboard live-crawled, no code changes)
 ### Verified
 - Escalated leg: fetch clean, main in sync, no submodules; full suite 37 passed on `.venv312` (20.72s). Dashboard served headless on 8503 (health 200 ok + root 200); agent-browser crawl shows full 8-section surface with help; QA server stopped. Edge `:9222` 51 tabs, general `https://muse.ai/` only, no project chat, no autositcom tab. Secrets sweep clean. No version bump.
@@ -158,3 +161,7 @@
 - Docs reframed (README/HANDOFF/TODO/ROADMAP/VISION/IDEAS): engine = reusable pipeline, BOB & LUM = first application. The "real BOB & LUM bible" blocker is closed by this ruling and removed from blocker lists.
 - Tests use generic fixtures (`tests/test_dashboard_bible.py`, `tests/test_scriptwriter.py`: tmp per-show bibles, ALEX/SAM cast); suite-green status UNVERIFIED this cycle (shell down, 0 tests run — see fleet report).
 - Renderer voice/color maps are documented defaults any show can override (`TTSEngine(voice_map=...)`, `VideoComposer(char_colors=...)`).
+
+## [Unreleased] (2026-12-22 cont.37 -- docs only, escalated leg, suite 37-green, dashboard live-crawled, no code changes)
+### Verified
+- Escalated leg: fetch clean, main in sync, no submodules; full suite 37 passed on `.venv312` (25.61s). Dashboard served headless on 8503 (health 200 ok); agent-browser crawl shows full surface + metrics 0/0/0 + API 2/4 + stage badges; QA server stopped, browser closed. Edge `:9222` general `https://muse.ai/` tab only, no project chat, no autositcom tab. Secrets sweep clean. No version bump.
