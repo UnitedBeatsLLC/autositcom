@@ -1,4 +1,7 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-22 cont.56 -- escalated: suite 37-green, dashboard live-crawled, docs commit+push next)
+### Verified
+- Escalated leg: fetch clean, main in sync, no submodules; suite 37 passed on `.venv312` (18.23s); dashboard headless on 8503 (health ok + root 200 len 7863), 8-section surface crawled, console empty, Check-bible graceful, state restored, QA server stopped; Edge 131 tabs general Chat-Bobbi + stale Autositcom :8503, no project chat, no debate post. Secrets clean. No version bump.
 ## [Unreleased] (2026-12-22 cont.55 -- shell-free: Edge verified, dashboards unverified, no commit)
 ### Verified
 - Shell-free leg: Edge `:9222/json/list` 200 (general Chat-Bobbi + about:blank/newtab + ad iframes, no project chat, no autositcom tab, so no debate post and no crawl); dashboard `:8501`/`:8503` web_fetch needs headless-unavailable approval, so unverified. Portfolio 14 src + 10 tests, Tier 1 engine / Tier 3 warm holds; secrets clean; `.env` never read. No code changes, no version bump.
