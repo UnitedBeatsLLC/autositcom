@@ -1,4 +1,13 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-22 cont.43 -- docs only, read-only leg, shell down, no code changes)
+### Verified
+- Read-only leg: engine Tier 1 / Phase 2/3 Tier 3 warm re-verified (dashboard/config/main spot-checked, no submodules), secrets sweep clean, Edge :9222 200 (general muse.ai Chat-Bobbi + Autositcom :8503 + Hermes/DANCE/app tabs, no project-scoped chat). Dashboard :8501/:8503 unverified (loopback needs headless-unavailable approval). Shell-blocked legs idle; no version bump.
+## [Unreleased] (2026-12-22 cont.42 -- docs only, read-only leg, shell down, no code changes)
+### Verified
+- Read-only leg: engine Tier 1 / Phase 2/3 Tier 3 warm re-verified (dashboard/config/main spot-checked, no submodules), secrets sweep clean, Edge :9222 200 (DANCE/Hermes/stale Autositcom :8503 + general muse.ai, no project chat). Dashboard :8503 refused (down, no crawl). Shell-blocked legs idle; no version bump.
+## [Unreleased] (2026-12-22 cont.40 -- docs only, read-only leg, shell down, no code changes)
+### Verified
+- Read-only leg: engine Tier 1 / Phase 2/3 Tier 3 warm re-verified (14 src py, no submodules), secrets sweep clean, Edge :9222 200 (general muse.ai + stale Autositcom :8503 tab, no project chat). Dashboard :8501/:8503 unverified (loopback denied). Shell-blocked legs idle; no version bump.
 ## [Unreleased] (2026-12-22 cont.36 -- docs only, read-only leg, shell down, no code changes)
 ### Verified
 - Read-only leg: engine Tier 1 / Phase 2/3 Tier 3 warm re-verified (14 src + 10 tests, no submodules), secrets sweep clean, dashboard 127.0.0.1:8501 refused (down), Edge :9222 app/blank tabs only with no muse.ai tab and no autositcom tab. Shell-blocked legs idle; no version bump.

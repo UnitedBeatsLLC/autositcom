@@ -176,4 +176,16 @@ commit named `feat/docs: vX.Y.Z ...`). Pushes fail until item 1 is fixed.
 - Blocked: shell sandbox enforcement unavailable -- git/test/push idle. Needs human: sandbox recovery, then git auth + valid GEMINI_API_KEY + live --once. VERSION stays 0.4.1.
 ## Update 2026-12-22 cont.38 (/loop 29m escalated -- suite 37-green, dashboard live-crawled, docs commit+push next)
 - Escalated shell: fetch clean, main in sync, no submodules; suite 37 passed on .venv312 (29.25s). Dashboard headless on 8503 (health ok + root 200), agent-browser crawl shows full 8-section surface + metrics 0/0/0 + API 2/4; console app-clean; QA server stopped, browser closed. Edge 30 tabs general-Muse-only, no project chat, no autositcom tab, so no debate post and no crawl beyond dashboard. Secrets clean; .env untouched. Committing TODO/HANDOFF/CHANGELOG/ROADMAP now; push next -- auth failure stops the leg. VERSION stays 0.4.1.
+## Update 2026-12-22 cont.40 (/loop 29m read-only -- shell down, no tests run, nothing committed/pushed)
+- Portfolio: single-project engine Tier 1 (14 src py); Phase 2/3 Tier 3 warm. No code changes. Secrets sweep clean; .env untouched.
+- Live surfaces: Edge :9222/json/list 200 -- general https://muse.ai/ (title Muse, not project-scoped) + stale Autositcom Control Center tab at :8503 + app tabs; no project-scoped chat, so no debate post and no crawl. Dashboard :8501/:8503 NOT verified (web_fetch loopback denied; prior state down).
+- Blocked: shell sandbox enforcement unavailable (one default probe, no retry) -- git/test/push legs idle. Deltas in TODO.md cont.40. Needs sandbox recovery, then git auth + valid GEMINI_API_KEY + live --once. VERSION stays 0.4.1.
+## Update 2026-12-22 cont.42 (/loop 29m read-only -- shell down, no tests run, nothing committed/pushed)
+- Portfolio: single-project engine Tier 1 (dashboard/config/main spot-checked in code); Phase 2/3 Tier 3 warm. No code changes. Secrets sweep clean (no sk-/AIza/ghp_ hits over src/docs); .env untouched.
+- Live surfaces: Edge :9222/json/list 200 -- DANCE/Hermes/stale Autositcom :8503 + general https://muse.ai/ only, no project-scoped chat, so no debate post and no crawl. Dashboard 127.0.0.1:8503 refused via fetch (down, no crawl).
+- Blocked: shell sandbox enforcement unavailable (powershell tool failure, no retry) -- git/test/push legs idle. Deltas in TODO.md cont.42 + ROADMAP cont.42 + CHANGELOG cont.42. Needs sandbox recovery, then git auth + valid GEMINI_API_KEY + live --once. VERSION stays 0.4.1.
+## Update 2026-12-22 cont.43 (/loop 29m read-only -- shell down, no tests run, nothing committed/pushed)
+- Portfolio: single-project engine Tier 1 (dashboard 8-section single page + config/main spot-checked); Phase 2/3 Tier 3 warm. No code changes. Secrets sweep clean; .env untouched.
+- Live surfaces: Edge :9222/json/list 200 -- general muse.ai Chat-Bobbi + Autositcom :8503 tab + Hermes/DANCE/app tabs, no project-scoped chat, so no debate post and no crawl (no tab-driving tool). Dashboard :8501/:8503 NOT verified (loopback web_fetch needs headless-unavailable approval).
+- Blocked: shell sandbox enforcement unavailable (default probe failed, no retry per directive) -- git/test/push legs idle. Deltas in TODO.md cont.43 + ROADMAP cont.43 + CHANGELOG cont.43. Needs sandbox recovery, then git auth + valid GEMINI_API_KEY + live --once. VERSION stays 0.4.1.
 
