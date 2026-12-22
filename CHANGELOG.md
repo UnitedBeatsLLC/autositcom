@@ -1,4 +1,10 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-22 cont.45 -- escalated, suite 37-green, dashboard 8503 health+root 200, docs commit+push next)
+### Verified
+- Escalated leg: fetch origin clean, main in sync, no submodules; suite 37 passed on .venv312 (20.39s); dashboard served headless on 8503 (health ok + root 200), server stopped. Edge :9222 200 (general Muse.ai Chat-Bobbi + stale Autositcom :8503 tab, no project-scoped chat, no debate post). Secrets sweep clean; .env never read. No version bump.
+## [Unreleased] (2026-12-22 cont.44 -- docs only, read-only leg, shell down, no code changes)
+### Verified
+- Read-only leg: engine Tier 1 / Phase 2/3 Tier 3 warm re-verified (14 src + 10 tests, no .gitmodules, IDEAS.md + EPISODE_TEMPLATES.md present), secrets sweep clean, gaps triaged P0/P1/P2. Live surfaces unknown (shell + loopback fetch unavailable, no retry); subagent workflow failed on sandbox users-not-ready. Shell-blocked legs idle; no version bump.
 ## [Unreleased] (2026-12-22 cont.43 -- docs only, read-only leg, shell down, no code changes)
 ### Verified
 - Read-only leg: engine Tier 1 / Phase 2/3 Tier 3 warm re-verified (dashboard/config/main spot-checked, no submodules), secrets sweep clean, Edge :9222 200 (general muse.ai Chat-Bobbi + Autositcom :8503 + Hermes/DANCE/app tabs, no project-scoped chat). Dashboard :8501/:8503 unverified (loopback needs headless-unavailable approval). Shell-blocked legs idle; no version bump.

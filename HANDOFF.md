@@ -188,4 +188,10 @@ commit named `feat/docs: vX.Y.Z ...`). Pushes fail until item 1 is fixed.
 - Portfolio: single-project engine Tier 1 (dashboard 8-section single page + config/main spot-checked); Phase 2/3 Tier 3 warm. No code changes. Secrets sweep clean; .env untouched.
 - Live surfaces: Edge :9222/json/list 200 -- general muse.ai Chat-Bobbi + Autositcom :8503 tab + Hermes/DANCE/app tabs, no project-scoped chat, so no debate post and no crawl (no tab-driving tool). Dashboard :8501/:8503 NOT verified (loopback web_fetch needs headless-unavailable approval).
 - Blocked: shell sandbox enforcement unavailable (default probe failed, no retry per directive) -- git/test/push legs idle. Deltas in TODO.md cont.43 + ROADMAP cont.43 + CHANGELOG cont.43. Needs sandbox recovery, then git auth + valid GEMINI_API_KEY + live --once. VERSION stays 0.4.1.
+## Update 2026-12-22 cont.44 (/loop 29m read-only -- shell down, no tests run, nothing committed/pushed)
+- Portfolio: single-project engine Tier 1 (14 src + 10 tests via search, no .gitmodules); Phase 2/3 Tier 3 warm. IDEAS.md + docs/EPISODE_TEMPLATES.md present. No code changes. Secrets sweep clean; .env untouched.
+- Gaps triaged: P0 sandbox recovery; P1 git auth + valid GEMINI_API_KEY + live --once; P2 staging-pile archive + docs/CHARACTER_BIBLE.json retirement + dependabot triage (Robert's word).
+- Live surfaces UNKNOWN (shell + web_fetch unavailable, no retry); subagent workflow failed on sandbox users-not-ready. Deltas in TODO.md cont.44 + ROADMAP cont.44 + CHANGELOG cont.44. VERSION stays 0.4.1.
+## Update 2026-12-22 cont.45 (/loop 29m escalated -- suite 37-green, dashboard 8503 health+root 200, docs commit+push next)
+- Escalated shell: fetch clean, main in sync, no submodules; suite 37 passed on .venv312 (20.39s). Dashboard served headless on 8503 (health ok + root 200), QA server stopped (own PID). Edge :9222 200 -- general Muse.ai Chat-Bobbi + stale Autositcom :8503 tab, no project-scoped chat, so no debate post. Secrets clean; .env never read. Next: push doc leg, then valid GEMINI_API_KEY + live --once. VERSION stays 0.4.1.
 
