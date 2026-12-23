@@ -1,4 +1,7 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-23 cont.69 -- escalated: suite 37-green, doc leg pushed, dashboard live-crawled)
+### Verified
+- Escalated leg: suite 37 passed on `.venv312` (26.01s); cont.68 doc leg committed (daa5aa3) + pushed to origin/main (remote: repo moved to UnitedBeatsLLC/autositcom, 65 dependabot vulns noted). Dashboard headless on 8503 (health ok + root 200 len 7863), agent-browser crawl shows full 8-section surface; QA server stopped, browser closed. Edge `:9222` 2 tabs only (no project chat, no autositcom tab), so no debate post. Secrets clean; `.env` never read. No version bump.
 ## [Unreleased] (2026-12-23 cont.68 -- shell-free: file tools only, Edge + dashboards refused via fetch, no tests run, nothing committed/pushed)
 ### Verified
 - Shell-free leg: default shell `sandbox enforcement unavailable` (no retry), so git/test/push idle. Portfolio Tier 1 engine (14 src + 10 tests) / Tier 3 warm holds on read; dashboard single page + DashboardState + main loaders/health/rotation hold. Secrets sweep clean (`sk-|AIza|ghp_` over src/docs, zero hits); `.env` never read. Edge `:9222` + `:8501` + `:8503` all refused via web_fetch (down, no debate/crawl). No code changes. No version bump.
