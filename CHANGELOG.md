@@ -1,4 +1,7 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-23 cont.75 -- escalated: suite 37-green, cont.74 pushed, dashboard health+root 200, Edge down)
+### Verified
+- Escalated leg: fetch clean, HEAD == origin/main (2377dfe); suite 37 passed (23.51s); cont.74 committed (5c9211c) + pushed 2377dfe..5c9211c. Dashboard headless 8503 health ok + root 200 len 7863, own PID stopped. Edge `:9222` + `:8501` refused (down, no debate/crawl). No src changes. No version bump.
 ## [Unreleased] (2026-12-23 cont.74 -- shell-free: gap extraction closed, docs only, no code changes)
 ### Verified
 - File tools: full DashboardState wiring re-verified (threshold/recent_chunks, platforms/title-template, tts_engine fallback, video_size/subtitles, cycle_hours/auto, episode_template/bible_path, ingestion next-start knobs); no dead handlers, no missing-UI knob, so no src edits. Secrets sweep regex zero hits; `.env` never read. Edge `:9222` + `:8501` refused (down, no debate/crawl); `:8503` gated. Shell blocked -- git/test/push idle. No version bump.
