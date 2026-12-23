@@ -412,4 +412,14 @@
 - [x] Secrets clean (`sk-|AIza|ghp_` over src/docs, zero hits); `.env` never read.
 - [x] Live: Edge `:9222` + `:8501` refused (down, no debate/crawl); `:8503` gated (approval, unknown).
 - [ ] BLOCKED: sandbox recovery, then git auth + valid `GEMINI_API_KEY` + live `--once`. VERSION stays 0.4.1.
+## Cycle 2026-12-23 cont.83 (/loop Tier-1 gap audit, file tools only -- deltas synced, no code changes)
+- [x] Full src-read audit vs VISION (verified): distiller window, ScriptGenerator template/bible wiring, SocialUploader platforms/template + mock Publish-now, TTSEngine elevenlabs fallback, ingestion knobs, DashboardState saves, per-stage guards + rotation all hold -- no src edits warranted for those.
+- [ ] NEW Tier-1 gap (verified, for escalated leg): wire ingest-to-transcribe continuity -- `main.py` listener thread never triggers `transcriber.process_directory()`; `on_created` chunks only; cycles consume pre-existing transcripts. Decide: watchdog-triggered transcribe vs loop scan.
+- [ ] Minor: `docs/STYLE_GUIDE.md` absent (ScriptGenerator falls back to ""); decide content or drop the read. Publisher OAuth, pyannote diarization, dynamic backgrounds stay Tier 3 warm per roadmap.
+- [x] Secrets clean (regex `sk-|AIza|ghp_` over src/docs, zero hits); `.env` never read. Tiering unchanged: engine Tier 1, Phase 2/3 Tier 3 warm.
+- [ ] BLOCKED: sandbox recovery first (no shell retry, no commit/push), then git auth + valid `GEMINI_API_KEY` + live `--once`. VERSION stays 0.4.1.
+## Cycle 2026-12-23 cont.85 (/loop 29m escalated -- suite 37-green, dashboard 8503 health+root 200, docs commit+push next)
+- [x] Escalated shell: fetch clean, main in sync, no submodules; suite 37 passed on `.venv312` (21.36s); dashboard headless 8503 health ok + root 200 len 7863 (own PID stopped).
+- [x] Secrets clean (zero hits over src/docs); `.env` never read. Edge `:9222` refused x2 (shell + web_fetch, down, no debate/crawl); `:8501` down.
+- [ ] Next: push this doc leg, then valid `GEMINI_API_KEY` + live `--once`; continuity wiring + STYLE_GUIDE decision parked for Robert. VERSION stays 0.4.1.
 

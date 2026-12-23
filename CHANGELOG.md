@@ -1,4 +1,13 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-23 cont.85 -- escalated: suite 37-green, dashboard 8503 health+root 200, Edge down x2)
+### Verified
+- Escalated shell: fetch clean, main in sync with origin/main, no submodules; suite 37 passed on `.venv312` (21.36s). Dashboard headless 8503 BelowNormal (health ok + root 200 len 7863 via urllib, own PID stopped). Edge `:9222` refused via shell probe + web_fetch (down, no debate/crawl); `:8501` down. Secrets sweep zero hits; `.env` never read. No version bump.
+## [Unreleased] (2026-12-23 cont.84 -- shell-free: Edge refused, :8501 gated, wiring + no-submodule hold, no commit/push)
+### Verified
+- File tools: 14 src + tests present, no `.gitmodules` file (no submodules); `src/config.py` DashboardState + `src/main.py` loaders/health/rotation + `src/dashboard.py` single page hold. Secrets regex zero hits over src/docs; `.env` never read. Edge `:9222` refused via web_fetch (down, no debate/crawl); `:8501` gated (headless approval, unverified). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-23 cont.82 -- shell-free: Edge + :8501 refused, wiring holds, docs only, no commit/push)
+### Verified
+- File tools: 14 src files + tests present, no `.gitmodules` file (no submodules); `src/config.py` DashboardState + `src/main.py` loaders/health/rotation + `src/dashboard.py` single page + honest mock Publish-now hold. Secrets regex zero hits; `.env` never read. Edge `:9222` + `:8501` both refused via web_fetch (down, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
 ## [Unreleased] (2026-12-23 cont.81 -- shell-free: gap extraction closed, Edge down, no commit/push)
 ### Verified
 - File reads: dashboard single page + DashboardState + main loaders/health/rotation + publisher/distiller wiring hold; known gaps only (publisher mock, unknown_speaker, Gemini key). Secrets sweep zero hits; `.env` never read. Edge `:9222` refused via fetch (down, no debate/crawl); `:8501` fetch gated (unverified). Shell blocked -- git/test/push idle. No version bump.
