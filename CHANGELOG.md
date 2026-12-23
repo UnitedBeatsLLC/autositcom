@@ -1,4 +1,10 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-23 cont.73 -- escalated: suite 37-green, dashboard health+root 200, docs commit+push next)
+### Verified
+- Escalated leg: fetch clean, main in sync, no submodules; suite 37 passed on `.venv312` (29.66s); dashboard headless on 8503 via urllib (health ok + root 200 len 7863), own PID stopped, 8503 clear after. Edge `:9222` refused via shell probe (down, no debate/crawl); dashboards `:8501`/`:8503` refused at probe time. Secrets clean twice (search + shell recurse, zero hits); `.env` never read. No code changes. No version bump.
+## [Unreleased] (2026-12-23 cont.71 -- shell-free file leg, Edge :9222 + :8501 refused, no tests run, nothing committed/pushed)
+### Verified
+- Shell-free leg (default powershell `sandbox enforcement unavailable: windows_elevated setup_required`, no retry): git/test/push idle. Portfolio Tier 1 engine (14 src + 10 tests via search, no `.gitmodules`) / Tier 3 Phase 2/3 warm holds on read; `DashboardState` + `main.py` loaders/health/rotation hold. Secrets sweep clean (`sk-|AIza|ghp_` over src/docs, zero hits); `.env` never read. Edge `:9222/json/list` + `:8501/` both actively refused via fetch (down, no debate post and no crawl); `:8503` unverified (fetch needs approval). No code changes. No version bump.
 ## [Unreleased] (2026-12-23 cont.69 -- escalated: suite 37-green, doc leg pushed, dashboard live-crawled)
 ### Verified
 - Escalated leg: suite 37 passed on `.venv312` (26.01s); cont.68 doc leg committed (daa5aa3) + pushed to origin/main (remote: repo moved to UnitedBeatsLLC/autositcom, 65 dependabot vulns noted). Dashboard headless on 8503 (health ok + root 200 len 7863), agent-browser crawl shows full 8-section surface; QA server stopped, browser closed. Edge `:9222` 2 tabs only (no project chat, no autositcom tab), so no debate post. Secrets clean; `.env` never read. No version bump.

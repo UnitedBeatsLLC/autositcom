@@ -1,3 +1,7 @@
+# Floor pins for development. For reproducible installs use
+# requirements.freeze-0.4.1.txt (captured from the green .venv312 set).
+# Known tension: pandas 3.x wants numpy>=2.0.2 but the suite needs
+# numpy==1.26.4 (2.5.4 DLL broken) — resolve deliberately, never blind-upgrade.
 pydantic>=2.0
 pydantic-settings>=2.0
 pytest
