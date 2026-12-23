@@ -1,4 +1,7 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-23 cont.89 -- escalated: suite 37-green, dashboard 200, pushed 2f1da57)
+### Verified
+- Escalated: suite 37 passed (33.80s) with sweep live; dashboard 8503 health ok + root 200 len 7863, own server stopped; 2f1da57 pushed, main == origin/main. Edge `:9222` + `:8501` gate-refused (unverified). Secrets clean; `.env` never read. No version bump.
 ## [Unreleased] (2026-12-23 cont.88 -- Tier-1 file-only: continuity gap implemented, UNVERIFIED)
 ### Changed
 - `run_pipeline_iteration()` best-effort `process_directory()` sweep before distillation; `process_directory()` early-returns 0 when empty, returns count otherwise.
