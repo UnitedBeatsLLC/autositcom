@@ -1,4 +1,7 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-23 cont.90 -- escalated: suite 37-green, dashboard 200, docs commit+push next)
+### Verified
+- Escalated: fetch clean, main in sync, no submodules; suite 37 passed (18.78s); dashboard 8503 health ok + root 200 len 7863, own QA PID stopped (second 8503 PID left, unproven owner). Edge `:9222` + `:8501` refused (down, no debate/crawl). Secrets clean; `.env` never read. No version bump.
 ## [Unreleased] (2026-12-23 cont.89 -- escalated: suite 37-green, dashboard 200, pushed 2f1da57)
 ### Verified
 - Escalated: suite 37 passed (33.80s) with sweep live; dashboard 8503 health ok + root 200 len 7863, own server stopped; 2f1da57 pushed, main == origin/main. Edge `:9222` + `:8501` gate-refused (unverified). Secrets clean; `.env` never read. No version bump.
