@@ -402,4 +402,14 @@
 - [x] Edge `:9222` + `:8501` refused via urllib probe (WinError 10061, down) -- no debate post and no route crawl; Muse.ai sweep gated.
 - [ ] Next: valid `GEMINI_API_KEY` + live `--once`; staging-pile + bible retirement parked for Robert. VERSION stays 0.4.1.
 - [ ] Next: commit+push this doc leg (auth failure stops the leg and is reported); still needs valid `GEMINI_API_KEY` + live `--once`; staging-pile archive + `docs/CHARACTER_BIBLE.json` removal stay parked for Robert's word. VERSION stays 0.4.1.
+## Cycle 2026-12-23 cont.77 (/loop 29m shell-free -- Edge + :8501 refused, wiring holds, docs only, no commit/push)
+- [x] Portfolio re-verified (file tools): single-project engine Tier 1 / Tier 3 Phase 2/3 warm; `src/config.py` DashboardState + `src/main.py` loaders/health/rotation + `src/dashboard.py` single page (help tooltips, honest mock Publish-now, disabled diarization) hold; `IDEAS.md` present; requirements floor-pinned. No code changes.
+- [x] Secrets sweep (regex `sk-|AIza|ghp_` over src+docs, 25 files): zero hits -- clean. `.env` never read.
+- [x] Live surfaces (verified via web_fetch): Edge `:9222/json/list` + dashboard `:8501/` both actively refused (down, no debate post and no crawl); `:8503` not probed (unknown). Default shell `sandbox enforcement unavailable: windows_elevated setup_required` (one probe, no retry) -- git/test/push idle.
+- [ ] BLOCKED: sandbox recovery first, then git auth + valid `GEMINI_API_KEY` + live `--once`; this doc leg idle for escalated commit+push. Staging-pile + `docs/CHARACTER_BIBLE.json` retirement parked for Robert. VERSION stays 0.4.1.
+## Cycle 2026-12-23 cont.80 (/loop 29m shell-free -- baseline holds, no commit/push)
+- [x] Portfolio re-verified: Tier 1 engine (14 src + 10 tests, no `.gitmodules`) / Tier 3 warm holds on read; DashboardState + loaders/health/rotation + honest mock Publish-now hold. No code changes.
+- [x] Secrets clean (`sk-|AIza|ghp_` over src/docs, zero hits); `.env` never read.
+- [x] Live: Edge `:9222` + `:8501` refused (down, no debate/crawl); `:8503` gated (approval, unknown).
+- [ ] BLOCKED: sandbox recovery, then git auth + valid `GEMINI_API_KEY` + live `--once`. VERSION stays 0.4.1.
 

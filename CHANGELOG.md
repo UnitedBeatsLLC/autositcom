@@ -1,4 +1,10 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-23 cont.78 -- shell-free: Edge + :8501 refused, wiring holds, docs only, no commit/push)
+### Verified
+- File tools: `src/config.py` DashboardState + `src/main.py` loaders/health/rotation + `src/dashboard.py` single page + Publish-now `publish_all` wiring hold; secrets regex zero hits; `.env` never read. Edge `:9222` + `:8501` both refused via web_fetch (down, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-23 cont.77 -- shell-free: Edge + :8501 refused, wiring holds, docs only, no commit/push)
+### Verified
+- File tools: `src/config.py` DashboardState + `src/main.py` loaders/health/rotation + `src/dashboard.py` single page (help tooltips, honest mock Publish-now, disabled diarization) hold; `IDEAS.md` present; requirements floor-pinned. No code changes. Secrets sweep regex zero hits (25 files); `.env` never read. Edge `:9222` + dashboard `:8501` both actively refused via web_fetch (down, no debate/crawl); `:8503` not probed. Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
 ## [Unreleased] (2026-12-23 cont.75 -- escalated: suite 37-green, cont.74 pushed, dashboard health+root 200, Edge down)
 ### Verified
 - Escalated leg: fetch clean, HEAD == origin/main (2377dfe); suite 37 passed (23.51s); cont.74 committed (5c9211c) + pushed 2377dfe..5c9211c. Dashboard headless 8503 health ok + root 200 len 7863, own PID stopped. Edge `:9222` + `:8501` refused (down, no debate/crawl). No src changes. No version bump.
