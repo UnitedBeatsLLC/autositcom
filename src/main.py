@@ -129,6 +129,16 @@ async def run_pipeline_iteration():
     """
     print("--- Starting Pipeline Iteration ---")
     maybe_rotate_log()
+    # Ingest-to-transcribe continuity: chunked WAVs waiting in the processing
+    # dir get transcribed before distillation, so the loop is listen → chunk
+    # → transcribe → distill instead of consuming only pre-existing
+    # transcripts. Best-effort: missing whisper deps or an empty dir logs a
+    # skip and never breaks the 24/7 cycle.
+    try:
+        from src.ingestion.transcriber import process_directory
+        process_directory()
+    except Exception as e:
+        print(f"[STAGE-SKIP] ingestion-transcribe: {type(e).__name__}: {e}")
     # WHY per-stage guards: one missing native dep or API key must degrade to a
     # logged skip, never kill the 24/7 loop. Dependents log [STAGE-SKIP].
     def fail(stage, e): print(f"[STAGE-FAIL] {stage}: {type(e).__name__}: {e}")

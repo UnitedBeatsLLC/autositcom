@@ -422,4 +422,11 @@
 - [x] Escalated shell: fetch clean, main in sync, no submodules; suite 37 passed on `.venv312` (21.36s); dashboard headless 8503 health ok + root 200 len 7863 (own PID stopped).
 - [x] Secrets clean (zero hits over src/docs); `.env` never read. Edge `:9222` refused x2 (shell + web_fetch, down, no debate/crawl); `:8501` down.
 - [ ] Next: push this doc leg, then valid `GEMINI_API_KEY` + live `--once`; continuity wiring + STYLE_GUIDE decision parked for Robert. VERSION stays 0.4.1.
+## Cycle 2026-12-23 cont.86 (/loop 29m shell-free -- 14 src + 10 tests, Edge + :8501 refused, no commit/push)
+- [x] Portfolio re-verified (file tools): single-project engine Tier 1 (14 src via search + 10 tests, no `.gitmodules` file); Phase 2/3 OAuth/diarization/live-stream Tier 3 warm via docs. `src/config.py` DashboardState + `src/main.py` loaders/health/rotation hold on read. No code changes.
+- [x] Secrets sweep (`sk-|AIza|ghp_` + password-secret regex over src/docs): zero hits -- clean. `.env` never read.
+- [x] Live surfaces (verified via web_fetch): Edge `:9222/json/list` + dashboard `:8501/` both actively refused (down, no debate post and no crawl). Default shell `sandbox enforcement unavailable: windows_elevated setup_required` (one probe, no retry) -- git/test/push idle.
+- [ ] BLOCKED: sandbox recovery first, then git auth + valid `GEMINI_API_KEY` + live `--once`. VERSION stays 0.4.1.
+## Cycle 2026-12-23 cont.87 (/loop Tier-1 file-only -- continuity gap implemented, UNVERIFIED)
+- [x] Implemented ingest-to-transcribe continuity: `run_pipeline_iteration()` now sweeps pending WAVs via `process_directory()` best-effort before distillation; `process_directory()` returns count and exits before Whisper load when empty. `docs/STYLE_GUIDE.md` verified present (cont.83 note superseded, generator reads it). Suite/push/crawl idle (shell blocked, no retry) -- needs escalated leg to run pytest + live --once. VERSION stays 0.4.1.
 

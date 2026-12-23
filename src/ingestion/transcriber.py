@@ -56,21 +56,33 @@ class AudioTranscriber:
             for chunk in chunks:
                 f.write(chunk.model_dump_json() + '\n')
 
-def process_directory():
+def process_directory() -> int:
     """
     Scans the processing directory for new wav files and transcribes them.
+    Returns the number of chunks transcribed. WHY the early exit: the
+    pipeline calls this every iteration, and loading the Whisper model with
+    zero pending files would waste seconds and break hermetic tests — so an
+    empty dir returns 0 before AudioTranscriber is ever constructed.
     In a real system this would be a continuous loop or queue worker.
     """
     processing_dir = os.path.join(settings.AUDIO_INGEST_DIR, "processing")
     os.makedirs(processing_dir, exist_ok=True)
+    try:
+        pending = [f for f in os.listdir(processing_dir) if f.endswith(".wav")]
+    except Exception:
+        return 0
+    if not pending:
+        return 0
     transcriber = AudioTranscriber()
 
-    for filename in os.listdir(processing_dir):
-        if filename.endswith(".wav"):
-            filepath = os.path.join(processing_dir, filename)
-            transcriber.transcribe_chunk(filepath)
-            # Optionally remove or move the file after processing
-            # os.remove(filepath)
+    done = 0
+    for filename in pending:
+        filepath = os.path.join(processing_dir, filename)
+        transcriber.transcribe_chunk(filepath)
+        done += 1
+        # Optionally remove or move the file after processing
+        # os.remove(filepath)
+    return done
 
 if __name__ == "__main__":
     process_directory()

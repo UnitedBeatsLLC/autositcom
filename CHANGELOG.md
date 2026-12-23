@@ -1,4 +1,12 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-23 cont.88 -- Tier-1 file-only: continuity gap implemented, UNVERIFIED)
+### Changed
+- `run_pipeline_iteration()` best-effort `process_directory()` sweep before distillation; `process_directory()` early-returns 0 when empty, returns count otherwise.
+### Verified
+- File reads: sweep placement, early-exit, `[STAGE-SKIP] ingestion-transcribe` guard, `docs/STYLE_GUIDE.md` present, DashboardState/loaders/health/rotation + honest mock Publish-now hold. Suite/push/crawl idle (shell blocked). No version bump.
+## [Unreleased] (2026-12-23 cont.87 -- shell-free: workflow + shell blocked, file audit only, no commit/push)
+### Verified
+- File tools: DashboardState + main loaders/health/rotation + honest mock Publish-now hold; secrets regex zero hits over src/docs; `.env` never read. Workflow + shell sandbox-blocked, web_fetch loopback network-denied, so suite/git/push/Edge-crawl idle. Live surfaces UNKNOWN. No version bump.
 ## [Unreleased] (2026-12-23 cont.85 -- escalated: suite 37-green, dashboard 8503 health+root 200, Edge down x2)
 ### Verified
 - Escalated shell: fetch clean, main in sync with origin/main, no submodules; suite 37 passed on `.venv312` (21.36s). Dashboard headless 8503 BelowNormal (health ok + root 200 len 7863 via urllib, own PID stopped). Edge `:9222` refused via shell probe + web_fetch (down, no debate/crawl); `:8501` down. Secrets sweep zero hits; `.env` never read. No version bump.
