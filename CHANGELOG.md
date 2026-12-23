@@ -1,4 +1,7 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-23 cont.68 -- shell-free: file tools only, Edge + dashboards refused via fetch, no tests run, nothing committed/pushed)
+### Verified
+- Shell-free leg: default shell `sandbox enforcement unavailable` (no retry), so git/test/push idle. Portfolio Tier 1 engine (14 src + 10 tests) / Tier 3 warm holds on read; dashboard single page + DashboardState + main loaders/health/rotation hold. Secrets sweep clean (`sk-|AIza|ghp_` over src/docs, zero hits); `.env` never read. Edge `:9222` + `:8501` + `:8503` all refused via web_fetch (down, no debate/crawl). No code changes. No version bump.
 ## [Unreleased] (2026-12-23 cont.67 -- escalated: suite 37-green, dashboard health 200 + root 200, Edge down, docs commit+push next)
 ### Verified
 - Escalated leg: fetch clean, main in sync, no submodules; suite 37 passed on `.venv312` (20.29s); dashboard headless on 8503 BelowNormal (health 200 + root 200 len 7863), own PID stopped. Edge `:9222` + `:8501`/`:8503` refused via shell probe (down), so no debate post and no route crawl. Secrets sweep clean (recurse, zero hits). No version bump.
