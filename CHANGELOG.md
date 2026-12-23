@@ -1,4 +1,7 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-23 cont.81 -- shell-free: gap extraction closed, Edge down, no commit/push)
+### Verified
+- File reads: dashboard single page + DashboardState + main loaders/health/rotation + publisher/distiller wiring hold; known gaps only (publisher mock, unknown_speaker, Gemini key). Secrets sweep zero hits; `.env` never read. Edge `:9222` refused via fetch (down, no debate/crawl); `:8501` fetch gated (unverified). Shell blocked -- git/test/push idle. No version bump.
 ## [Unreleased] (2026-12-23 cont.78 -- shell-free: Edge + :8501 refused, wiring holds, docs only, no commit/push)
 ### Verified
 - File tools: `src/config.py` DashboardState + `src/main.py` loaders/health/rotation + `src/dashboard.py` single page + Publish-now `publish_all` wiring hold; secrets regex zero hits; `.env` never read. Edge `:9222` + `:8501` both refused via web_fetch (down, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
