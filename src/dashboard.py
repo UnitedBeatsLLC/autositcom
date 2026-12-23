@@ -62,7 +62,18 @@ if lv:
     vc, dc = st.columns([2, 1])
     vc.video(lv)
     dc.write(f"**File:** `{os.path.basename(lv)}`\n\n**Created:** {time.ctime(os.path.getctime(lv))}\n\n**Size:** {os.path.getsize(lv)//1024} KB")
-    if dc.button("▶ Publish this episode now (mock — no live posting)", help="MOCK ONLY: publisher has no live APIs (ROADMAP Phase 2 OAuth). It logs intent via SocialUploader.publish_all() but posts nothing. Land OAuth to enable live posting per the Publisher toggles below."): st.toast("Mock publish queued — no live post (publisher OAuth not landed yet)", icon="📤")
+    if dc.button("▶ Publish this episode now (mock — no live posting)", help="MOCK ONLY: publisher has no live APIs (ROADMAP Phase 2 OAuth). It logs intent via SocialUploader.publish_all() but posts nothing. Land OAuth to enable live posting per the Publisher toggles below."):
+        try:
+            from src.publisher.social_uploader import SocialUploader
+            from src.schemas import RenderedEpisode, SitcomScript
+            _title = os.path.splitext(os.path.basename(lv))[0]
+            _script = SitcomScript(script_id=_title, title=_title, theme=_title, characters=[], scenes=[])
+            _episode = RenderedEpisode(episode_id=_title, video_path=lv, duration_seconds=0.0, thumbnail_path="")
+            SocialUploader().publish_all(_script, _episode, platforms=(S.get("platforms") or None))
+            os.makedirs("data", exist_ok=True)
+            open(LOG, "a").write(f"\n--- dashboard: mock publish {os.path.basename(lv)} (no live post) ---\n")
+            st.toast("Mock publish logged — no live post (publisher OAuth not landed yet)", icon="📤")
+        except Exception as _e: st.error(f"Mock publish failed to log: {_e}")
 else: st.info("No episodes yet — run a cycle below or drop WAVs into the ingest folder. (Renderer writes MP4s to RENDER_OUTPUT_DIR.)")
 
 # ── 2. PIPELINE CONTROLS ────────────────────────────────────────────────────

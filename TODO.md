@@ -375,4 +375,9 @@
 - [x] Git: cont.68 doc leg committed (daa5aa3) + pushed to origin/main; remote notes repo moved to UnitedBeatsLLC/autositcom + 65 dependabot vulns (5 critical/38 high/22 moderate) -- needs Robert's triage call.
 - [x] Dashboard: headless on 8503 (health ok + root 200 len 7863); agent-browser crawl shows full 8-section surface; QA server stopped, browser closed. Edge `:9222` 2 tabs (about:blank + sync dialog), no project-scoped Muse.ai chat and no autositcom tab, so no debate post and no route crawl beyond dashboard.
 - [ ] Next: valid GEMINI_API_KEY + live --once; staging-pile archive + docs/CHARACTER_BIBLE.json retirement stay parked for Robert. VERSION stays 0.4.1.
+## Cycle 2026-12-23 cont.70 (/loop 29m file-only -- publish-now wired, UNVERIFIED, no commit/push)
+- [x] VERIFIED (file tools): `src/dashboard.py` Publish-now now calls `SocialUploader.publish_all()` on the latest MP4 with saved platforms, appends a `dashboard: mock publish` line to `data/pipeline.log`, keeps the mock label + `Publish this episode` test substring; read-back after edit holds.
+- [x] Portfolio re-verified: 14 src + 10 tests, no `.gitmodules`; engine Tier 1 / Phase 2-3 Tier 3 warm. Secrets sweep clean (`sk-|AIza|ghp_` over src/docs); `.env` never read.
+- [x] Live surfaces (verified via fetch): Edge `:9222` 200 (Omnifeed/bitwarden/tampermonkey/copilot/sync-dialog tabs, no muse.ai project chat, no autositcom tab, so no debate post and no crawl); `:8501` refused (down); `:8503` unverified (fetch denied).
+- [ ] UNVERIFIED/BLOCKED: no suite run, no live crawl, no commit/push (shell `sandbox enforcement unavailable`, no retry). Needs escalated shell for tests + push, then valid `GEMINI_API_KEY` + live `--once`. VERSION stays 0.4.1.
 
