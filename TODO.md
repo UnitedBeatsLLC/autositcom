@@ -389,5 +389,11 @@
 - [x] Escalated shell: `fetch origin` clean, `main` in sync with `origin/main`, no submodules; full suite 37 passed on `.venv312` (29.66s, workspace basetemp); dashboard headless on 8503 verified via urllib (health ok + root 200 len 7863), own PID stopped, 8503 clear after. No code touched.
 - [x] Secrets sweep corroborated twice: search `sk-|AIza|ghp_` over `src/`+`docs/` zero hits + shell recurse sweep zero hits. `.env` never read.
 - [x] Live surfaces (verified this pass): Edge `:9222/json/list` refused via shell probe (down, no debate post and no route crawl); dashboards `:8501`/`:8503` refused via shell probe (down at probe time) though 8503 served headless 200 during QA window. Muse.ai sweep gated (no tab-driving tool + external send needs 2-model consensus + Robert gate).
+## Cycle 2026-12-23 cont.74 (/loop 29m shell-free -- gap extraction closed, docs only, no code changes)
+- [x] Gap extraction CLOSED (file tools, verified): every dashboard knob has a backend reader -- threshold/recent_chunks (main + run_extraction), platforms/title-template (SocialUploader), tts_engine (TTSEngine, elevenlabs falls back loudly), video_size/burn_subtitles (main loaders), cycle_hours/auto (main loop), episode_template/bible_path (ScriptGenerator state>env); ingestion chunk/overlap/whisper read state on next start. No dead handlers; no backend knob missing UI.
+- [x] White-label hook noted, not built: per-show voice_map/char_colors stay BOB/LUM defaults (overridable args, no dashboard UI) -- Tier 3, needs Robert's surface ruling before any UI is added. Publisher OAuth, pyannote diarization, live-stream stay Tier 3 warm.
+- [x] Secrets sweep (regex over src/docs): zero hits -- clean. `.env` never read.
+- [x] Live surfaces: Edge `:9222` + `:8501` refused via fetch (down, no debate/crawl); `:8503` gated (fetch needs approval, no retry). Shell blocked (no retry) -- git/test/push idle.
+- [ ] BLOCKED: sandbox recovery, then git auth + valid `GEMINI_API_KEY` + live `--once`; staging-pile + bible retirement parked for Robert. VERSION stays 0.4.1.
 - [ ] Next: commit+push this doc leg (auth failure stops the leg and is reported); still needs valid `GEMINI_API_KEY` + live `--once`; staging-pile archive + `docs/CHARACTER_BIBLE.json` removal stay parked for Robert's word. VERSION stays 0.4.1.
 

@@ -1,4 +1,7 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-23 cont.74 -- shell-free: gap extraction closed, docs only, no code changes)
+### Verified
+- File tools: full DashboardState wiring re-verified (threshold/recent_chunks, platforms/title-template, tts_engine fallback, video_size/subtitles, cycle_hours/auto, episode_template/bible_path, ingestion next-start knobs); no dead handlers, no missing-UI knob, so no src edits. Secrets sweep regex zero hits; `.env` never read. Edge `:9222` + `:8501` refused (down, no debate/crawl); `:8503` gated. Shell blocked -- git/test/push idle. No version bump.
 ## [Unreleased] (2026-12-23 cont.73 -- escalated: suite 37-green, dashboard health+root 200, docs commit+push next)
 ### Verified
 - Escalated leg: fetch clean, main in sync, no submodules; suite 37 passed on `.venv312` (29.66s); dashboard headless on 8503 via urllib (health ok + root 200 len 7863), own PID stopped, 8503 clear after. Edge `:9222` refused via shell probe (down, no debate/crawl); dashboards `:8501`/`:8503` refused at probe time. Secrets clean twice (search + shell recurse, zero hits); `.env` never read. No code changes. No version bump.
