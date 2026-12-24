@@ -1,4 +1,40 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-24 cont.118 -- escalated: suite 37-green, dashboard health 200, docs push next)
+### Verified
+- Escalated shell: fetch clean, main in sync, no submodules; suite 37 passed on .venv312 with --basetemp=.pytest-tmp; dashboard :8503/_stcore/health 200 OK via web_fetch, root + :9222/json/list refused (Edge down, no debate/crawl). Secrets sweep zero hits over src/docs; `.env` never read. No code changes. No version bump.
+## [Unreleased] (2026-12-24 cont.116 -- shell-free: file-only, 8501 refused, 9222 gated, no commit)
+### Verified
+- File tools: DashboardState + main loaders/health/rotation + single-page 8-section dashboard + honest mock Publish-now hold on read (14 src + 10 tests); no .gitmodules (no submodules); secrets zero hits over src/docs; `.env` never read. `:8501/_stcore/health` actively refused via web_fetch (os error 10061, down); `:9222/json/list` approval-gated (unknown, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-24 cont.114 -- shell-free: file-only, Edge/dashboard refused, no commit)
+### Verified
+- File tools: DashboardState + main loaders/health/rotation + single-page dashboard + honest mock Publish-now hold on read (14 src + 10 tests); no .gitmodules (no submodules); secrets `password\s*=` + `AIza|ghp_|sk-proj` zero hits over src/docs; `.env` never read. Edge `:9222/json/list` + `:8501/_stcore/health` both actively refused via web_fetch (os error 10061, down, no debate/crawl). Shell `sandbox enforcement unavailable` (no retry) -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-24 cont.113 -- shell-free: file-only, Edge/dashboard refused, no commit)
+### Verified
+- File tools: DashboardState + main loaders/health/rotation + single-page dashboard + honest mock Publish-now hold on read; no .gitmodules (no submodules); secrets `password\s*=` + `AIza|ghp_|sk-proj` zero hits over src/docs; `.env` never read. Edge `:9222/json/list` + `:8501/_stcore/health` both actively refused via web_fetch (os error 10061, down, no debate/crawl). Shell `sandbox enforcement unavailable` (no retry) -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-24 cont.111 -- shell-free: file-only, Edge/dashboard refused, no commit)
+### Verified
+- File tools: DashboardState + main loaders/health/rotation + single-page dashboard + honest mock Publish-now hold on read; no .gitmodules (no submodules); secrets `password\s*=` + `AIza|ghp_|sk-proj` zero hits over src/docs; `.env` never read. Edge `:9222/json/list` + `:8501/_stcore/health` both actively refused via web_fetch (os error 10061, down, no debate/crawl). Shell `sandbox enforcement unavailable` (no retry) -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-24 cont.110 -- shell-free: file-only, Edge/dashboard refused, no commit)
+### Verified
+- File tools: DashboardState + main loaders/health/rotation + single-page dashboard + honest mock Publish-now hold on read; no .gitmodules (no submodules); secrets `password\s*=` + `AIza|ghp_|sk-proj` zero hits over src/docs; `.env` never read. Edge `:9222/json/list` + `:8501/_stcore/health` both actively refused via web_fetch (os error 10061, down, no debate/crawl). Shell `sandbox enforcement unavailable` (no retry) -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-24 cont.109 -- shell-free: file-only, Edge/dashboard refused, no commit)
+### Verified
+- File tools: 14 src + 10 tests; DashboardState + main loaders/health/rotation + single-page dashboard + honest mock Publish-now hold on read; no .gitmodules (no submodules); secrets `password\s*=` + `AIza|ghp_|sk-proj` zero hits over src/docs; `.env` never read. Edge `:9222/json/list` + `:8501/_stcore/health` both actively refused via web_fetch (os error 10061, down, no debate/crawl). Shell `sandbox enforcement unavailable` (no retry) -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-24 cont.108 -- shell-free: file-only, Edge/dashboard refused, no commit)
+### Verified
+- File tools: 14 src + 10 tests; DashboardState + main loaders/health/rotation + single-page dashboard + honest mock Publish-now hold on read; no .gitmodules (no submodules); secrets `password\s*=` + `AIza|ghp_|sk-proj` zero hits over src/docs; `.env` never read. Edge `:9222/json/list` + `:8501/_stcore/health` both actively refused via web_fetch (os error 10061, down, no debate/crawl). Shell `sandbox enforcement unavailable` (no retry) -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-24 cont.107 -- shell-free: file-only, Edge/dashboard refused, no commit)
+### Verified
+- File tools: DashboardState + main loaders/health/rotation + single-page dashboard + honest mock Publish-now hold on read; no .gitmodules (no submodules); secrets `password\s*=` + `AIza|ghp_|sk-proj` zero hits over src/docs; `.env` never read. Edge `:9222/json/list` + `:8501/_stcore/health` both actively refused via web_fetch (os error 10061, down, no debate/crawl). Shell `sandbox enforcement unavailable` (no retry) -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-24 cont.106 -- shell-free: file-only, Edge/dashboard refused, no commit)
+### Verified
+- File tools: 14 src + 10 tests (tests via no_ignore); DashboardState + main loaders/health/rotation + single-page dashboard hold on read; secrets `password\s*=` zero hits over src/docs; `.env` never read. Edge `:9222/json/list` + `:8501/_stcore/health` both actively refused via web_fetch (os error 10061, down, no debate/crawl). Shell `sandbox enforcement unavailable` (no retry) -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-24 cont.105 -- shell-free: file-only, Edge/dashboard refused, no commit)
+### Verified
+- File tools: 14 src + 10 tests (no_ignore); DashboardState + main loaders/health/rotation + single-page dashboard + honest mock Publish-now hold on read; secrets sweep zero hits; `.env` never read. Edge `:9222/json/list` + `:8501/_stcore/health` both actively refused via web_fetch (down, no debate/crawl). Shell `sandbox enforcement unavailable` (no retry) -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-24 cont.104 -- shell-free: file-only, live surfaces unknown, no commit)
+### Verified
+- File tools: `src/config.py` DashboardState + `src/main.py` loaders/health/rotation + `src/dashboard.py` single page + honest mock Publish-now hold on read; secrets regex zero hits over src/docs; `.env` never read. Shell `sandbox enforcement unavailable` + web_fetch approval-gated (no retry) -- git/test/push/Edge-crawl idle. No version bump.
 ## [Unreleased] (2026-12-23 cont.103 -- escalated: suite 37-green, dashboard 8503 health+root 200, docs push next)
 ### Verified
 - Escalated shell: fetch clean, main in sync with origin/main, no submodules; suite 37 passed on .venv312; dashboard served headless on 8503 (health 200 ok + root 200), QA process stopped. Edge :9222 + :8501 refused via web_fetch (down, no debate/crawl). Secrets sweep zero hits (regex over src/docs); `.env` never read. No code changes. No version bump.
