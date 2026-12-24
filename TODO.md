@@ -1,4 +1,45 @@
 # TODO.md
+## Cycle 2026-12-23 cont.103 (/loop 29m escalated -- suite 37-green, dashboard 8503 health+root 200, docs push next)
+- [x] Escalated shell: fetch origin clean, main in sync, no .gitmodules (no submodules); suite 37 passed on .venv312; dashboard headless on 8503 health 200 ok + root 200, QA process stopped. Single-project engine Tier 1; Phase 2/3 Tier 3 warm.
+- [x] Parity holds in code: single-page dashboard + DashboardState + main loaders/health/rotation; honest mock Publish-now + disabled diarization toggle; 14 src + 10 tests. Secrets sweep zero hits (regex over src/docs); `.env` never read.
+- [x] Live surfaces: :9222 + :8501 refused via web_fetch (down, no debate/crawl). No tab-driving tool, so no Muse.ai debate post and no route crawl beyond `/` + `/_stcore/health` 200 on :8503.
+- [ ] Next: commit+push this doc leg (auth failure stops the leg and is reported); still needs valid GEMINI_API_KEY + live --once. VERSION stays 0.4.1.
+## Cycle 2026-12-24 cont.102 (/loop 29m shell-free -- Edge/8501 refused, parity holds, no commit)
+- [x] Re-probe: Edge `:9222/json/list` refused + `:8501/_stcore/health` refused via web_fetch (both down, no debate/crawl). Powershell blocked (`sandbox enforcement unavailable`, no retry) so git/test/push idle. Secrets sweep zero hits over src/docs (`sk-|AIza|ghp_`, `password=`); `.env` never read.
+- [x] Parity holds on read: single-page dashboard (8 sections) + `DashboardState` + `main.py` loaders/health/rotation; Publish-now honestly mock-labelled; diarization toggle disabled with reason; elevenlabs fallback captioned; no dead handlers, no new gaps. 14 src + 10 tests (tests via `no_ignore`), no code changes.
+- [ ] BLOCKED: sandbox recovery, git auth, valid GEMINI_API_KEY, live --once. VERSION stays 0.4.1.
+## Cycle 2026-12-23 cont.101 (/loop 29m shell-free -- Edge/8501 refused, parity holds, no commit)
+- [x] Re-probe: Edge `:9222/json/list` refused + `:8501/_stcore/health` refused via web_fetch (both down, no debate/crawl). Powershell blocked (`sandbox enforcement unavailable`, no retry) so git/test/push idle. Secrets sweep zero hits over src/docs; `.env` never read.
+- [x] Parity holds on read: single-page dashboard (8 sections) + `DashboardState` + `main.py` loaders/health/rotation; Publish-now honestly mock-labelled; diarization toggle disabled with reason; elevenlabs fallback captioned; no dead handlers, no new gaps.
+- [ ] BLOCKED: sandbox recovery, git auth, valid GEMINI_API_KEY, live --once. VERSION stays 0.4.1.
+## Cycle 2026-12-23 cont.99 (/loop 29m shell-free -- Edge/8501 refused, parity holds, no commit)
+- [x] Re-probe: Edge `:9222/json/list` refused + `:8501/_stcore/health` refused via web_fetch (both down, no debate/crawl). Powershell blocked (`sandbox enforcement unavailable`, no retry) so git/test/push idle. Secrets sweep zero hits over src/docs; `.env` never read. 14 src + 10 tests, no submodules on file search.
+- [x] Parity holds on read: single-page dashboard + `DashboardState` + `main.py` loaders/health/rotation; Publish-now honestly mock-labelled; diarization toggle disabled with reason; no dead handlers, no new gaps.
+- [ ] BLOCKED: sandbox recovery, git auth, valid GEMINI_API_KEY, live --once. VERSION stays 0.4.1.
+## Cycle 2026-12-23 cont.98 (/loop 29m shell-free -- Edge/8501 refused, parity holds, no commit)
+- [x] Re-probe: Edge `:9222/json/list` refused + `:8501/_stcore/health` refused via web_fetch (both down, no debate/crawl). Powershell blocked (`sandbox enforcement unavailable`, no retry) so git/test/push idle. Secrets sweep zero hits over src/docs; `.env` never read. 14 src + 10 tests, no submodules on file search.
+- [x] Parity holds on read: single-page dashboard + `DashboardState` + `main.py` loaders/health/rotation; Publish-now honestly mock-labelled; diarization toggle disabled with reason; no dead handlers, no new gaps.
+- [ ] BLOCKED: sandbox recovery, git auth, valid GEMINI_API_KEY, live --once. VERSION stays 0.4.1.
+## Cycle 2026-12-23 cont.97 (/loop 29m shell-free -- Edge/8501 refused, parity holds, no commit)
+- [x] Re-probe: Edge `:9222/json/list` refused + `:8501/_stcore/health` refused (down, no debate/crawl). Secrets sweep zero hits over src/docs; `.env` never read. No `.gitmodules` file.
+- [x] Parity holds on read: single-page dashboard + `DashboardState` + `main.py` loaders/health/rotation; Publish-now honestly mock-labelled; diarization toggle disabled with reason; no dead handlers, no new gaps. No src changes (suite/push need shell).
+- [ ] BLOCKED: shell sandbox down -- git/test/push idle; needs sandbox recovery, git auth, valid GEMINI_API_KEY, live --once. VERSION stays 0.4.1.
+## Cycle 2026-12-23 cont.96 (/loop 29m shell-free -- Edge/8501 refused, wiring holds, no commit)
+- [x] Re-probe: Edge `:9222/json/list` refused + `:8501/_stcore/health` refused (down, no debate/crawl). Secrets sweep zero hits over src/docs; `.env` never read. No `.gitmodules` file, 14 src py + 10 tests via search.
+- [x] Wiring holds on read: single-page dashboard + `DashboardState` + `main.py` loaders/health/rotation. No new gaps.
+- [ ] BLOCKED: shell sandbox down -- git/test/push idle; needs sandbox recovery, git auth, valid GEMINI_API_KEY, live --once. VERSION stays 0.4.1.
+## Cycle 2026-12-23 cont.95 (/loop 29m shell-free -- Edge/8501 refused, wiring holds, no commit)
+- [x] Re-probe: Edge `:9222/json/list` refused + `:8501/_stcore/health` refused (down, no debate/crawl). Secrets regex sweep clean; `.env` never read. No submodules (14 src py via search).
+- [x] Wiring holds on read: single-page dashboard + `DashboardState` + `main.py` loaders/health/rotation. No new gaps.
+- [ ] BLOCKED: shell sandbox down -- git/test/push idle; needs sandbox recovery, git auth, valid GEMINI_API_KEY, live --once. VERSION stays 0.4.1.
+## Cycle 2026-12-23 cont.94 (/loop 29m shell-free -- Edge/8501/8503 refused, wiring holds, no commit)
+- [x] Re-probe: Edge + 8501 + 8503 refused (down, no debate/crawl). Secrets zero hits; `.env` never read. No submodules.
+- [x] Wiring holds on read: DashboardState + main loaders/health/rotation + single-page dashboard. No new gaps.
+- [ ] BLOCKED: shell sandbox down -- git/test/push idle; needs sandbox recovery, git auth, valid GEMINI_API_KEY, live --once. VERSION stays 0.4.1.
+## Cycle 2026-12-23 cont.93 (/loop QA leg -- route manifest + re-probe, no commit)
+- [x] Route manifest (file search): single-page Streamlit app, no routers/sitemap/subpages; routes `/` + `/_stcore/health`; 9 sections, controls wired on read.
+- [x] Re-probe (web_fetch): `:9222/json/list` refused + `:8501/_stcore/health` refused (down, no debate/crawl). Secrets sweep zero hits; `.env` never read. CHANGELOG cont.92 preserved.
+- [ ] BLOCKED: shell sandbox down (no retry) -- git/test/push idle; needs human: sandbox recovery, git auth, valid `GEMINI_API_KEY`, live `--once`. VERSION stays 0.4.1.
 ## Immediate Tasks & Bug Fixes
 
 - [ ] Connect the `SocialUploader` mock endpoints to actual API SDK calls (e.g., proper YouTube OAuth flow).
@@ -437,4 +478,8 @@
 - [x] Suite 37 passed on .venv312 (18.78s, 1 audioop warning); secrets sweep clean (shell recurse zero hits + search zero hits); .env never read. No code touched.
 - [x] Dashboard headless 8503 health 200 + root 200 len 7863 (urllib), own .venv312 QA PID stopped; leftover system-python312 8503 PID left running (unproven owner, named not killed). Edge :9222 + :8501 refused via shell probe (down, no debate/crawl); web_fetch loopback refused. Muse.ai sweep gated (no tab-driving tool + 2-model consensus + Robert).
 - [ ] Next: commit+push this doc leg, then valid GEMINI_API_KEY + live --once. VERSION stays 0.4.1.
+## Cycle 2026-12-23 cont.100 (/loop 29m shell-free -- Edge/8501 refused, parity holds, no commit)
+- [x] Re-probe: Edge `:9222/json/list` refused + `:8501/_stcore/health` refused via web_fetch (both down, no debate/crawl). Powershell blocked (`sandbox enforcement unavailable`, no retry) so git/test/push idle. Secrets sweep zero hits over src/docs; `.env` never read. 14 src + 10 tests, single-project engine Tier 1 / Phase 2-3 Tier 3 warm.
+- [x] Parity holds on read: single-page dashboard + `DashboardState` + `main.py` loaders/health/rotation; Publish-now honestly mock-labelled; diarization toggle disabled with reason; no dead handlers, no new gaps.
+- [ ] BLOCKED: sandbox recovery, git auth, valid GEMINI_API_KEY, live --once. VERSION stays 0.4.1.
 

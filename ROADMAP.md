@@ -1,4 +1,24 @@
 # ROADMAP.md
+## Progress 2026-12-23 cont.103 (/loop 29m escalated -- suite 37-green, dashboard 8503 health+root 200, docs push next)
+- Escalated shell: fetch clean, main in sync, no submodules; suite 37 passed on .venv312; dashboard headless on 8503 (health 200 ok + root 200), QA process stopped. Tiering unchanged: engine Tier 1, Phase 2/3 Tier 3 warm. Edge :9222 + :8501 refused (down, no debate/crawl). Next: push doc leg, then valid GEMINI_API_KEY + live --once.
+## Progress 2026-12-24 cont.102 (/loop 29m shell-free -- Edge/8501 refused, parity holds, no commit)
+- Single-project engine Tier 1 holds on read; Phase 2/3 OAuth/diarization/live-stream Tier 3 warm. Routes `/` + `/_stcore/health` only, no subpages. Parity checks: honest mock Publish-now, disabled diarization toggle with reason, elevenlabs fallback captioned, no dead handlers. Edge + dashboard refused on re-probe (down, no debate/crawl). Shell blocked -- git/test/push idle. VERSION stays 0.4.1.
+## Progress 2026-12-23 cont.101 (/loop 29m shell-free -- Edge/8501 refused, parity holds, no commit)
+- Single-project engine Tier 1 holds on read; Phase 2/3 OAuth/diarization/live-stream Tier 3 warm. Routes `/` + `/_stcore/health` only, no subpages. Parity checks: honest mock Publish-now, disabled diarization toggle with reason, elevenlabs fallback captioned, no dead handlers. Edge + dashboard refused on re-probe (down, no debate/crawl). Shell blocked -- git/test/push idle. VERSION stays 0.4.1.
+## Progress 2026-12-23 cont.99 (/loop 29m shell-free -- Edge/8501 refused, parity holds, no commit)
+- Single-project engine Tier 1 holds on read; Phase 2/3 OAuth/diarization/live-stream Tier 3 warm. Routes `/` + `/_stcore/health` only, no subpages. Parity checks: honest mock Publish-now, disabled diarization toggle with reason, no dead handlers. Edge + dashboard refused on re-probe (down, no debate/crawl). Shell blocked -- git/test/push idle. VERSION stays 0.4.1.
+## Progress 2026-12-23 cont.98 (/loop 29m shell-free -- Edge/8501 refused, parity holds, no commit)
+- Single-project engine Tier 1 holds on read; Phase 2/3 OAuth/diarization/live-stream Tier 3 warm. Routes `/` + `/_stcore/health` only, no subpages. Parity checks: honest mock Publish-now, disabled diarization toggle with reason, no dead handlers. Edge + dashboard refused on re-probe (down, no debate/crawl). Shell blocked -- git/test/push idle. VERSION stays 0.4.1.
+## Progress 2026-12-23 cont.97 (/loop 29m shell-free -- Edge/8501 refused, parity holds, no commit)
+- Single-project engine Tier 1 holds on read; Phase 2/3 OAuth/diarization/live-stream Tier 3 warm. Routes `/` + `/_stcore/health` only, no subpages. Parity checks: honest mock Publish-now, disabled diarization toggle with reason, no dead handlers. Edge + dashboard refused on re-probe (down, no debate/crawl). Shell blocked -- git/test/push idle. VERSION stays 0.4.1.
+## Progress 2026-12-23 cont.96 (/loop 29m shell-free -- Edge/8501 refused, wiring holds, no commit)
+- Single-project engine Tier 1 holds on read; Phase 2/3 OAuth/diarization/live-stream Tier 3 warm. Routes `/` + `/_stcore/health` only, no subpages. Edge + dashboard refused on re-probe (down, no debate/crawl). Shell blocked -- git/test/push idle. VERSION stays 0.4.1.
+## Progress 2026-12-23 cont.95 (/loop 29m shell-free -- Edge/8501 refused, no commit)
+- Single-project engine Tier 1 holds on read; Phase 2/3 OAuth/diarization/live-stream Tier 3 warm. Routes `/` + `/_stcore/health` only, no subpages. Edge + dashboard refused on re-probe (down, no debate/crawl). Shell blocked -- git/test/push idle. VERSION stays 0.4.1.
+## Progress 2026-12-23 cont.94 (/loop 29m shell-free -- Edge/8501/8503 refused, no commit)
+- Single-project engine Tier 1 holds on read; Phase 2/3 OAuth/diarization/live-stream Tier 3 warm. Routes `/` + `/_stcore/health` only, no subpages. Edge + dashboards refused on re-probe (down, no debate/crawl). Shell blocked -- git/test/push idle. VERSION stays 0.4.1.
+## Progress 2026-12-23 cont.93 (/loop QA leg -- route manifest + re-probe, no commit)
+- Single-page engine Tier 1 holds on read; Phase 2/3 OAuth/diarization/live-stream Tier 3 warm. Routes `/` + `/_stcore/health` only, no subpages. Edge + dashboard refused on re-probe (down, no debate/crawl). Shell blocked -- git/test/push idle. VERSION stays 0.4.1.
 ## Structural Milestones
 
 ### Phase 1: MVP Pipeline (Current)
@@ -174,4 +194,6 @@
 - Escalated shell: suite 37 passed on `.venv312` (33.80s) with continuity sweep live; dashboard headless on 8503 (health ok + root 200 len 7863), own PID stopped. Edge `:9222` + `:8501` probes refused by review gate (unverified, no retry); Muse.ai sweep gated. Commit 2f1da57 pushed (main == origin/main; remote-moved notice + 65 dependabot vulns noted for Robert). Secrets clean; `.env` never read. Next: valid GEMINI_API_KEY + live --once. VERSION stays 0.4.1.
 ## Progress 2026-12-23 cont.90 (/loop 29m escalated -- suite 37-green, dashboard 200, docs commit+push next)
 - Escalated shell: fetch clean, main in sync, no submodules; suite 37 passed on `.venv312` (18.78s). Dashboard headless 8503 (health 200 + root 200 len 7863 via urllib), own QA PID stopped; second system-python312 8503 PID left running (unproven owner). Edge `:9222` + `:8501` refused via shell probe (down, no debate/crawl). Secrets clean; `.env` never read. Tiering unchanged: engine Tier 1, Phase 2/3 Tier 3 warm. Next: push doc leg, then valid GEMINI_API_KEY + live --once. VERSION stays 0.4.1.
+## Progress 2026-12-23 cont.100 (/loop 29m shell-free -- Edge/8501 refused, parity holds, no commit)
+- Shell-free leg (file tools only, no shell/Edge retry): 14 src + 10 tests via search, single-project engine Tier 1 holds on read; Phase 2/3 OAuth/diarization/live-stream Tier 3 warm. Dashboard single page + DashboardState + main loaders/health/rotation + honest mock Publish-now + disabled diarization hold; no new gaps. Secrets sweep clean (regex `sk-|AIza|ghp_` over src/docs, zero hits); `.env` never read. Live: Edge `:9222/json/list` + `:8501/_stcore/health` both actively refused via web_fetch (down, no debate post and no crawl). Git/test/push idle (sandbox-blocked). P0 sandbox recovery; P1 git auth + valid GEMINI_API_KEY + live --once. VERSION stays 0.4.1.
 

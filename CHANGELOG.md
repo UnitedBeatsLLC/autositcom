@@ -1,4 +1,34 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-23 cont.103 -- escalated: suite 37-green, dashboard 8503 health+root 200, docs push next)
+### Verified
+- Escalated shell: fetch clean, main in sync with origin/main, no submodules; suite 37 passed on .venv312; dashboard served headless on 8503 (health 200 ok + root 200), QA process stopped. Edge :9222 + :8501 refused via web_fetch (down, no debate/crawl). Secrets sweep zero hits (regex over src/docs); `.env` never read. No code changes. No version bump.
+## [Unreleased] (2026-12-23 cont.101 -- shell-free: Edge/8501 refused, parity holds, no commit)
+### Verified
+- File tools: DashboardState + main loaders/health/rotation + single-page 8-section dashboard hold on read; honest mock Publish-now + disabled diarization toggle + elevenlabs fallback caption; no dead handlers, no new gaps. Secrets sweep zero hits; `.env` never read. Edge `:9222` + `:8501` refused via web_fetch (down, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-23 cont.100 -- shell-free: Edge/8501 refused, parity holds, no commit)
+### Verified
+- File tools: 14 src + 10 tests; `DashboardState` + main loaders/health/rotation + single-page dashboard hold on read; honest mock Publish-now + disabled diarization toggle; no dead handlers, no new gaps. Secrets sweep zero hits; `.env` never read. Edge `:9222` + `:8501` refused via web_fetch (down, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-23 cont.99 -- shell-free: Edge/8501 refused, parity holds, no commit)
+### Verified
+- File tools: 14 src + 10 tests; `DashboardState` + main loaders/health/rotation + single-page dashboard hold on read; honest mock Publish-now + disabled diarization toggle; no dead handlers, no new gaps. Secrets sweep zero hits; `.env` never read. Edge `:9222` + `:8501` refused via web_fetch (down, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-23 cont.98 -- shell-free: Edge/8501 refused, parity holds, no commit)
+### Verified
+- File tools: 14 src + 10 tests; `DashboardState` + main loaders/health/rotation + single-page dashboard hold on read; honest mock Publish-now + disabled diarization toggle; no dead handlers, no new gaps. Secrets sweep zero hits; `.env` never read. Edge `:9222` + `:8501` refused via web_fetch (down, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-23 cont.97 -- shell-free: Edge/8501 refused, parity holds, no commit)
+### Verified
+- File tools: `src/config.py` DashboardState + `src/main.py` loaders/health/rotation + `src/dashboard.py` single page hold on read; honest mock Publish-now + disabled diarization toggle with reason; no dead handlers. Secrets sweep zero hits; `.env` never read. No `.gitmodules`. Edge `:9222` + `:8501` refused via web_fetch (down, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No src changes. No version bump.
+## [Unreleased] (2026-12-23 cont.96 -- shell-free: Edge/8501 refused, wiring holds, no commit)
+### Verified
+- File tools: `src/config.py` DashboardState + `src/main.py` loaders/health/rotation + `src/dashboard.py` single page hold on read; 14 src + 10 tests, no `.gitmodules` (no submodules). Secrets sweep zero hits; `.env` never read. Edge `:9222` + `:8501` refused via web_fetch (down, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-23 cont.94 -- shell-free: Edge/8501/8503 refused, wiring holds, no commit)
+### Verified
+- File tools: `src/config.py` DashboardState + `src/main.py` loaders/health/rotation + `src/dashboard.py` single page hold on read; no `.gitmodules` (no submodules). Secrets sweep zero hits; `.env` never read. Edge `:9222` + `:8501` + `:8503` refused via web_fetch (down, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-23 cont.92 -- shell-free: wiring holds, Edge/8501 refused, no commit)
+### Verified
+- File tools: `src/config.py` DashboardState + `src/main.py` loaders/health/rotation + `src/dashboard.py` single page + honest mock Publish-now hold on read; `SocialUploader` mock + `unknown_speaker` diarization mock confirmed known gaps, no new gaps. Secrets sweep zero hits; `.env` never read. Edge `:9222` + `:8501` refused via web_fetch (down, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-23 cont.91 -- shell-free: parity + gaps re-verified, Edge/8501 down, no commit)
+### Verified
+- File tools: 14 src + 10 tests, no `.gitmodules` file (no submodules); DashboardState + main loaders/health/rotation + single-page dashboard holds; publisher mock honestly labelled, diarization disabled with reason, elevenlabs fallback logged. Secrets sweep zero hits; `.env` never read. Edge `:9222` + `:8501` refused (down, no debate/crawl); `:8503` gated. Shell blocked -- git/test/push idle. No version bump.
 ## [Unreleased] (2026-12-23 cont.90 -- escalated: suite 37-green, dashboard 200, docs commit+push next)
 ### Verified
 - Escalated: fetch clean, main in sync, no submodules; suite 37 passed (18.78s); dashboard 8503 health ok + root 200 len 7863, own QA PID stopped (second 8503 PID left, unproven owner). Edge `:9222` + `:8501` refused (down, no debate/crawl). Secrets clean; `.env` never read. No version bump.
