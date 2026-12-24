@@ -1,4 +1,10 @@
 # HANDOFF.md — Autositcom session handoff (v0.4.0, 2026-12-15)
+## Update 2026-12-24 cont.121 (/loop 29m escalated -- suite 37-green, dashboard 8503 health+root 200, docs push next)
+- Escalated leg: fetch clean, main in sync, no submodules; suite 37 passed (--basetemp=.pytest-tmp); dashboard :8503 health+root 200 OK, QA server stopped. Edge :9222 + :8501 refused (down, no debate/crawl); agent-browser Chrome refused post-stop (no crawl). Pipeline log 401 invalid key (known). Secrets clean; `.env` untouched. Next: push doc leg, then valid GEMINI_API_KEY + live --once. VERSION stays 0.4.1.
+## Update 2026-12-24 cont.120 (/loop 29m shell-free -- file-only, Edge gated/8501 refused, no commit)
+- File-only leg: DashboardState + main loaders/health/rotation + single-page 8-section dashboard + honest mock Publish-now hold; 10 tests via search (6+ src seen, full count bounded); no .gitmodules; secrets sweep zero hits; `.env` untouched. `:8501` actively refused via web_fetch (os error 10061, down, no crawl); `:9222` approval-gated (unknown, no debate/crawl). Shell `sandbox enforcement unavailable` (no retry) so git/test/push idle. VERSION stays 0.4.1.
+## Update 2026-12-24 cont.119 (/loop 29m shell-free -- file-only, Edge/dashboard refused, no commit)
+- File-only leg: DashboardState + main loaders/health/rotation + single-page 8-section dashboard + honest mock Publish-now hold; 14 src + 10 tests; no .gitmodules; secrets sweep zero hits; `.env` untouched. `:8501` + `:9222` both actively refused via web_fetch (os error 10061, down, no debate/crawl). Shell `sandbox enforcement unavailable` (no retry) so git/test/push idle. VERSION stays 0.4.1.
 ## Update 2026-12-24 cont.118 (/loop 29m escalated -- suite 37-green, dashboard health 200, docs push next)
 - Escalated leg: fetch clean, main in sync, no submodules; suite 37 passed (--basetemp=.pytest-tmp); dashboard :8503 health 200 OK, root + Edge :9222 refused (down, no debate/crawl). Secrets clean; `.env` untouched. Next: push doc leg, then valid GEMINI_API_KEY + live --once. VERSION stays 0.4.1.
 ## Update 2026-12-24 cont.117 (/loop 29m shell-free -- file-only, Edge/dashboard refused, no commit)
