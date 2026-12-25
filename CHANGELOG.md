@@ -1,4 +1,31 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-25 cont.145 -- escalated: suite 37-green, dashboard 8503 health+root 200, push next)
+### Verified
+- Escalated shell: fetch clean; suite 37 passed on .venv312 (--basetemp=.pytest-tmp); dashboard QA :8503/_stcore/health 200 ok + root 200 len=7863 (single-session, stopped after); Edge :9222 + :8501 down (no debate/crawl). Single-page 8-section surface + DashboardState + main loaders/health/rotation + Run-cycle try/except + overlap clamp hold; publisher mock/diarization/fallback honestly labelled. Secrets regex clean over src; `.env` never read; no submodules. Pipeline log 401 invalid GEMINI key (known). No version bump.
+## [Unreleased] (2026-12-25 cont.139 -- shell-free: file-only, Edge refused/8501 gated, no commit)
+### Verified
+- File tools: 14 src + 10 tests; config DashboardState + main loaders/health/rotation + dashboard 1-166 8-section surface + honest mock Publish-now hold on read (Run-cycle try/except + overlap clamp); publisher stubs + unknown_speaker diarization known gaps, no new gaps; secrets zero value hits; `.env` never read; no .gitmodules. `:9222/json/list` refused via web_fetch (os error 10061, down, no debate/crawl); `:8501/_stcore/health` approval-gated (unknown, no crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-25 cont.135 -- shell-free: file-only, Edge refused/8501 gated, no commit)
+### Verified
+- File tools: 14 src + 10 tests (no_ignore); config DashboardState + main loaders/health/rotation + dashboard 1-166 8-section surface + honest mock Publish-now hold on read; publisher stubs + unknown_speaker diarization known gaps, no new gaps; secrets zero value hits; `.env` never read; no .gitmodules. `:9222/json/list` refused via web_fetch (os error 10061, down, no debate/crawl); `:8501/_stcore/health` approval-gated (unknown, no crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-25 cont.134 -- shell-free: file-only, Edge refused/8501 gated, no commit)
+### Verified
+- File tools: config DashboardState + main loaders/health/rotation + dashboard 1-166 8-section surface + honest mock Publish-now hold on read; publisher stubs + unknown_speaker diarization known gaps, no new gaps; secrets zero value hits; `.env` never read; no .gitmodules. `:9222/json/list` refused via web_fetch (os error 10061, down, no debate/crawl); `:8501/_stcore/health` approval-gated (unknown, no crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-24 cont.131 -- shell-free: file-only, Edge refused/8501 gated, no commit)
+### Verified
+- File tools: 14 src + 10 tests; config DashboardState + main loaders/health/rotation + dashboard 1-166 8-section surface + honest mock Publish-now hold on read; publisher stubs + unknown_speaker diarization known gaps, no new gaps; secrets zero value hits; `.env` never read; no .gitmodules. `:9222/json/list` refused via web_fetch (os error 10061, down, no debate/crawl); `:8501/_stcore/health` approval-gated (unknown, no crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-24 cont.130 -- shell-free: file-only, Edge/dashboard refused, no commit)
+### Verified
+- File tools: 14 src + 10 tests; config DashboardState + main loaders/health/rotation + dashboard 1-166 8-section surface + honest mock Publish-now hold on read; publisher stubs + unknown_speaker diarization known gaps, no new gaps; secrets zero value hits; `.env` never read; no .gitmodules. `:9222/json/list` + `:8501/_stcore/health` both refused via web_fetch (os error 10061, down, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-24 cont.128 -- shell-free: file-only, Edge/dashboard refused, no commit)
+### Verified
+- File tools: 14 src; config DashboardState + main loaders/health/rotation + dashboard 1-166 8-section surface + honest mock Publish-now hold on read; publisher stubs + unknown_speaker diarization known gaps, no new gaps; secrets zero value hits; `.env` never read; no .gitmodules. `:9222/json/list` + `:8501/_stcore/health` both refused via web_fetch (os error 10061, down, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-24 cont.127 -- shell-free: file-only, Edge refused/8501 gated, no commit)
+### Verified
+- File tools: config DashboardState + main loaders/health/rotation + dashboard 1-166 8-section surface + honest mock Publish-now hold on read; publisher stubs + unknown_speaker diarization known gaps, no new gaps; secrets zero value hits; `.env` never read; no .gitmodules. `:9222/json/list` refused via web_fetch (os error 10061, down); `:8501/_stcore/health` approval-gated (unknown). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-24 cont.123 -- shell-free: file-only, Edge/dashboard refused, no commit)
+### Verified
+- File tools: DashboardState + main loaders/health/rotation + single-page 8-section dashboard + honest mock Publish-now hold on read (14 src + 10 tests); no .gitmodules (no submodules); secrets zero hits over src/docs; `.env` never read. `:8501/_stcore/health` + `:9222/json/list` both actively refused via web_fetch (os error 10061, down, no debate/crawl). Shell `sandbox enforcement unavailable` (no retry) -- git/test/push idle. No version bump.
 ## [Unreleased] (2026-12-24 cont.118 -- escalated: suite 37-green, dashboard health 200, docs push next)
 ### Verified
 - Escalated shell: fetch clean, main in sync, no submodules; suite 37 passed on .venv312 with --basetemp=.pytest-tmp; dashboard :8503/_stcore/health 200 OK via web_fetch, root + :9222/json/list refused (Edge down, no debate/crawl). Secrets sweep zero hits over src/docs; `.env` never read. No code changes. No version bump.

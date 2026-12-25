@@ -22,6 +22,12 @@ class AudioIngestHandler(FileSystemEventHandler):
                 if chunk_length_ms is None: chunk_length_ms = 300000
                 if overlap_ms is None: overlap_ms = 10000
         self.chunk_length_ms = chunk_length_ms
+        # WHY clamp: dashboard allows overlap up to 60s with chunk as low as
+        # 30s, and callers may pass chunk == overlap; step <= 0 would raise
+        # ValueError in range() (step 0) or silently emit zero chunks
+        # (negative step). Overlap must stay strictly below chunk length.
+        if overlap_ms >= chunk_length_ms:
+            overlap_ms = 0
         self.overlap_ms = overlap_ms
 
         # Ensure the ingest and processing directories exist

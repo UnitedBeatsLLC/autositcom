@@ -80,7 +80,10 @@ else: st.info("No episodes yet — run a cycle below or drop WAVs into the inges
 st.header("▶ Pipeline Controls", help="src/main.py run_pipeline_iteration(): distill → script → render → publish, then sleep. Ingestion/transcription run continuously in background.")
 a, b, d = st.columns(3)
 if a.button("▶ Run one full cycle now", help="Spawns `python -m src.main --once` (BelowNormal) using the Distiller threshold saved below; output tails in Logs & Data Browser (data/pipeline.log). Needs GEMINI_API_KEY for live stages."):
-    st.success(f"Pipeline cycle started (PID {run_once()}) — watch Logs below.")
+    try:
+        st.success(f"Pipeline cycle started (PID {run_once()}) — watch Logs below.")
+    except Exception as _e:
+        st.error(f"Could not start pipeline cycle: {_e} — check data/pipeline.log and Python environment.")
 _iv = [1, 6, 12, 24]; _iv0 = int(S.get("cycle_hours", 1))
 d.selectbox("Cycle interval (hours)", _iv, index=_iv.index(_iv0) if _iv0 in _iv else 0, key="interval", help="Pipeline loop sleep between iterations, read by src/main.py every cycle.", on_change=lambda: (S.update(cycle_hours=st.session_state.interval), save_state(S)))
 b.toggle("Auto-cycle enabled", value=bool(S.get("auto", True)), key="auto", help="When on, the pipeline service loops forever. When off, it exits after one iteration and only manual cycles run.", on_change=lambda: (S.update(auto=st.session_state.auto), save_state(S)))
