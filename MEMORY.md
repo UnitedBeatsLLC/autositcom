@@ -14,3 +14,5 @@
 - Strive for complete autonomy; error handling should recover or log and skip, never crash the main process.
 ## 2026-11-13
 - Dashboard must stay single-page value-ordered; every new backend feature needs a labelled control+tooltip there before merge. Tray children must use BelowNormal priority.
+## 2026-12-25
+- Version source is VERSION.md 0.4.1; doc headers must match. Ingestion is in STAGES + dashboard badges so tray/UI agree. Publisher mock stays MOCK-prefixed and returns {platform: bool}, never a live-post claim. Dashboard tail 1-169 + overlap clamp + Run-cycle guard verified shell-free.

@@ -51,8 +51,8 @@ c[2].metric("Episodes rendered", count(settings.RENDER_OUTPUT_DIR, ".mp4"), help
 from src.main import parse_stage_health
 _health = parse_stage_health(open(LOG, errors="ignore").read() if os.path.exists(LOG) else "")
 _badge = {"ok": "🟢", "fail": "🔴", "skip": "⚪", "unknown": "⚫"}
-hc = st.columns(4)
-for i, stage in enumerate(["distiller", "scriptwriter", "renderer", "publisher"]):
+hc = st.columns(5)
+for i, stage in enumerate(["ingestion", "distiller", "scriptwriter", "renderer", "publisher"]):
     hc[i].metric(f"{_badge[_health[stage]]} {stage.title()}", _health[stage], help=f"Last-cycle status parsed from data/pipeline.log ([STAGE-FAIL]/[STAGE-SKIP] markers written by src/main.py). ⚫ unknown = stage has not run yet; ▶ Run one full cycle now below to refresh.")
 keys = ["GEMINI_API_KEY", "OPENAI_API_KEY", "YOUTUBE_CLIENT_SECRET", "TIKTOK_SESSION_TOKEN"]
 c[3].metric("API keys configured", f"{sum(bool(getattr(settings,k,'')) for k in keys)}/{len(keys)}", help="Keys set in .env (masked below in Configuration). Missing Gemini key = distiller/scriptwriter cannot run live.")

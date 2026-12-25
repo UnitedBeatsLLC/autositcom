@@ -1,4 +1,4 @@
-# DEPLOY.md — Autositcom deployment & operations (v0.4.0)
+# DEPLOY.md — Autositcom deployment & operations (v0.4.1)
 
 ## Prerequisites
 - **Python 3.12** for local runs (Docker uses `python:3.12-slim`). Do NOT use

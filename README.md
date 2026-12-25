@@ -4,7 +4,7 @@ A generic automated sitcom pipeline engine: record real conversations, transcrib
 
 ## Status
 
-**Early implementation. Pipeline orchestration is proven by an end-to-end integration test with external APIs stubbed (tests/test_e2e.py); no live episode has been produced yet.** Version 0.4.0. The repo began as a design/spec document; implementation of all five subsystems landed in October 2026 (built by Google Jules agent tasks, merged to main 2026-11-05). No end-to-end run or published episode from this pipeline has been verified — treat it as a first implementation of the blueprint, not a working production system.
+**Early implementation. Pipeline orchestration is proven by an end-to-end integration test with external APIs stubbed (tests/test_e2e.py); no live episode has been produced yet.** Version 0.4.1. The repo began as a design/spec document; implementation of all five subsystems landed in October 2026 (built by Google Jules agent tasks, merged to main 2026-11-05). No end-to-end run or published episode from this pipeline has been verified — treat it as a first implementation of the blueprint, not a working production system.
 
 ## The five subsystems
 
@@ -26,7 +26,7 @@ Plus: `src/main.py` orchestrator, `src/dashboard.py` UI, `src/tray.py` system tr
 
 `VISION.md`, `ROADMAP.md`, `TODO.md`, `HANDOFF.md`, `MEMORY.md`, `IDEAS.md`, `DEPLOY.md`, `docs/`.
 
-## Operations (0.4.0)
+## Operations (0.4.1)
 
 - **Dashboard** (`src/dashboard.py`): single consolidated page - episode/health first, then controls, ingestion, distiller, scriptwriter/lore, renderer, publisher, config, logs. Every backend feature has a labelled control with a tooltip; Run Cycle spawns a real `python -m src.main --once`.
 - **Tray** (`python -m src.tray`): icon is green (healthy), red (a stage failed), or grey (never ran); menu opens the dashboard, starts/stops servers, and quits.

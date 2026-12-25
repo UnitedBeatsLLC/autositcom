@@ -18,7 +18,7 @@ def load_dashboard_state():
 def load_comedy_threshold(default: float = 7.0) -> float:
     return load_dashboard_state().threshold
 
-STAGES = ("distiller", "scriptwriter", "renderer", "publisher")
+STAGES = ("ingestion", "distiller", "scriptwriter", "renderer", "publisher")
 def parse_stage_health(log_text: str) -> dict:
     """Last-cycle health per stage from pipeline.log. WHY in main: pure and
     unit-testable without importing Streamlit; the dashboard only renders it.

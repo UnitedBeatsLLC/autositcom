@@ -48,7 +48,7 @@ class SocialUploader:
             # media = MediaFileUpload(episode.video_path, chunksize=-1, resumable=True)
             # request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
             # response = request.execute()
-            print("YouTube upload simulated successfully.")
+            print("MOCK YouTube upload simulated successfully — no live post.")
             return True
         except Exception as e:
             print(f"YouTube Upload Failed: {e}")
@@ -66,7 +66,7 @@ class SocialUploader:
             # headers = {"Authorization": f"Bearer {self.tiktok_token}"}
             # files = {'video': open(episode.video_path, 'rb')}
             # response = requests.post("https://open-api.tiktok.com/v2/post/publish/video/init/", headers=headers, files=files)
-            print("TikTok upload simulated successfully.")
+            print("MOCK TikTok upload simulated successfully — no live post.")
             return True
         except Exception as e:
             print(f"TikTok Upload Failed: {e}")
@@ -81,7 +81,7 @@ class SocialUploader:
             # media = api.media_upload(episode.video_path)
             # client = tweepy.Client(...)
             # client.create_tweet(text=self._extract_metadata(script)["title"], media_ids=[media.media_id])
-            print("X upload simulated successfully.")
+            print("MOCK X upload simulated successfully — no live post.")
             return True
         except Exception as e:
             print(f"X Upload Failed: {e}")
@@ -90,11 +90,15 @@ class SocialUploader:
     def publish_all(self, script: SitcomScript, episode: RenderedEpisode, platforms=None):
         """platforms: iterable subset of {'youtube','tiktok','x'} from the
         dashboard Publisher toggles; None = all (back-compatible default).
-        WHY: an operator disabling a platform in the UI must actually skip it."""
+        WHY: an operator disabling a platform in the UI must actually skip it.
+        MOCK ONLY until Phase 2 OAuth lands: returns {platform: bool} where
+        True means simulated-logged, never a live post."""
         metadata = self._extract_metadata(script)
-        print(f"\n--- Publishing Episode: {metadata['title']} ---")
+        print(f"\n--- MOCK Publishing Episode: {metadata['title']} — no live post ---")
         enabled = {"youtube", "tiktok", "x"} if platforms is None else {p.lower() for p in platforms}
-        if "youtube" in enabled: self.upload_to_youtube(script, episode)
-        if "tiktok" in enabled: self.upload_to_tiktok(script, episode)
-        if "x" in enabled: self.upload_to_x(script, episode)
-        print("Publishing run complete.\n")
+        results: dict[str, bool] = {}
+        if "youtube" in enabled: results["youtube"] = self.upload_to_youtube(script, episode)
+        if "tiktok" in enabled: results["tiktok"] = self.upload_to_tiktok(script, episode)
+        if "x" in enabled: results["x"] = self.upload_to_x(script, episode)
+        print(f"MOCK publishing run complete (no live post): {results}\n")
+        return results

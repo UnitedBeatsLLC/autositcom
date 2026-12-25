@@ -1,4 +1,12 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-25 cont.156 -- escalated: suite 37-green, Edge/8501 down, 8503 env-blocked, Tier-1 merge ready)
+### Verified
+- Escalated shell: fetch clean, main in sync, no submodules; suite 37 passed (.venv312, --basetemp=.pytest-tmp); secrets zero hits over src (regex `password\s*=` + `AIza|ghp_|sk-proj|sk-ant`); `.env` never read. Edge `:9222/json/list` + `:8501/_stcore/health` refused via web_fetch (os error 10061, down, no debate/crawl); dashboard QA :8503 probe env-blocked this leg (Invoke-WebRequest object-ref, server stopped after, no live crawl). Tier-1 working-tree diff holds: STAGES gains ingestion + 5 badges, publisher MOCK honesty + publish_all dict.
+### Next
+- Commit + push this leg (auth failure stops the leg and is reported); still needs valid GEMINI_API_KEY, live --once, Edge CDP debate + full crawl. No version bump.
+## [Unreleased] (2026-12-25 cont.154 -- shell-free: file-only, Edge/dashboard refused, no commit)
+### Verified
+- File tools: dashboard 1-169 + config DashboardState + main loaders/health/rotation + overlap clamp + Run-cycle try/except hold on read; publisher mock/diarization/fallback honestly labelled; secrets zero value hits (`password\s*=` none over src, `AIza|ghp_|sk-proj|sk-ant` none over src); `.env` never read; no .gitmodules. `:9222/json/list` + `:8501/_stcore/health` both refused via web_fetch this leg (os error 10061, down, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
 ## [Unreleased] (2026-12-25 cont.151 -- escalated: suite 37-green my-run, dashboard unprobed)
 ### Verified
 - My run: 37 passed (.venv312, --basetemp=.pytest-tmp); bare-run WinError 5 root-caused to sandbox tmp denial. Secrets zero hits over src; `.env` never read. Dashboard clean-start on :8503, loopback probe env-blocked. No code changes. No version bump.
