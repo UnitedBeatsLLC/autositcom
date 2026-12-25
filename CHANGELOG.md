@@ -1,4 +1,13 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-25 cont.151 -- escalated: suite 37-green my-run, dashboard unprobed)
+### Verified
+- My run: 37 passed (.venv312, --basetemp=.pytest-tmp); bare-run WinError 5 root-caused to sandbox tmp denial. Secrets zero hits over src; `.env` never read. Dashboard clean-start on :8503, loopback probe env-blocked. No code changes. No version bump.
+## [Unreleased] (2026-12-25 cont.150 -- shell-free: file-only, Edge/8501 gated, no commit)
+### Verified
+- File tools: dashboard Run-cycle try/except + honest mock publish + config DashboardState + main loaders/health/rotation + overlap clamp hold on read; secrets zero hits (`password\s*=` 0 over src/20, AIza/ghp/sk-proj 0 over src/20); `.env` never read; no .gitmodules. `:9222/json/list` + `:8501/_stcore/health` approval-gated (unknown, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-25 cont.147 -- shell-free: file-only, Edge refused/8501 gated, no commit)
+### Verified
+- File tools: dashboard 1-169 + config DashboardState + main loaders/health/rotation/guards + overlap clamp + Run-cycle try/except hold; publisher/unknown_speaker/elevenlabs honestly labelled; secrets zero hits over src (20 files); `.env` never read; no .gitmodules. `:9222/json/list` refused via web_fetch (os error 10061, down, no debate/crawl); `:8501/_stcore/health` approval-gated (unknown, no crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
 ## [Unreleased] (2026-12-25 cont.145 -- escalated: suite 37-green, dashboard 8503 health+root 200, push next)
 ### Verified
 - Escalated shell: fetch clean; suite 37 passed on .venv312 (--basetemp=.pytest-tmp); dashboard QA :8503/_stcore/health 200 ok + root 200 len=7863 (single-session, stopped after); Edge :9222 + :8501 down (no debate/crawl). Single-page 8-section surface + DashboardState + main loaders/health/rotation + Run-cycle try/except + overlap clamp hold; publisher mock/diarization/fallback honestly labelled. Secrets regex clean over src; `.env` never read; no submodules. Pipeline log 401 invalid GEMINI key (known). No version bump.
