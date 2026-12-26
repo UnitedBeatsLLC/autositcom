@@ -1,4 +1,7 @@
 # TODO.md
+## Cycle 2026-12-26 cont.183 (/loop 29m -- clock 05:39, main/tray re-verified, Edge/8501 refused, doc sync)
+- [x] Verified this leg: main loaders (video-dims/subtitles/cycle-hours/auto/template/bible-path) + per-stage fail/skip guards + transcribe continuity hold on read; tray quit stops own children + exits holds. Edge `:9222/json/list` + `:8501/_stcore/health` refused (10061, no debate/crawl). No code changes; cont.182 push stands (37-green preserved).
+- [ ] Next: valid GEMINI_API_KEY + live --once, Edge CDP debate + full crawl. VERSION stays 0.4.1.
 ## Cycle 2026-12-26 cont.182 (/loop 29m escalated -- QA probe green, Edge/8501 down, doc sync)
 - [x] Verified this leg: QA probe green (DashboardState valid 7.0 ok, threshold 99 rejected ValidationError, publish_all QA-AUDIT-TEST platforms=[] returns {} MOCK no live post); 8503 headless start attempted, both probes env-blocked from this shell (server stopped after, no live crawl); Edge `:9222/json/list` refused (10061, no debate/crawl). No code changes; cont.181 push stands.
 - [ ] Next: valid GEMINI_API_KEY + live --once, Edge CDP debate + full crawl. VERSION stays 0.4.1.

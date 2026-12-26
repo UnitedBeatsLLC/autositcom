@@ -1,4 +1,7 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-26 cont.183 -- file-only: main/tray re-verified, Edge/8501 refused, doc sync)
+### Verified
+- File tools: main loaders/guards/continuity + tray quit hold on read; Edge `:9222` + `:8501` refused (no debate/crawl). No code changes. No version bump.
 ## [Unreleased] (2026-12-26 cont.182 -- escalated: QA probe green, Edge/8501 down, doc sync)
 ### Verified
 - QA probe: DashboardState valid/reject + publish_all QA-AUDIT-TEST {} MOCK (no live post); 8503 headless probes env-blocked (stopped, no crawl); Edge `:9222` refused (no debate/crawl). No code changes. No version bump.

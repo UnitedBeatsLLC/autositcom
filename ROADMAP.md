@@ -1,4 +1,6 @@
 # ROADMAP.md
+## Progress 2026-12-26 cont.183 (/loop 29m -- clock 05:39, main/tray re-verified, Edge/8501 refused, doc sync)
+- Verified this leg: main loaders/guards/continuity + tray quit hold on read; tiers unchanged. Edge `:9222` + `:8501` refused (no debate/crawl). VERSION stays 0.4.1.
 ## Progress 2026-12-26 cont.182 (/loop 29m escalated -- QA probe green, Edge/8501 down, doc sync)
 - Verified this leg: QA backing-function probe green (state valid/reject, MOCK publish {} no live post); 8503 headless probes env-blocked (stopped, no crawl); Edge `:9222` refused (no debate/crawl). Tiers unchanged. VERSION stays 0.4.1.
 ## Progress 2026-12-26 cont.181 (/loop 29m escalated -- suite 37-green, P0 read-verified, Edge/8501 refused, doc sync)
