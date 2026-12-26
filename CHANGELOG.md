@@ -1,4 +1,21 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-26 cont.166 -- escalated: suite 37-green, P0 fixes verified, Edge/8501 refused)
+### Verified
+- Escalated shell: fetch clean, main in sync, no submodules; suite 37 passed (.venv312, --basetemp=.pytest-tmp); secrets zero hits over src (`password\s*=` 0, `AIza|ghp_|sk-proj|sk-ant` 0); `.env` never read. P0 fixes VERIFIED: dashboard API 5/5 + dedupe, transcriber done/ move, video_composer empty-guard, validator fail-closed. Edge `:9222/json/list` + `:8501/_stcore/health` refused (down, no debate/crawl). No version bump.
+## [Unreleased] (2026-12-25 cont.162 -- shell-free: file-only, Edge/dashboard refused, no commit)
+### Verified
+- File tools: dashboard 1-169 + config DashboardState + main loaders/health/rotation + tray BelowNormal/shared-health + publisher MOCK hold on read; secrets zero value hits over src; `.env` never read; no .gitmodules. `:9222/json/list` + `:8501/_stcore/health` refused via web_fetch (os error 10061, down, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-25 cont.161 -- shell-free: file-only, Edge/dashboard refused, no commit)
+### Verified
+- File tools: dashboard 1-169 + config DashboardState + main loaders/health/rotation + tray BelowNormal/shared-health + publisher MOCK hold on read; secrets zero value hits over src; `.env` never read; no .gitmodules. `:9222/json/list` + `:8501/_stcore/health` refused via web_fetch (os error 10061, down, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-25 cont.158 -- shell-free: file-only, Edge refused/8501 gated, no commit)
+### Verified
+- File tools: dashboard 1-169 + config DashboardState + main loaders/health/rotation + tray BelowNormal/health + publisher MOCK hold on read; secrets zero value hits over src; `.env` never read; no .gitmodules. `:9222/json/list` refused via web_fetch (os error 10061, down, no debate/crawl); `:8501/_stcore/health` approval-gated (unknown, no crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-25 cont.157 -- file-only: Tier map + sanitization + parity gaps + doc sync, no shell/Edge)
+### Verified
+- File tools: dashboard 1-169 + config DashboardState + main loaders/health/rotation + tray BelowNormal/health + publisher MOCK dict + bible resolve hold on read; no .gitmodules (no submodules); secrets locations-only (no values, `.env` never read). Shell `sandbox enforcement unavailable` -- git/test/push idle; Edge `:9222` + `:8501` unverified (no retry, no debate/crawl). No code changes. No version bump.
+### Next
+- Robert: sandbox recovery, git auth, valid GEMINI_API_KEY, live --once, Edge CDP debate + full crawl.
 ## [Unreleased] (2026-12-25 cont.156 -- escalated: suite 37-green, Edge/8501 down, 8503 env-blocked, Tier-1 merge ready)
 ### Verified
 - Escalated shell: fetch clean, main in sync, no submodules; suite 37 passed (.venv312, --basetemp=.pytest-tmp); secrets zero hits over src (regex `password\s*=` + `AIza|ghp_|sk-proj|sk-ant`); `.env` never read. Edge `:9222/json/list` + `:8501/_stcore/health` refused via web_fetch (os error 10061, down, no debate/crawl); dashboard QA :8503 probe env-blocked this leg (Invoke-WebRequest object-ref, server stopped after, no live crawl). Tier-1 working-tree diff holds: STAGES gains ingestion + 5 badges, publisher MOCK honesty + publish_all dict.

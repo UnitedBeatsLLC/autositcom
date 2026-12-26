@@ -36,8 +36,13 @@ def validate_script_characters(script: SitcomScript, bible_filepath: str | None 
     """
     allowed_characters = load_character_bible(bible_filepath)
     if not allowed_characters:
-        # If no bible exists, assume valid for testing purposes,
-        # or fail strict validation. We'll pass for safety if missing.
+        # No path configured = generic engine mode with no show bible;
+        # pass so per-show bibles stay optional (see tests/test_dashboard_bible.py).
+        # A configured path that loads empty/missing must fail closed so an
+        # empty lore file cannot silently approve any cast.
+        if resolve_bible_path(bible_filepath):
+            print("Validation Error: character bible configured but missing or empty.")
+            return False
         return True
 
     # WHY upper() both sides: show bibles may use any case ("Alex" vs

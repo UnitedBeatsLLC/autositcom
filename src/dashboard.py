@@ -54,7 +54,7 @@ _badge = {"ok": "🟢", "fail": "🔴", "skip": "⚪", "unknown": "⚫"}
 hc = st.columns(5)
 for i, stage in enumerate(["ingestion", "distiller", "scriptwriter", "renderer", "publisher"]):
     hc[i].metric(f"{_badge[_health[stage]]} {stage.title()}", _health[stage], help=f"Last-cycle status parsed from data/pipeline.log ([STAGE-FAIL]/[STAGE-SKIP] markers written by src/main.py). ⚫ unknown = stage has not run yet; ▶ Run one full cycle now below to refresh.")
-keys = ["GEMINI_API_KEY", "OPENAI_API_KEY", "YOUTUBE_CLIENT_SECRET", "TIKTOK_SESSION_TOKEN"]
+keys = ["GEMINI_API_KEY", "OPENAI_API_KEY", "ELEVENLABS_API_KEY", "YOUTUBE_CLIENT_SECRET", "TIKTOK_SESSION_TOKEN"]
 c[3].metric("API keys configured", f"{sum(bool(getattr(settings,k,'')) for k in keys)}/{len(keys)}", help="Keys set in .env (masked below in Configuration). Missing Gemini key = distiller/scriptwriter cannot run live.")
 
 lv = latest(settings.RENDER_OUTPUT_DIR, ".mp4")
@@ -159,7 +159,7 @@ if st.button("Save publisher selection", help="Persists the template + toggles a
 
 # ── 8. CONFIGURATION & LOGS ─────────────────────────────────────────────────
 st.header("⚙ Configuration", help="src/config.py PipelineSettings (pydantic-settings, .env). Secrets are masked; edit .env and restart to apply — never paste keys into this page.")
-for k in ["AUDIO_INGEST_DIR", "TRANSCRIPT_STORAGE_DIR", "RENDER_OUTPUT_DIR"] + keys + ["ELEVENLABS_API_KEY"]:
+for k in ["AUDIO_INGEST_DIR", "TRANSCRIPT_STORAGE_DIR", "RENDER_OUTPUT_DIR"] + keys:
     v = getattr(settings, k, ""); st.text_input(k, "••••••••" if "KEY" in k or "SECRET" in k or "TOKEN" in k else v, disabled=True, help=f"Env var {k}. {'Set ✓' if v else 'NOT SET — dependent stage cannot run live.'}")
 st.header("📜 Logs & Data Browser", help="Live tail of pipeline output and transcripts. If a stage fails, its error appears here first.")
 logs = ["data/pipeline.log", os.path.join(settings.TRANSCRIPT_STORAGE_DIR, "transcripts.jsonl"), os.path.join(settings.RENDER_OUTPUT_DIR, "render.log")]

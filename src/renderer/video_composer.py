@@ -64,6 +64,10 @@ class VideoComposer:
         """
         Takes the script and generated audio assets, strings them together, and exports an mp4.
         """
+        # WHY fail fast: concatenate_videoclips([]) raises an obscure moviepy
+        # error; an explicit guard surfaces STAGE-FAIL with the real cause.
+        if not audio_assets:
+            raise ValueError("compose_episode requires at least one audio asset")
         video_clips = []
         for i, asset in enumerate(audio_assets, 1):  # [RENDER]: dashboard progress
             print(f"[RENDER] compose clip {i}/{len(audio_assets)} scene {asset.get('scene_number')}", flush=True)

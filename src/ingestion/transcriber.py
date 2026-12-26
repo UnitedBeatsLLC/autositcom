@@ -76,12 +76,19 @@ def process_directory() -> int:
     transcriber = AudioTranscriber()
 
     done = 0
+    done_dir = os.path.join(settings.AUDIO_INGEST_DIR, "done")
+    os.makedirs(done_dir, exist_ok=True)
     for filename in pending:
         filepath = os.path.join(processing_dir, filename)
         transcriber.transcribe_chunk(filepath)
         done += 1
-        # Optionally remove or move the file after processing
-        # os.remove(filepath)
+        # WHY move after success: pending is `*.wav` in processing/, so a file
+        # left in place is re-transcribed every cycle (duplicates in
+        # transcripts.jsonl). Moved files no longer match the pending glob.
+        try:
+            os.replace(filepath, os.path.join(done_dir, filename))
+        except Exception:
+            pass
     return done
 
 if __name__ == "__main__":
