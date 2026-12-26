@@ -1,4 +1,6 @@
 # HANDOFF.md — Autositcom session handoff (v0.4.1, 2026-12-26)
+## Update 2026-12-26 cont.198 (/loop 29m escalated -- suite 37-green my-run, fetch clean, Edge/8501 refused, doc leg)
+- Escalated leg: fetch clean, main in sync, no submodules; suite 37 passed (--basetemp=.pytest-tmp, 25s); parity holds on regex read; secrets clean; `.env` untouched. Edge :9222 + :8501 refused (down, no debate/crawl); user tabs untouched. No code changes. Unknown: push result, live crawl, debate, GEMINI live --once. VERSION stays 0.4.1.
 ## Update 2026-12-26 cont.197 (/loop 29m escalated -- suite 37-green my-run, fetch clean, Edge/8501 refused, doc leg)
 - Escalated leg: fetch clean, main in sync, no submodules; suite 37 passed (--basetemp=.pytest-tmp, 31s); parity holds on read; secrets clean; `.env` untouched. Edge :9222 + :8501 refused (down, no debate/crawl); user tabs untouched. Commits cont.188-196 doc backlog + this leg; no code changes. Unknown: push result, live crawl, debate, GEMINI live --once. VERSION stays 0.4.1.
 ## Update 2026-12-26 cont.196 (/loop 29m file-only -- parity holds, P0 read-verified, Edge gated, no commit)

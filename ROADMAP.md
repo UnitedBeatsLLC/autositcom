@@ -1,4 +1,6 @@
 # ROADMAP.md
+## Progress 2026-12-26 cont.198 (/loop 29m escalated -- suite 37-green my-run, fetch clean, Edge/8501 refused, doc leg)
+- Verified this leg: fetch clean, main in sync, no submodules; suite 37 passed (.venv312, --basetemp=.pytest-tmp, 25s); parity holds on regex read (MOCK/fail-closed/done-move/publisher); secrets zero hits over src; `.env` never read. Edge `:9222` + `:8501` refused (10061, down, no debate/crawl). Tiers unchanged. VERSION stays 0.4.1.
 ## Progress 2026-12-26 cont.197 (/loop 29m escalated -- suite 37-green my-run, fetch clean, Edge/8501 refused, doc leg)
 - Verified this leg: fetch clean, main in sync, no submodules; suite 37 passed (.venv312, --basetemp=.pytest-tmp, 31s); parity holds on read (dashboard 169 + guards, validator fail-closed, transcriber done-move, video_composer empty-guard, publisher MOCK/dict, overlap clamp); secrets zero hits over src; `.env` never read. Edge `:9222` + `:8501` refused (10061, down, no debate/crawl). Tiers unchanged. VERSION stays 0.4.1.
 ## Progress 2026-12-26 cont.196 (/loop 29m file-only -- parity holds, P0 read-verified, Edge gated, no commit)
