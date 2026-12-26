@@ -1,4 +1,7 @@
 # TODO.md
+## Cycle 2026-12-26 cont.182 (/loop 29m escalated -- QA probe green, Edge/8501 down, doc sync)
+- [x] Verified this leg: QA probe green (DashboardState valid 7.0 ok, threshold 99 rejected ValidationError, publish_all QA-AUDIT-TEST platforms=[] returns {} MOCK no live post); 8503 headless start attempted, both probes env-blocked from this shell (server stopped after, no live crawl); Edge `:9222/json/list` refused (10061, no debate/crawl). No code changes; cont.181 push stands.
+- [ ] Next: valid GEMINI_API_KEY + live --once, Edge CDP debate + full crawl. VERSION stays 0.4.1.
 ## Cycle 2026-12-26 cont.181 (/loop 29m escalated -- suite 37-green, P0 read-verified, Edge/8501 refused, doc sync)
 - [x] Verified this leg: fetch clean, main in sync with origin/main, no submodules; suite 37 passed (.venv312, --basetemp=.pytest-tmp); parity holds on read (dashboard 169 + Run-cycle try/except + API 5/5, validator fail-closed, transcriber done-move, video_composer empty-guard, publisher MOCK/dict, overlap clamp, STAGES/health/loaders); secrets zero hits over src (regex 0/0); `.env` never read; no .gitmodules. Edge `:9222/json/list` + `:8501/_stcore/health` refused via web_fetch (10061, down, no debate/crawl); user tabs untouched. No code changes.
 - [ ] Next: push this doc leg, valid GEMINI_API_KEY + live --once, Edge CDP debate + full crawl. VERSION stays 0.4.1.

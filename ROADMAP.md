@@ -1,4 +1,6 @@
 # ROADMAP.md
+## Progress 2026-12-26 cont.182 (/loop 29m escalated -- QA probe green, Edge/8501 down, doc sync)
+- Verified this leg: QA backing-function probe green (state valid/reject, MOCK publish {} no live post); 8503 headless probes env-blocked (stopped, no crawl); Edge `:9222` refused (no debate/crawl). Tiers unchanged. VERSION stays 0.4.1.
 ## Progress 2026-12-26 cont.181 (/loop 29m escalated -- suite 37-green, P0 read-verified, Edge/8501 refused, doc sync)
 - Verified this leg: fetch clean, main in sync, no submodules; suite 37 passed (.venv312, --basetemp=.pytest-tmp); Tier-1 single-page dashboard+pipeline P0 guards, Tier-2 DashboardState/loaders/health/tray/API/secrets, Tier-3 per-show bible/live OAuth/diarization/ElevenLabs/live-episode warm hold on read; secrets zero hits over src; `.env` never read. Edge `:9222` + `:8501` refused (10061, down, no debate/crawl). VERSION stays 0.4.1.
 ## Progress 2026-12-26 cont.180 (/loop 29m file-only -- parity holds, P0 read-verified, shell/Edge down, no commit)

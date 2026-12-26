@@ -1,4 +1,7 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-26 cont.182 -- escalated: QA probe green, Edge/8501 down, doc sync)
+### Verified
+- QA probe: DashboardState valid/reject + publish_all QA-AUDIT-TEST {} MOCK (no live post); 8503 headless probes env-blocked (stopped, no crawl); Edge `:9222` refused (no debate/crawl). No code changes. No version bump.
 ## [Unreleased] (2026-12-26 cont.181 -- escalated: suite 37-green, Edge/8501 refused, doc sync)
 ### Verified
 - Escalated shell: fetch clean, main in sync, no submodules; suite 37 passed (.venv312, --basetemp=.pytest-tmp); parity holds on read (dashboard/API/validator/transcriber/video_composer/publisher/clamp/STAGES); secrets zero hits over src; `.env` never read. Edge `:9222/json/list` + `:8501/_stcore/health` refused (10061, down, no debate/crawl). No code changes. No version bump.

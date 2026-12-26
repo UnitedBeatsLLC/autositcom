@@ -1,4 +1,6 @@
 # HANDOFF.md — Autositcom session handoff (v0.4.1, 2026-12-26)
+## Update 2026-12-26 cont.182 (/loop 29m escalated -- QA probe green, Edge/8501 down, doc sync)
+- QA leg: backing-function probe green (VALID_OK 7.0, INVALID_REJECTED_OK ValidationError, MOCK_DICT {} no live post); 8503 headless probes env-blocked (stopped, no crawl); Edge `:9222` refused (no debate/crawl). No code changes. Unknown: push result, live crawl, debate, GEMINI live --once. VERSION stays 0.4.1.
 ## Update 2026-12-26 cont.181 (/loop 29m escalated -- suite 37-green, P0 read-verified, Edge/8501 refused, doc sync)
 - Escalated leg: fetch clean, main in sync, no submodules; suite 37 passed (.venv312, --basetemp=.pytest-tmp); parity holds on read; secrets clean; `.env` untouched. Edge `:9222` + `:8501` refused (10061, down, no debate/crawl); user tabs untouched. Reported: no code changes. Unknown: push result, live crawl, debate, GEMINI live --once. Next: push this doc leg, GEMINI key + live --once, Edge CDP. VERSION stays 0.4.1.
 ## Update 2026-12-26 cont.180 (/loop 29m file-only -- parity holds, P0 read-verified, shell/Edge down, no commit)
