@@ -1,7 +1,7 @@
 # CHANGELOG.md
 ## [Unreleased] (2026-12-26 cont.198 -- escalated: suite 37-green my-run, fetch clean, Edge/8501 refused, doc leg)
 ### Verified
-- Escalated shell: fetch clean, main in sync, no submodules; suite 37 passed (.venv312, --basetemp=.pytest-tmp, 25s); parity holds on regex read (MOCK/fail-closed/done-move); secrets zero hits over src; `.env` never read. Edge `:9222/json/list` + `:8501/_stcore/health` refused (10061, down, no debate/crawl). No code changes. No version bump.
+- Escalated shell: fetch clean, main in sync, no submodules; suite 37 passed (.venv312, --basetemp=.pytest-tmp, 25s); parity holds on regex read (MOCK/fail-closed/done-move); secrets zero hits over src; `.env` never read. Edge `:9222/json/list` + `:8501/_stcore/health` refused (10061, down, no debate/crawl). Push verified post-leg: origin main = 2e589d0, Everything up-to-date (URL change blocked, not applied). No code changes. No version bump.
 ## [Unreleased] (2026-12-26 cont.197 -- escalated: suite 37-green my-run, fetch clean, Edge/8501 refused, doc leg)
 ### Verified
 - Escalated shell: fetch clean, main in sync, no submodules; suite 37 passed (.venv312, --basetemp=.pytest-tmp, 31s); parity holds on read (dashboard/API/validator/transcriber/video_composer/publisher/clamp); secrets zero hits over src; `.env` never read. Edge `:9222/json/list` + `:8501/_stcore/health` refused (10061, down, no debate/crawl). No code changes. No version bump.
