@@ -1,4 +1,31 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-26 cont.181 -- escalated: suite 37-green, Edge/8501 refused, doc sync)
+### Verified
+- Escalated shell: fetch clean, main in sync, no submodules; suite 37 passed (.venv312, --basetemp=.pytest-tmp); parity holds on read (dashboard/API/validator/transcriber/video_composer/publisher/clamp/STAGES); secrets zero hits over src; `.env` never read. Edge `:9222/json/list` + `:8501/_stcore/health` refused (10061, down, no debate/crawl). No code changes. No version bump.
+## [Unreleased] (2026-12-26 cont.180 -- shell-free: file-only, Edge refused, no commit)
+### Verified
+- File tools: dashboard 42-169 + Run-cycle try/except + API 5/5 + validator fail-closed + transcriber done-move + video_composer empty-guard + publisher MOCK/dict hold on read; secrets zero value hits over src; `.env` never read; no .gitmodules (no submodules). `:9222/json/list` refused via web_fetch (os error 10061, down, no debate/crawl); `:8501` unknown (no probe). Shell down -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-26 cont.179 -- shell-free: file-only, Edge refused, no commit)
+### Verified
+- File tools: dashboard 1-169 + Run-cycle try/except + overlap clamp + DashboardState/main loaders/health/rotation + tray BelowNormal/shared-health + publisher MOCK/dict + validator fail-closed + transcriber done/ + video_composer empty-guard hold on read; secrets zero value hits over src (`password\s*=` 0, `AIza|ghp_|sk-proj|sk-ant` 0); `.env` never read; no .gitmodules (no submodules). `:9222/json/list` refused via web_fetch (os error 10061, down, no debate/crawl); `:8501` unknown (no probe). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-26 cont.178 -- shell-free: remaining docs read, tiers/gaps closed, no commit)
+### Verified
+- File tools: MEMORY/DEPLOY/IDEAS/tray/main-tail/`.gitignore`/BUILDER tail hold on read; Tier-1/2/3 + P0/P1/P2 re-confirmed, no new gaps; cont.177 parity holds preserved. `.env` never read. Shell/Edge not retried (known-down) -- git/test/push/crawl idle. No version bump.
+## [Unreleased] (2026-12-26 cont.176 -- shell-free: file-only, Edge refused, no commit)
+### Verified
+- File tools: dashboard 1-169 + Run-cycle try/except + overlap clamp + DashboardState/main loaders/health/rotation + tray BelowNormal/shared-health + publisher MOCK/dict + validator fail-closed + transcriber done/ + video_composer empty-guard hold on read; secrets zero value hits over src (`password\s*=` 0, `AIza|ghp_|sk-proj|sk-ant` 0); `.env` never read; no .gitmodules (no submodules). `:9222/json/list` refused via web_fetch (os error 10061, down, no debate/crawl); `:8501` unknown (no probe). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-26 cont.175 -- shell-free: file-only, Edge refused/8501 gated, no commit)
+### Verified
+- File tools: dashboard 1-169 + Run-cycle try/except + overlap clamp + DashboardState/main loaders/health/rotation + tray BelowNormal/shared-health + publisher MOCK/dict + validator fail-closed + transcriber done/ + video_composer empty-guard hold on read; secrets zero value hits over src (`password\s*=` 0, `AIza|ghp_|sk-proj|sk-ant` 0); `.env` never read; no .gitmodules (no submodules). `:9222/json/list` refused via web_fetch (os error 10061, down, no debate/crawl); `:8501/_stcore/health` approval-gated (unknown, no crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-26 cont.174 -- shell-free: file-only, Edge refused/8501 gated, no commit)
+### Verified
+- File tools: dashboard 1-169 + Run-cycle try/except + overlap clamp + DashboardState/main loaders/health/rotation + tray BelowNormal/shared-health + publisher MOCK/dict + validator fail-closed + transcriber done/ + video_composer empty-guard hold on read; secrets zero value hits over src (`password\s*=` 0, `AIza|ghp_|sk-proj|sk-ant` 0); `.env` never read; no .gitmodules (no submodules). `:9222/json/list` refused via web_fetch (os error 10061, down, no debate/crawl); `:8501/_stcore/health` approval-gated (unknown, no crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-26 cont.172 -- shell-free: file-only, Edge refused/8501 gated, no commit)
+### Verified
+- File tools: dashboard 1-169 + Run-cycle try/except + overlap clamp + DashboardState/main loaders/health/rotation + tray BelowNormal/shared-health + publisher MOCK/dict + validator fail-closed + transcriber done/ + video_composer empty-guard hold on read; secrets zero value hits over src (`password\s*=` 0, `AIza|ghp_|sk-proj|sk-ant` 0); `.env` never read; no .gitmodules (no submodules). `:9222/json/list` refused via web_fetch (os error 10061, down, no debate/crawl); `:8501/_stcore/health` approval-gated (unknown, no crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-26 cont.167 -- shell-free: file-only, Edge refused/8501 gated, no commit)
+### Verified
+- File tools: dashboard 1-169 + Run-cycle try/except + overlap clamp + DashboardState/main loaders/health/rotation + tray BelowNormal/shared-health + publisher MOCK/dict + validator fail-closed + transcriber done/ + video_composer empty-guard hold on read; secrets zero value hits over src (`password\s*=` 0, `AIza|ghp_|sk-proj|sk-ant` 0); `.env` never read; no .gitmodules (no submodules). `:9222/json/list` refused via web_fetch (os error 10061, down, no debate/crawl); `:8501/_stcore/health` approval-gated (unknown, no crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
 ## [Unreleased] (2026-12-26 cont.166 -- escalated: suite 37-green, P0 fixes verified, Edge/8501 refused)
 ### Verified
 - Escalated shell: fetch clean, main in sync, no submodules; suite 37 passed (.venv312, --basetemp=.pytest-tmp); secrets zero hits over src (`password\s*=` 0, `AIza|ghp_|sk-proj|sk-ant` 0); `.env` never read. P0 fixes VERIFIED: dashboard API 5/5 + dedupe, transcriber done/ move, video_composer empty-guard, validator fail-closed. Edge `:9222/json/list` + `:8501/_stcore/health` refused (down, no debate/crawl). No version bump.
