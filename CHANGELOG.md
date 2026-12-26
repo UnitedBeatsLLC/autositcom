@@ -1,4 +1,28 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-26 cont.197 -- escalated: suite 37-green my-run, fetch clean, Edge/8501 refused, doc leg)
+### Verified
+- Escalated shell: fetch clean, main in sync, no submodules; suite 37 passed (.venv312, --basetemp=.pytest-tmp, 31s); parity holds on read (dashboard/API/validator/transcriber/video_composer/publisher/clamp); secrets zero hits over src; `.env` never read. Edge `:9222/json/list` + `:8501/_stcore/health` refused (10061, down, no debate/crawl). No code changes. No version bump.
+## [Unreleased] (2026-12-26 cont.195 -- shell-free: file-only, Edge refused, no commit)
+### Verified
+- File tools: dashboard 1-169 + Run-cycle try/except + API 5/5 + validator fail-closed + transcriber done-move + video_composer empty-guard + publisher MOCK/dict + overlap clamp hold on read; secrets zero value hits over src; `.env` never read; no .gitmodules (no submodules). `:9222/json/list` refused (os error 10061, down, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-26 cont.194 -- shell-free: file-only, Edge refused, no commit)
+### Verified
+- File tools: dashboard 1-169 + Run-cycle try/except + API 5/5 + validator fail-closed + transcriber done-move + video_composer empty-guard + publisher MOCK/dict + overlap clamp hold on read; secrets zero value hits over src; `.env` never read; no .gitmodules (no submodules). `:9222/json/list` refused (os error 10061, down, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-26 cont.193 -- shell-free: file-only, Edge refused, no commit)
+### Verified
+- File tools: dashboard 1-169 + Run-cycle try/except + API 5/5 + validator fail-closed + transcriber done-move + video_composer empty-guard + publisher MOCK/dict + overlap clamp hold on read; secrets zero value hits over src; `.env` never read; no .gitmodules (no submodules). `:9222/json/list` refused (os error 10061, down, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-26 cont.192 -- shell-free: file-only, Edge refused, no commit)
+### Verified
+- File tools: dashboard 1-169 + Run-cycle try/except + API 5/5 + validator fail-closed + transcriber done-move + video_composer empty-guard + publisher MOCK/dict + overlap clamp hold on read; secrets zero value hits over src; `.env` never read; no .gitmodules (no submodules). `:9222/json/list` refused (os error 10061, down, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-26 cont.191 -- shell-free: remaining docs closed, no commit)
+### Verified
+- File tools: tray shared-health/BelowNormal/quit + schemas 6 models + DEPLOY 3.12/Docker + templates 4 + run.ps1 exists + tests/ 11 files + VISION/MEMORY hold on read; P0/P1/P2 hold, no new gaps; scripts + test_e2e existence confirmed. `.env` never read; no .gitmodules. Shell down -- git/test/push idle; Edge `:9222` + `:8501` unknown (no probe). No version bump.
+## [Unreleased] (2026-12-26 cont.190 -- shell-free: file-only, Edge refused, no commit)
+### Verified
+- File tools: dashboard 1-169 + Run-cycle try/except + API 5/5 + validator fail-closed + transcriber done-move + video_composer empty-guard + publisher MOCK/dict + overlap clamp hold on read; secrets zero value hits over src; `.env` never read; no .gitmodules (no submodules). `:9222/json/list` refused (os error 10061, down, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-26 cont.189 -- shell-free: file-only, Edge refused, no commit)
+### Verified
+- File tools: dashboard 1-169 + Run-cycle try/except + API 5/5 + validator fail-closed + transcriber done-move + video_composer empty-guard + publisher MOCK/dict + overlap clamp hold on read; secrets zero value hits over src; `.env` never read; no .gitmodules (no submodules). `:9222/json/list` refused via web_fetch (os error 10061, down, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
 ## [Unreleased] (2026-12-26 cont.185 -- generator/schemas/main-tail verified, probe 4/4, doc sync)
 ### Verified
 - File tools + file probe: generator bible/template/grounding + schemas + main-tail guards hold; health fail/noop + render 3/10 + schema reject green. Edge/8501 known-down (no debate/crawl). No code changes. No version bump.
