@@ -1,4 +1,6 @@
 # ROADMAP.md
+## Progress 2026-12-26 cont.185 (/loop 29m -- clock 05:44, generator/schemas/main-tail verified, probe 4/4, doc sync)
+- Verified this leg: generator bible/template/grounding + schemas + main-tail guards hold; probe 4/4 green. Edge/8501 known-down (no debate/crawl). Tiers unchanged. VERSION stays 0.4.1.
 ## Progress 2026-12-26 cont.184 (/loop 29m -- clock 05:42, distiller/TTS re-verified, probe green, Edge/8501 refused, doc sync)
 - Verified this leg: distiller empty/filter/fail-soft + TTS fallback/SRT hold; probe 4/4 green. Edge `:9222` + `:8501` refused (no debate/crawl). Tiers unchanged. VERSION stays 0.4.1.
 ## Progress 2026-12-26 cont.183 (/loop 29m -- clock 05:39, main/tray re-verified, Edge/8501 refused, doc sync)

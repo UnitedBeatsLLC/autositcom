@@ -1,4 +1,7 @@
 # TODO.md
+## Cycle 2026-12-26 cont.185 (/loop 29m -- clock 05:44, generator/schemas/main-tail verified, probe 4/4, doc sync)
+- [x] Verified this leg: script_generator bible-precedence + template-fallback + prompt grounding hold; schemas pydantic models hold; main tail renderer/publisher guards + auto-cycle/--once hold. Probe green (health-fail/noop, render 3/10, schema reject ValidationError). Edge/8501 not reprobed (known-down). No code changes; 37-green preserved.
+- [ ] Next: valid GEMINI_API_KEY + live --once, Edge CDP debate + full crawl. VERSION stays 0.4.1.
 ## Cycle 2026-12-26 cont.184 (/loop 29m -- clock 05:42, distiller/TTS re-verified, probe green, Edge/8501 refused, doc sync)
 - [x] Verified this leg: topic_extractor empty-chunks [] + threshold filter + fail-soft [] hold; tts_engine elevenlabs-fallback + voice-fallback + SRT formatter hold; probe green (missing bible empty True, explicit resolve True, SRT 01:01:01,500 + zero True). Edge `:9222` + `:8501` refused (no debate/crawl). No code changes; 37-green preserved.
 - [ ] Next: valid GEMINI_API_KEY + live --once, Edge CDP debate + full crawl. VERSION stays 0.4.1.

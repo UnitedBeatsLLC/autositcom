@@ -1,4 +1,6 @@
 # HANDOFF.md — Autositcom session handoff (v0.4.1, 2026-12-26)
+## Update 2026-12-26 cont.185 (/loop 29m -- clock 05:44, generator/schemas/main-tail verified, probe 4/4, doc sync)
+- File+probe leg: generator/schemas/main-tail hold on read; probe 4/4 green (health fail/noop, render 3/10, schema reject). Edge/8501 known-down (no debate/crawl). No code changes. Unknown: push result, live crawl, debate, GEMINI live --once. VERSION stays 0.4.1.
 ## Update 2026-12-26 cont.184 (/loop 29m -- clock 05:42, distiller/TTS re-verified, probe green, Edge/8501 refused, doc sync)
 - File+probe leg: distiller/TTS hold on read; probe 4/4 green (bible empty/resolve, SRT fmt/zero); Edge `:9222` + `:8501` refused (no debate/crawl). No code changes. Unknown: push result, live crawl, debate, GEMINI live --once. VERSION stays 0.4.1.
 ## Update 2026-12-26 cont.183 (/loop 29m -- clock 05:39, main/tray re-verified, Edge/8501 refused, doc sync)
