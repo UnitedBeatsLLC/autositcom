@@ -1,4 +1,13 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-26 cont.202 -- escalated: suite 37-green my-run, fetch clean, Edge/8501 refused, doc leg)
+### Verified
+- Escalated shell: fetch clean, main in sync, no submodules; suite 37 passed (.venv312, --basetemp=.pytest-tmp, 27s); parity holds on read (MOCK/fail-closed/done-move); secrets zero hits over src; `.env` never read. Edge `:9222/json/list` + `:8501/_stcore/health` refused (10061, down, no debate/crawl). No code changes. No version bump.
+## [Unreleased] (2026-12-26 cont.201 -- shell-free: file-only, Edge refused, no commit)
+### Verified
+- File tools: dashboard + Run-cycle guard + API 5/5 + validator fail-closed + transcriber done-move + video_composer empty-guard + publisher MOCK/dict + overlap clamp hold on read; secrets zero hits over src; `.env` never read; no commit. `:9222/json/list` refused (os error 10061, down, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-26 cont.200 -- shell-free: file-only, Edge refused, no commit)
+### Verified
+- File tools: dashboard + Run-cycle guard + API 5/5 + validator fail-closed + transcriber done-move + video_composer empty-guard + publisher MOCK/dict + overlap clamp hold on read; secrets zero hits over src; `.env` never read; no commit. `:9222/json/list` refused (os error 10061, down, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
 ## [Unreleased] (2026-12-26 cont.198 -- escalated: suite 37-green my-run, fetch clean, Edge/8501 refused, doc leg)
 ### Verified
 - Escalated shell: fetch clean, main in sync, no submodules; suite 37 passed (.venv312, --basetemp=.pytest-tmp, 25s); parity holds on regex read (MOCK/fail-closed/done-move); secrets zero hits over src; `.env` never read. Edge `:9222/json/list` + `:8501/_stcore/health` refused (10061, down, no debate/crawl). Push verified post-leg: origin main = 2e589d0, Everything up-to-date (URL change blocked, not applied). No code changes. No version bump.
