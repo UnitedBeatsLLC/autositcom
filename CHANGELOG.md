@@ -1,4 +1,7 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-26 cont.184 -- distiller/TTS re-verified, probe 4/4 green, Edge/8501 refused, doc sync)
+### Verified
+- File tools + temp probe: distiller empty/filter/fail-soft + TTS fallback/SRT hold; bible empty/resolve + SRT fmt/zero green. Edge `:9222` + `:8501` refused (no debate/crawl). No code changes. No version bump.
 ## [Unreleased] (2026-12-26 cont.183 -- file-only: main/tray re-verified, Edge/8501 refused, doc sync)
 ### Verified
 - File tools: main loaders/guards/continuity + tray quit hold on read; Edge `:9222` + `:8501` refused (no debate/crawl). No code changes. No version bump.

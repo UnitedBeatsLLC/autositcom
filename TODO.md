@@ -1,4 +1,7 @@
 # TODO.md
+## Cycle 2026-12-26 cont.184 (/loop 29m -- clock 05:42, distiller/TTS re-verified, probe green, Edge/8501 refused, doc sync)
+- [x] Verified this leg: topic_extractor empty-chunks [] + threshold filter + fail-soft [] hold; tts_engine elevenlabs-fallback + voice-fallback + SRT formatter hold; probe green (missing bible empty True, explicit resolve True, SRT 01:01:01,500 + zero True). Edge `:9222` + `:8501` refused (no debate/crawl). No code changes; 37-green preserved.
+- [ ] Next: valid GEMINI_API_KEY + live --once, Edge CDP debate + full crawl. VERSION stays 0.4.1.
 ## Cycle 2026-12-26 cont.183 (/loop 29m -- clock 05:39, main/tray re-verified, Edge/8501 refused, doc sync)
 - [x] Verified this leg: main loaders (video-dims/subtitles/cycle-hours/auto/template/bible-path) + per-stage fail/skip guards + transcribe continuity hold on read; tray quit stops own children + exits holds. Edge `:9222/json/list` + `:8501/_stcore/health` refused (10061, no debate/crawl). No code changes; cont.182 push stands (37-green preserved).
 - [ ] Next: valid GEMINI_API_KEY + live --once, Edge CDP debate + full crawl. VERSION stays 0.4.1.
