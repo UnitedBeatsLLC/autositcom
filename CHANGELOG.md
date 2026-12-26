@@ -1,4 +1,13 @@
 # CHANGELOG.md
+## [Unreleased] (2026-12-26 cont.206 -- escalated: suite 37-green my-run, fetch clean, Edge/8501 refused, doc leg)
+### Verified
+- Escalated shell: fetch clean, main in sync, no submodules; suite 37 passed (.venv312, --basetemp=.pytest-tmp, 20.8s); parity holds on read (dashboard 169 + guards + MOCK); secrets zero hits over src; `.env` never read. Edge `:9222/json/list` + `:8501/_stcore/health` refused (Unable to connect, down, no debate/crawl). No code changes. No version bump.
+## [Unreleased] (2026-12-26 cont.205 -- shell-free: file-only, Edge/shell idle, no commit)
+### Verified
+- File tools: dashboard + Run-cycle guard + API 5/5 + validator fail-closed + transcriber done-move + video_composer empty-guard + publisher MOCK + overlap clamp hold on read; secrets zero hits over src; `.env` never read; no commit. Edge `:9222` + `:8501` unknown (no probe, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
+## [Unreleased] (2026-12-26 cont.204 -- shell-free: file-only, Edge/shell idle, no commit)
+### Verified
+- File tools: dashboard + Run-cycle guard + API 5/5 + validator fail-closed + transcriber done-move + video_composer empty-guard + publisher MOCK + overlap clamp hold on read; secrets zero hits over src; `.env` never read; no commit. Edge `:9222` + `:8501` unknown (no probe, no debate/crawl). Shell `sandbox enforcement unavailable` -- git/test/push idle. No version bump.
 ## [Unreleased] (2026-12-26 cont.202 -- escalated: suite 37-green my-run, fetch clean, Edge/8501 refused, doc leg)
 ### Verified
 - Escalated shell: fetch clean, main in sync, no submodules; suite 37 passed (.venv312, --basetemp=.pytest-tmp, 27s); parity holds on read (MOCK/fail-closed/done-move); secrets zero hits over src; `.env` never read. Edge `:9222/json/list` + `:8501/_stcore/health` refused (10061, down, no debate/crawl). No code changes. No version bump.
