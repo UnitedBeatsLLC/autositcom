@@ -1,4 +1,8 @@
 # HANDOFF.md — Autositcom session handoff (v0.4.1, 2026-12-26)
+## Update 2026-12-26 cont.187 (/loop 29m escalated -- suite 37-green my-run, fetch clean, Edge refused, doc leg)
+- Escalated leg: fetch clean, main in sync, no submodules; suite 37 passed (--basetemp=.pytest-tmp); parity holds on read; secrets clean; `.env` untouched. Edge :9222 refused (down, no debate/crawl); user tabs untouched. No code changes. Unknown: push result, live crawl, debate, GEMINI live --once. VERSION stays 0.4.1.
+## Update 2026-12-26 cont.186 (/loop 29m -- file-only, parity holds, P0 read-verified, Edge refused, no commit)
+- File-only leg: dashboard 1-169 + Run-cycle guard + API 5/5 + overlap clamp + validator fail-closed + transcriber done-move + video_composer empty-guard + publisher MOCK/dict hold on source read; secrets zero hits; `.env` untouched. Shell `sandbox enforcement unavailable` (no retry, no tests/commits); Edge `:9222/json/list` refused via web_fetch (os error 10061, down, no debate/crawl); `:8501` unknown (no probe); user tabs untouched. Reported: suite 37-green (cont.166). No code changes. Unknown: live crawl, debate, push. Next: sandbox recovery, git auth/fetch/push, pytest, live crawl, GEMINI key + live --once. VERSION stays 0.4.1.
 ## Update 2026-12-26 cont.185 (/loop 29m -- clock 05:44, generator/schemas/main-tail verified, probe 4/4, doc sync)
 - File+probe leg: generator/schemas/main-tail hold on read; probe 4/4 green (health fail/noop, render 3/10, schema reject). Edge/8501 known-down (no debate/crawl). No code changes. Unknown: push result, live crawl, debate, GEMINI live --once. VERSION stays 0.4.1.
 ## Update 2026-12-26 cont.184 (/loop 29m -- clock 05:42, distiller/TTS re-verified, probe green, Edge/8501 refused, doc sync)
